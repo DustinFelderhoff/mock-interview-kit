@@ -528,7 +528,11 @@ var Q=[
 {id:"Q41",c:"aitools",isNew:true,q:"How would you bring that testing discipline to an AI feature in Production Shipping?",
  why:"Can he transfer the method without overclaiming shipping data experience?",
  s:"S11, S02, S07",n:"Labeled as a hypothesis: replay a recommendation or exception agent on past orders and exceptions, score it against what actually happened, use leave-one-out, and ship as recommendations with confidence plus human confirmation before any autonomy. He picks one workflow with a measurable baseline.",
- t:"Claiming he's done this on shipping data; promising accuracy numbers for PB."}
+ t:"Claiming he's done this on shipping data; promising accuracy numbers for PB."},
+{id:"Q42",c:"aitools",isNew:true,q:"Walk me through how you'd apply evals-driven development to an AI feature in Production Shipping.",
+ why:"Uses the industry term on purpose: does he know offline evals, regression backtests, and online telemetry, and can he map them to his own work?",
+ s:"S11, S02",n:"Offline evals first: backtest on past orders and exceptions with leave-one-out so a lesson can't grade itself (his Charter backtests covered 15 of 16 changes on one replay). Ship behind a confidence threshold with human review, the Intelligent Audit pattern, so uncertain cases go to a person. Run regression backtests before every release so a prompt or rule change can't quietly break past catches. Then watch online telemetry against a baseline. Framed as how he'd apply it at PB, not something he has done on shipping data.",
+ t:"Claiming he invented the pattern; skipping regression before release; promising PB accuracy numbers; claiming shipping-data experience."}
 ];
 
 var WEAK=[
