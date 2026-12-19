@@ -220,7 +220,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="story"><b class="id">S02</b><b>Recovering a failed AI rollout</b> (IA)<br>The first launch auto-accepted low-confidence extractions and ops lost trust within two weeks. He pulled it back, ran 3 training sessions, added a <b>confidence threshold → human review</b>, and let ops own the must-match rules. <b>The second launch held.</b></div>
 <div class="story"><b class="id">S03</b><b>Modernizing the audit stack to real time</b> (IA)<br>Real-time banking integrations and secure file drop. Invoice troubleshooting went from <b>6 days → 14 hours</b> with 99.95% held. He showed ops the reconciliation on their own invoices first.</div>
 <div class="story"><b class="id">S04</b><b>Self-service resolution</b> (IA)<br>Self-service went from <b>5% → 35%</b>. He <b>deprecated 2 legacy tools</b> and added in-app auditor chat.</div>
-<div class="story"><b class="id">S05</b><b>Homepage experimentation</b> (Charter)<br><b>15 A/B experiments</b> producing <b>$8.25M/quarter</b> in incremental traffic value.</div>
+<div class="story"><b class="id">S05</b><b>Homepage experimentation</b> (Charter)<br>A/B experiments on homepage quicklinks plus deep links into revenue-driving products. <b>No outcome number</b>: tell the story without one.</div>
 <div class="story"><b class="id">S06</b><b>Merger integration</b> (Charter)<br>Directed integration across <b>8 onshore/offshore teams</b> and carried the riskiest cutovers himself. The timeline held without a release-quality drop.</div>
 <div class="story"><b class="id">S07</b><b>Internal AI toolchain + adoption turnaround</b> (Charter)<br>When AI recommendations sat unused, he pulled back, ran a workshop with 3 guided exercises, and redesigned the flow so the <b>AI recommends and the PM confirms</b>. The second adoption wave stuck. This is <i>internal tooling</i>, not an external product.</div>
 <div class="story"><b class="id">S08</b><b>ML sorting accuracy in production</b> (AMP)<br>Sorting accuracy went from <b>70% → 85%</b> using field telemetry and customer feedback.</div>
@@ -398,8 +398,8 @@ var Q=[
  t:"A no with no alternative offered; no result after the no."},
 {id:"Q10",c:"behavioral",q:"Tell me about a decision you made from data or experimentation.",
  why:"Analytical rigor and ROI are on the scorecard. The interviewer type loves data.",
- s:"S05 (backup S08)",n:"15 A/B experiments on homepage quicklinks plus deep links into revenue products produced $8.25M/quarter in incremental traffic value. The value came from running a program, not one redesign. Backup: ML accuracy 70% → 85%.",
- t:"Annualizing to ~$33M/yr (not in evidence); a number with no decision attached; claiming he owned the destination products."},
+ s:"S08 (backup S05, S11)",n:"Lead: raised ML sorting accuracy 70% → 85% using field telemetry and customer feedback. Or: backtesting his AI skills against past projects (15 of 16 changes caught). Backup: Charter homepage A/B experiments on quicklinks and deep links (no outcome number; he should say so plainly).",
+ t:"Quoting a dollar or experiment-count figure for the Charter homepage work (he has none); a number with no decision attached."},
 {id:"Q11",c:"behavioral",q:"Tell me about driving adoption of something you built.",
  why:"Activation and adoption are on the scorecard. Tests whether he understands change management, not just shipping.",
  s:"S07 (+ S11)",n:"Internal AI toolchain for PMs. Recommendations sat unused because PMs didn't trust them. He pulled back, ran a workshop with 3 guided exercises, and redesigned approval so the AI recommends and the PM confirms. The second wave stuck. It has since grown to 73 skills published for the product team.",
@@ -431,7 +431,7 @@ var Q=[
  t:"\"Add AI everywhere\"; claiming PB ships feature X; claiming Intelligent Audit's 2026 AI products as his."},
 {id:"Q18",c:"strategy",q:"How would you think about pricing and packaging at $100K–$500K ACV?",
  why:"ACV and ROI modeling are on the scorecard, and this is a known gap.",
- s:"S05, S09 (gap W04)",n:"At this ACV the buyer is buying control: one bill, one audit trail, one standard. Per-label pricing punishes growth, so he'd get consumption data before changing structure. He has measured value ($8.25M/qtr; $2.6M + $100K/yr) but has not owned a P&L or packaging, and would partner with finance and sales ops.",
+ s:"S05, S09 (gap W04)",n:"At this ACV the buyer is buying control: one bill, one audit trail, one standard. Per-label pricing punishes growth, so he'd get consumption data before changing structure. He has measured value ($2.6M sales + $100K/yr saved at AMP) but has not owned a P&L or packaging, and would partner with finance and sales ops.",
  t:"Overclaiming P&L or pricing ownership; invented price points."},
 {id:"Q19",c:"strategy",q:"How do you think about churn and retention in the 400+ strategic accounts?",
  why:"With revenue −1% YoY, retention in the top cohort is the real scorecard.",
@@ -535,7 +535,7 @@ var WEAK=[
 {g:"No direct production-shipping / execution product ownership",p:"\"Have you ever owned a production shipping or multi-location shipping product?\"",good:"\"Correct, I owned the carrier-invoice layer those systems feed.\" $16.8B at 99.95% (S01), 6d → 14h (S03). Would learn the rules engine, routing edge cases, and connectors first."},
 {g:"Tenure arithmetic: 4 PM years vs. the 6–10 asked",p:"\"Add it up for me. Exactly how many years in product-management titles? The role asks for 6 to 10.\"",good:"Exact split: IA Aug 2022–Jan 2025, Nymbl Jan–Jun 2025, Charter Jul 2025–present = 4. 13+ years overall in product and delivery. Then the ownership reframe. Listen for one consistent total, no padding, no defensiveness."},
 {g:"Pre-shipment carrier selection / routing / LTL-TL / multi-DC",p:"\"Walk me through how you'd decide carrier, service, and origin for an order. What about dim weight or LTL vs. TL?\"",good:"Boundary before you push: processed parcel/LTL invoices; no rate shopping, routing, TL, or multi-DC design. Multi-site = 4 deployments (S09). Asks whether selection sits in the rules engine or carrier APIs."},
-{g:"No pricing / packaging / P&L ownership",p:"\"Have you owned a P&L or set pricing?\"",good:"No. Measured value instead: $8.25M/qtr (S05), $2.6M + $100K/yr (S09). Buyer at this ACV buys control. Would partner with finance and sales ops."},
+{g:"No pricing / packaging / P&L ownership",p:"\"Have you owned a P&L or set pricing?\"",good:"No. Measured value instead: $2.6M sales + $100K/yr saved (S09). Buyer at this ACV buys control. Would partner with finance and sales ops."},
 {g:"No 400+ strategic-account management",p:"\"You've never managed a book of named enterprise accounts, have you?\"",good:"Won't claim it. Customer-facing delivery at 4 sites (S09) and operator trust recovery (S02). First 30 days: losses, escalations, 10 largest + 10 most at risk."},
 {g:"No TMS / WMS / ERP ownership (SAP, Oracle, NetSuite, Manhattan)",p:"\"What's your experience with SAP, Oracle, NetSuite, or Manhattan integrations?\"",good:"None implemented; NetSuite in S09 was PMO tooling only. Owned the carrier-invoice data layer those systems feed. The workflow transfers; the schema doesn't."},
 {g:"No 3PL / multi-tenant / client billing",p:"\"Have you built for 3PLs or multi-tenant client billing?\"",good:"Clients were shippers, not 3PLs. Closest: ops-owned rules so different clients didn't fork the product (S02); self-service 5% → 35% (S04)."},
