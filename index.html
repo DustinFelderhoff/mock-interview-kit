@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Mock Interviewer Kit — Sr PM, Production Shipping</title>
+<title>Interview Study Guide — Sr PM, Production Shipping</title>
 <style>
-:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#dde1e8;--accent:#0b5cad;--accent2:#e8f1fb;--good:#17803d;--warn:#b45309;--bad:#b91c1c;--chip:#eef1f5}
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#dde1e8;--accent:#0b5cad;--accent2:#e8f1fb;--good:#17803d;--goodbg:#eefaf2;--warn:#b45309;--bad:#b91c1c;--badbg:#fdf2f2;--chip:#eef1f5}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -22,13 +22,15 @@ section>details>summary::after{content:"▾";color:var(--muted);font-size:16px}
 section>details:not([open])>summary::after{content:"▸"}
 .body{padding:14px 18px}
 h3{margin:18px 0 6px;font-size:16px}
+h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
 .muted{color:var(--muted)}
 .small{font-size:13px}
 .note{background:#fff8e6;border:1px solid #f1d58a;border-radius:8px;padding:8px 12px;font-size:14px}
-.callout{background:var(--accent2);border:1px solid #b9d4f2;border-radius:10px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.callout{background:var(--accent2);border:1px solid #b9d4f2;border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;padding:7px 13px;font-size:14px;cursor:pointer;text-decoration:none;font-weight:600}
 .btn.ghost{background:#fff;color:var(--accent)}
 .btn.sm{padding:3px 9px;font-size:13px;font-weight:500}
+.btn.on{background:#12233f;border-color:#12233f;color:#fff}
 .btn:hover{filter:brightness(1.08)}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
 th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
@@ -37,128 +39,126 @@ ul{margin:4px 0 8px 20px;padding:0}
 li{margin:2px 0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
-.story{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fcfdfe}
-.story b.id{display:inline-block;background:#12233f;color:#fff;border-radius:5px;padding:0 6px;margin-right:6px;font-size:12px}
-.story.new{border-color:#7fb08f;background:#f3fbf5}
-.tag{display:inline-block;font-size:11px;background:#dff3e6;color:#17633a;border-radius:4px;padding:0 6px;margin-left:6px;font-weight:700}
-/* tooltip */
-.tip{position:relative;display:inline-block;cursor:help;color:var(--accent);font-weight:700;border:1px solid #b9d4f2;border-radius:50%;width:20px;height:20px;text-align:center;line-height:18px;font-size:12px;background:#fff;margin-left:6px;vertical-align:middle;outline:none}
-.tip .tiptext{visibility:hidden;opacity:0;position:absolute;z-index:30;left:50%;transform:translateX(-50%);bottom:130%;width:300px;max-width:80vw;background:#1d2330;color:#fff;font-weight:400;font-size:13px;line-height:1.4;text-align:left;padding:9px 11px;border-radius:7px;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:opacity .12s}
-.tip:hover .tiptext,.tip:focus .tiptext,.tip.open .tiptext{visibility:visible;opacity:1}
-/* question bank */
+.story{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfdfe;font-size:14px}
+.story b.id,.sid{display:inline-block;background:#12233f;color:#fff;border-radius:5px;padding:0 6px;margin-right:6px;font-size:12px;font-weight:700}
+.frame{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.frame span{background:var(--accent2);border:1px solid #b9d4f2;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.frame span.arrow{background:none;border:0;padding:3px 0;color:var(--muted)}
+/* question cards */
 .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
 .chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
 .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.qcard{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:8px 0;background:#fff;transition:box-shadow .2s}
-.qcard.asked{opacity:.6;background:#f7f8fa}
+.qcard{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;background:#fff;transition:box-shadow .2s}
+.qcard.done{background:#f8faf9}
 .qcard.flash{box-shadow:0 0 0 3px #f59e0b}
 .qhead{display:flex;gap:8px;align-items:flex-start}
 .qid{font-weight:700;color:var(--muted);min-width:38px;font-size:13px;padding-top:2px}
-.qtext{flex:1;font-weight:600}
-.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;font-size:13px}
+.qtext{flex:1;font-weight:650;font-size:16px}
+.why{margin:4px 0 0 46px;font-size:13px;color:var(--muted)}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0 46px;font-size:13px}
 .cat{font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:var(--chip);border-radius:4px;padding:1px 6px;color:var(--muted)}
 .cat.new{background:#dff3e6;color:#17633a}
-.qcard details{margin-top:6px}
-.qcard summary{cursor:pointer;color:var(--accent);font-size:14px}
-.strong{background:#f7fafc;border-left:3px solid var(--accent);padding:6px 10px;margin-top:6px;font-size:14px}
-.strong .trap{color:var(--bad)}
-label.ask{display:flex;gap:4px;align-items:center;cursor:pointer}
+label.done{display:flex;gap:4px;align-items:center;cursor:pointer}
+.ans{margin:10px 0 0 46px}
+.useline{font-size:14px;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.why,.qmeta,.ans{margin-left:0}}
+.speak{background:var(--goodbg);border:1px solid #b9e2cf;border-radius:8px;padding:8px 12px}
+.speak h4{color:var(--good)}
+.avoid{background:var(--badbg);border:1px solid #f2c1bb;border-radius:8px;padding:8px 12px}
+.avoid h4{color:var(--bad)}
+.fu{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
+.fu h4{color:var(--accent)}
+.speak ul,.avoid ul,.fu ul{margin:2px 0 2px 18px;font-size:14px}
+.reveal{display:none}
+body.practice .ans{display:none}
+body.practice .qcard.revealed .ans{display:block}
+body.practice .reveal{display:inline-block}
+body.practice .gapans{display:none}
+body.practice .qcard.revealed .gapans{display:block}
+.modebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#12233f;color:#fff;border-radius:9px;padding:10px 14px;margin-bottom:10px}
+.modebar .lbl{font-weight:700}
+.modebar .hint{font-size:13px;color:#cfe0ff}
 /* timer */
-#timer{position:fixed;right:14px;bottom:14px;z-index:60;background:#12233f;color:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.3);min-width:190px;font-size:13px}
-#timer .t{font:700 28px/1 ui-monospace,Consolas,monospace;margin:4px 0}
+#timer{position:fixed;right:14px;bottom:14px;z-index:60;background:#12233f;color:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.3);min-width:170px;font-size:13px}
+#timer .t{font:700 26px/1 ui-monospace,Consolas,monospace;margin:4px 0}
 #timer .t.warn{color:#fbbf24}#timer .t.over{color:#f87171}
 #timer button{background:#21406f;color:#fff;border:0;border-radius:6px;padding:4px 8px;margin:2px 2px 0 0;cursor:pointer;font-size:12px}
 #timer .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
 #timer .x{background:transparent;padding:0 4px;font-size:14px}
-/* scorecard */
-.dim{display:grid;grid-template-columns:200px 1fr;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
-@media(max-width:640px){.dim{grid-template-columns:1fr}}
-.rad{display:flex;gap:4px}
-.rad label{border:1px solid var(--line);border-radius:6px;padding:3px 10px;cursor:pointer;background:#fff}
-.rad input{display:none}
-.rad input:checked+span{font-weight:700;color:#fff}
-.rad label:has(input:checked){background:var(--accent);border-color:var(--accent)}
-.flags{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:14px}
-@media(max-width:640px){.flags{grid-template-columns:1fr}}
-select,textarea,input[type=text]{font:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%}
-.big{font-size:22px;font-weight:700}
-.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
-.pill.good{background:#dcfce7;color:var(--good)}.pill.warn{background:#fef3c7;color:var(--warn)}.pill.bad{background:#fee2e2;color:var(--bad)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;z-index:80}
 .toast.show{opacity:1}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media print{
-  nav,#timer,.toolbar,.noprint,.btn{display:none!important}
+  nav,#timer,.toolbar,.modebar,.noprint,.btn{display:none!important}
   body{background:#fff;font-size:12px}
+  body.practice .ans,body.practice .gapans{display:block!important}
   section{border:0;page-break-inside:auto}
   details{display:block}
   details>*{display:block!important}
   .qcard{page-break-inside:avoid}
-  .tip .tiptext{visibility:visible;opacity:1;position:static;transform:none;display:block;width:auto;background:#f1f4f8;color:#1d2330;box-shadow:none;margin-top:4px}
-  .tip{border:0;width:auto;height:auto;display:block;text-align:left}
 }
 </style>
 </head>
 <body>
 <nav aria-label="Sections">
-  <span class="brand">Mock Interviewer Kit</span>
-  <a href="#start">1 · Start here</a>
+  <span class="brand">Interview Study Guide</span>
+  <a href="#how">1 · How to answer</a>
   <a href="#role">2 · The role</a>
-  <a href="#candidate">3 · Candidate</a>
+  <a href="#you">3 · Your numbers &amp; stories</a>
   <a href="#bank">4 · Questions</a>
-  <a href="#probes">5 · Probes</a>
-  <a href="#score">6 · Scorecard</a>
-  <a href="#theyask">7 · He asks you</a>
+  <a href="#gaps">5 · Gap answers</a>
+  <a href="#theyask">6 · Questions you'll ask</a>
+  <a href="#rubric">7 · Self-check</a>
 </nav>
 
 <main>
-<p class="note small">This page is for <b>you, the mock interviewer</b>. It's a practice sheet for a role-play: the questions, what a strong answer sounds like, and a scorecard you can send back. Everything here is prep material. Nothing on this page is from Pitney Bowes or anyone who works there.</p>
+<p class="note small"><b>Your study guide.</b> Every question below shows the story to use, the points to speak from, what to avoid, and the follow-up you're likely to get. These are <b>talking points, not a script</b>: learn the shape, say it in your own words. Turn on <b>Practice mode</b> in Section 4 to hide the answers, say yours out loud, then reveal and compare.</p>
 
-<!-- 1. START HERE -->
-<section id="start"><details open><summary>1 · Start here: how to run the 30-minute mock</summary><div class="body">
-
-<div class="callout">
-  <div><b>Before you start, open his portfolio demo.</b><br><span class="muted">Ask him to walk you through it. It's a good 2–3 minute warm-up and shows how he thinks about AI and trust.</span><br>
-  <a href="https://dustinfelderhoff.github.io/pitney-bowes-demo/" target="_blank" rel="noopener">https://dustinfelderhoff.github.io/pitney-bowes-demo/</a></div>
-  <a class="btn" href="https://dustinfelderhoff.github.io/pitney-bowes-demo/" target="_blank" rel="noopener">Open the portfolio demo ↗</a>
-</div>
-
-<h3>Run of show (relative minutes; plan for 25 usable)</h3>
-<table>
-<tr><th>Window</th><th>Segment</th><th>What to ask</th><th>What you're listening for</th></tr>
-<tr><td>0:00–1:00</td><td>Opening</td><td>Quick hello. Tell him you'll run it like a 30-minute call.</td><td>A 20-second warm open, then he lets you lead</td></tr>
-<tr><td>1:00–3:30</td><td>Background pitch</td><td>Q01 or Q02</td><td>60–75 seconds, three beats plus a thesis line, then he stops talking</td></tr>
-<tr><td>3:30–11:00</td><td>Behavioral</td><td>2–3 of: Q06, Q07, Q08, Q04, Q11</td><td>60–90 second STAR answers, one number each, ending on a reflection line</td></tr>
-<tr><td>11:00–20:00</td><td>Strategy + Intelligent Audit / AI deep dive</td><td>Q14/Q15/Q20, Q23/Q27, Q17/Q34, Q38–Q41</td><td>Headline → mechanism → evidence → tradeoff. He should state his limits before you probe them.</td></tr>
-<tr><td>20:00–25:00</td><td>Pitney Bowes scenarios</td><td>Q28–Q33</td><td>Sourced facts, guesses labeled as guesses, one question back to you</td></tr>
-<tr><td>25:00–28:30</td><td>His questions for you</td><td>Q35, then use Section 7</td><td>3 sharp questions, with the third adapted to something you said</td></tr>
-<tr><td>28:30–30:00</td><td>Close</td><td>Q36, Q37</td><td>A two-line "why me", a next-steps question, and finishing on time</td></tr>
-</table>
-<p class="small muted">If the slot shrinks to ~25 min: background 1 min, 2 stories (4 min), 3 strategy/deep-dive questions (6 min), 2 of his questions (3 min), close (1 min).</p>
-
-<h3>How to score</h3>
-<ul>
-<li>After <b>each</b> answer, score 1–5 on five dimensions in <a href="#score">Section 6</a>: Structure, Verified evidence, Specificity, Sr. Director altitude, Honesty &amp; calibration.</li>
-<li>Tick any red flag (R1–R7). One red flag fails that answer.</li>
-<li><b>Pass bar:</b> average ≥ 3.8 (total ≥ 19/25), no dimension ≤ 2, and zero red flags.</li>
-<li>Be <b>harder than kind</b>. Only give a 5 to an answer he could repeat word for word in the real room.</li>
-<li>When you're done, hit <b>Copy results</b> and text or email the summary back to him.</li>
-</ul>
-
-<h3>Interviewer tips</h3>
+<!-- 1. HOW TO ANSWER -->
+<section id="how"><details open><summary>1 · How to answer</summary><div class="body">
 <div class="grid2">
+<div>
+<h3>Behavioral questions: STAR in 60–90 seconds</h3>
+<div class="frame"><span>Hook</span><span class="arrow">→</span><span>Situation</span><span class="arrow">→</span><span>What you did</span><span class="arrow">→</span><span>One number</span><span class="arrow">→</span><span>Reflection</span></div>
 <ul>
-<li><b>One question at a time.</b> Wait for the full answer, and don't coach mid-answer.</li>
-<li><b>Push for numbers:</b> "Give me the number." "What changed because of it?"</li>
-<li><b>Interrupt rambling at ~2 minutes:</b> "Hold on, what's the headline?" Watch whether he recovers cleanly.</li>
-<li><b>At least one follow-up per answer.</b> Short senior-leader interviews are mostly follow-ups. See <a href="#probes">Section 5</a>.</li>
+<li><b>Answer in the first sentence.</b> The hook is the headline.</li>
+<li><b>One number per answer.</b> Spend it on the consequence (money, time, accuracy, risk), not activity.</li>
+<li><b>End on a reflection line:</b> what you learned or would do differently. That's the senior signal.</li>
+<li>If you're interrupted with a probe, <b>stop and answer the probe.</b></li>
 </ul>
-<ul>
-<li><b>Challenge one gap directly</b>, e.g. "You haven't owned carrier routing, right?" Good answer: he agrees, states the boundary, bridges to the real adjacent work, says how he'd close the gap.</li>
-<li><b>Silence is a tool.</b> After an answer, wait two beats. He shouldn't fill the gap with a new number.</li>
-<li>Use the <b>2:00 timer</b> (bottom right) on every answer.</li>
-<li>An <b>"I don't know, here's how I'd find out"</b> on a real gap is a <i>good</i> answer (4–5 on honesty).</li>
+<h3>Strategy questions</h3>
+<div class="frame"><span>Headline with a point of view</span><span class="arrow">→</span><span>Mechanism</span><span class="arrow">→</span><span>Evidence (story + number)</span><span class="arrow">→</span><span>Tradeoff or hypothesis</span></div>
+<p class="small muted">Label anything about Pitney Bowes's internals as a hypothesis: “My read, and I'd want this confirmed…”</p>
+<h3>Gap questions</h3>
+<div class="frame"><span>Agree in one sentence</span><span class="arrow">→</span><span>State the boundary</span><span class="arrow">→</span><span>Adjacent true evidence</span><span class="arrow">→</span><span>How you'd close it in Q1</span></div>
+<p class="small muted">Never argue with the gap and never inflate to fill it. “I don't know, here's how I'd find out” is a good answer.</p>
+</div>
+<div>
+<h3>The 30-minute plan (relative minutes; plan for 25 usable)</h3>
+<table>
+<tr><th>Window</th><th>Segment</th><th>Your job</th></tr>
+<tr><td>0:00–1:00</td><td>Opening</td><td>20-second warm open with one nod to Shipping 360, then let them lead</td></tr>
+<tr><td>1:00–3:30</td><td>Background (Q01/Q02)</td><td>60–75s three-beat pitch + thesis. Stop talking.</td></tr>
+<tr><td>3:30–11:00</td><td>Behavioral (Q06, Q07, Q08, Q04)</td><td>60–90s STAR, one number, reflection line</td></tr>
+<tr><td>11:00–20:00</td><td>Strategy + Intelligent Audit deep dive (Q14, Q15, Q20, Q17, Q34, Q23, Q27, Q19)</td><td>Consequences, tradeoffs, dated options; boundaries before they probe</td></tr>
+<tr><td>20:00–25:00</td><td>Pitney Bowes scenarios (Q31, Q29, Q28, Q33, Q32)</td><td>Sourced facts, labeled guesses, one question back</td></tr>
+<tr><td>25:00–28:30</td><td>Your questions (Q35)</td><td>3 live questions; adapt the third to something they said</td></tr>
+<tr><td>28:30–30:00</td><td>Close (Q36, Q37)</td><td>Two-line “why me”, a next-steps question, end on time</td></tr>
+</table>
+<p class="small muted">If it shrinks to ~25 minutes: background 1 min, 2 stories (4 min), 3 strategy/deep-dive answers (6 min), 2 of your questions (3 min), close (1 min).</p>
+<h3>Delivery</h3>
+<ul class="small">
+<li>Wait a beat after they finish; it's a virtual call. Slow down on numbers.</li>
+<li>Silence after your answer is a probe, not an invitation. Don't fill it with a new number.</li>
+<li>Talk in revenue at risk, cycle time, accuracy, retention. Not “I worked with stakeholders.”</li>
+<li>Matter-of-fact and warm. Pragmatism, not hype.</li>
 </ul>
+</div>
+</div>
+<div class="callout" style="margin-top:12px">
+  <div><b>Have your portfolio ready to share.</b><br><span class="muted">If they ask for an example, the simulator on the Intelligent Audit tab shows the confidence gate in two minutes.</span></div>
+  <a class="btn" href="https://dustinfelderhoff.github.io/pitney-bowes-demo/" target="_blank" rel="noopener">Open the portfolio ↗</a>
 </div>
 </div></details></section>
 
@@ -167,587 +167,601 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="grid2">
 <div>
 <h3>The job</h3>
-<p><b>Sr Product Manager, Production Shipping, at Pitney Bowes</b> (US remote). A senior individual contributor with no direct reports listed. The role owns roadmap, requirements, launch, and adoption for Production Shipping inside the <b>Shipping 360</b> ecosystem.</p>
-<p><b>Mandate (from the posting):</b> "close legacy gaps and advance our modern shipping platform" for <b>400+ strategic accounts</b> at <b>$100K–$500K ACV</b>. The PM partners with engineering, design, sales, customer success, and partnerships.</p>
+<p><b>Sr Product Manager, Production Shipping, at Pitney Bowes</b> (US remote). A senior individual contributor with no direct reports listed. You'd own roadmap, requirements, launch, and adoption for Production Shipping inside the <b>Shipping 360</b> ecosystem.</p>
+<p><b>Mandate (from the posting):</b> “close legacy gaps and advance our modern shipping platform” for <b>400+ strategic accounts</b> at <b>$100K–$500K ACV</b>, partnering with engineering, design, sales, customer success, and partnerships.</p>
 <h3>What the posting wants</h3>
 <ul>
 <li>6–10 years in product, incl. 3+ in logistics / supply chain / shipping tech</li>
-<li>Deep production-shipping domain knowledge: multi-location fulfillment, carrier routing, LTL/TL, optimization</li>
-<li>Vertical knowledge in at least one of pharma, retail, 3PL, or manufacturing</li>
-<li>Executive communication (VP/C-suite), guiding strategic accounts</li>
+<li>Production-shipping domain: multi-location fulfillment, carrier routing, LTL/TL, optimization</li>
+<li>Vertical knowledge in pharma, retail, 3PL, or manufacturing</li>
+<li>Executive communication; guiding strategic accounts</li>
 <li>Full lifecycle ownership; platform thinking (scale vs. customization)</li>
 <li>Analytical rigor: ROI modeling, usage analytics, customer metrics</li>
-<li><i>Nice to have:</i> TMS/WMS/ERP integrations, 21 CFR Part 11, 3PL multi-tenant billing, legacy-to-modern migration, AI/ML for carrier selection, international shipping</li>
 </ul>
-<p class="small muted"><b>The pain behind the posting:</b> legacy gaps are blocking enterprise deals, the 400+ accounts concentrate the churn risk, sellers promise capability before it exists, and four verticals each want custom work ("build once, sell many").</p>
+<p class="small muted"><b>The pain behind it:</b> legacy gaps block enterprise deals, the 400+ accounts concentrate churn risk, sellers promise capability before it exists, and each vertical wants custom work (“build once, sell many”).</p>
 </div>
 <div>
-<h3>Your character</h3>
+<h3>Who you're talking to</h3>
 <div class="story">
-<p><b>Play a Sr. Director of Product Management</b> who owns the multicarrier shipping platform portfolio.</p>
 <ul>
-<li>Decades in logistics and parcel shipping tech. You know LTL, carriers, and operations better than he does, and you'll catch scope inflation.</li>
-<li>You're pragmatic about AI. You care about where agentic AI actually works and where it breaks trust.</li>
-<li>You're data-oriented: "show me the number," and small improvements that add up.</li>
-<li>You have a short 30-minute slot, so you jump between topics and probe.</li>
+<li>A Sr. Director of Product Management who owns the multicarrier shipping platform portfolio.</li>
+<li>Deep logistics and parcel-tech background. They'll know LTL, carriers, and operations better than you, and they'll catch scope inflation.</li>
+<li>Pragmatic about AI: where agentic AI works and where it breaks trust.</li>
+<li>Data-oriented: “show me the number,” small improvements that add up.</li>
+<li>Short slot, so expect topic jumps and follow-up probes.</li>
 </ul>
-<p class="small muted">Keep the character generic. Don't use a real person's name.</p>
 </div>
-<h3>Company facts you can drop in</h3>
+<h3>Company facts you can use</h3>
 <ul class="small">
-<li><b>Q3 2026:</b> revenue $456M (−1% YoY), adj. EBIT +6%. SendTech revenue $305M (−2%), adj. segment EBIT $115M (+14%). Presort $151M (+1%).</li>
-<li><b>Turnaround:</b> exited Global Ecommerce in 2024. Now two segments, SendTech and Presort.</li>
-<li><b>Strategic review phase 2</b> (announced June 30, 2026): a board committee is evaluating alternatives, including a full sale.</li>
-<li><b>Shipping 360:</b> SaaS multicarrier platform (shipping, mailing, analytics, PitneyTrack, lockers). Enterprise case study: <b>200,000 users across 5,500 locations</b>.</li>
-<li><b>Production Shipping page:</b> picks carrier, service, and origin for every order across stores, DCs, warehouses, and channels. No-code rules, ERP/OMS/WMS connectors incl. SAP and Dynamics 365.</li>
-<li><b>Portfolio:</b> PitneyShip (SMB, $0/mo + 5% usage fee), ShipAccel (e-commerce, Temu integration Mar 30, 2026), Shipping APIs (free tier up to 3,000 labels/mo).</li>
-<li><b>Parcel Shipping Index 2026:</b> U.S. parcel volume 23.1B in 2025 (+3.3%) while revenue grew +6.2%, so carriers are raising yield.</li>
-<li><b>Competition:</b> ShipStation Global (WWEX + Auctane, merged June 1, 2026), Descartes (FY2026 revenue $729M), EasyPost (>$6.7B parcel spend in 2025).</li>
+<li><b>Q3 2026:</b> revenue $456M (−1% YoY), adj. EBIT +6%. SendTech $305M (−2%), adj. segment EBIT $115M (+14%). Presort $151M (+1%).</li>
+<li><b>Turnaround:</b> exited Global Ecommerce in 2024; two segments now, SendTech and Presort.</li>
+<li><b>Strategic review phase 2</b> (announced June 30, 2026): ask about priorities, never “are you being sold?”</li>
+<li><b>Shipping 360:</b> shipping, mailing, analytics, PitneyTrack, lockers. Case study: <b>200,000 users across 5,500 locations</b>.</li>
+<li><b>Production Shipping:</b> picks carrier, service, and origin per order; no-code rules; ERP/OMS/WMS connectors incl. SAP and Dynamics 365.</li>
+<li><b>Portfolio:</b> PitneyShip ($0/mo + 5% usage fee), ShipAccel (Temu integration Mar 30, 2026), Shipping APIs (free to 3,000 labels/mo).</li>
+<li><b>Market:</b> U.S. parcel volume 23.1B in 2025 (+3.3%) while revenue grew +6.2%.</li>
+<li><b>Competition:</b> ShipStation Global (WWEX + Auctane, June 1, 2026), Descartes (FY2026 revenue $729M), EasyPost (>$6.7B parcel spend in 2025).</li>
 </ul>
-<p class="small muted">Sources: the job posting and public Pitney Bowes / competitor materials collected in his prep notes.</p>
 </div>
 </div>
 </div></details></section>
 
-<!-- 3. CANDIDATE -->
-<section id="candidate"><details open><summary>3 · Candidate cheat sheet: who he is</summary><div class="body">
-<p><b>Dustin Felderhoff.</b> 13+ years in product and delivery. <b>4 years in product-management titles:</b> Intelligent Audit PM (Aug 2022–Jan 2025), Nymbl Product Owner (Jan–Jun 2025), Charter Sr PM (Jul 2025–present). Before product he was a project and engineering manager in manufacturing and robotics (AMP Robotics). <b>2.5 years</b> in freight audit and payment.</p>
-<p class="note small"><b>Know his boundaries.</b> At Intelligent Audit he worked on <b>parcel and LTL carrier invoices for shipper clients</b> only. He should <b>never</b> claim TL, 3PL, TMS/WMS/ERP ownership, multi-DC network design, carrier routing, payment rails, EDI, 21 CFR Part 11, P&amp;L/pricing ownership, or Intelligent Audit's 2026 products. If he does, that's red flag R1. <b>$16.8B</b> is transaction value through the pipeline, <b>not</b> company revenue. <b>99.95%</b> (IA extraction accuracy) and <b>70%→85%</b> (AMP sorting) must never be merged.</p>
-
-<h3>Anchor stories</h3>
+<!-- 3. YOUR NUMBERS & STORIES -->
+<section id="you"><details open><summary>3 · Your numbers &amp; stories</summary><div class="body">
 <div class="grid2">
-<div class="story"><b class="id">S01</b><b>AI invoice parsing at freight-audit scale</b> (Intelligent Audit)<br>ChatGPT-based parser with expected value ranges per field and anomaly flagging. <b>20K+ manual hours removed</b>, <b>$16.8B annual transactions at 99.95% accuracy</b>, 4,000-prompt repository.</div>
-<div class="story"><b class="id">S02</b><b>Recovering a failed AI rollout</b> (IA)<br>The first launch auto-accepted low-confidence extractions and ops lost trust within two weeks. He pulled it back, ran 3 training sessions, added a <b>confidence threshold → human review</b>, and let ops own the must-match rules. <b>The second launch held.</b></div>
-<div class="story"><b class="id">S03</b><b>Modernizing the audit stack to real time</b> (IA)<br>Real-time banking integrations and secure file drop. Invoice troubleshooting went from <b>6 days → 14 hours</b> with 99.95% held. He showed ops the reconciliation on their own invoices first.</div>
-<div class="story"><b class="id">S04</b><b>Self-service resolution</b> (IA)<br>Self-service went from <b>5% → 35%</b>. He <b>deprecated 2 legacy tools</b> and added in-app auditor chat.</div>
-<div class="story"><b class="id">S05</b><b>Homepage experimentation</b> (Charter)<br>A/B experiments on homepage quicklinks plus deep links into revenue-driving products. <b>No outcome number</b>: tell the story without one.</div>
-<div class="story"><b class="id">S06</b><b>Merger integration</b> (Charter)<br>Directed integration across <b>8 onshore/offshore teams</b> and carried the riskiest cutovers himself. The timeline held without a release-quality drop.</div>
-<div class="story"><b class="id">S07</b><b>Internal AI toolchain + adoption turnaround</b> (Charter)<br>When AI recommendations sat unused, he pulled back, ran a workshop with 3 guided exercises, and redesigned the flow so the <b>AI recommends and the PM confirms</b>. The second adoption wave stuck. This is <i>internal tooling</i>, not an external product.</div>
-<div class="story"><b class="id">S08</b><b>ML sorting accuracy in production</b> (AMP)<br>Sorting accuracy went from <b>70% → 85%</b> using field telemetry and customer feedback.</div>
-<div class="story"><b class="id">S09</b><b>Scaling AI robotics deployments</b> (AMP)<br><b>$2.6M</b> in incremental sales across <b>4 sites</b>. Concurrent installs went from <b>2 → 6 at 85% on-time</b>, install time was halved, and <b>$100K/yr</b> was saved.</div>
-<div class="story"><b class="id">S10</b><b>AI-assisted onboarding</b> (Nymbl)<br>Onboarding touchpoints went from <b>42 → 12 (−72%)</b> and engagement rose <b>+19%</b>.</div>
+<div>
+<h3>Your core numbers</h3>
+<table class="small">
+<tr><th>Number</th><th>What it is</th><th>Story</th></tr>
+<tr><td><b>$16.8B at 99.95%</b></td><td>Annual parcel/LTL transactions through the pipeline (not company revenue), extraction accuracy</td><td>S01</td></tr>
+<tr><td><b>20K+ hours</b></td><td>Manual processing removed by the parser</td><td>S01</td></tr>
+<tr><td><b>6 days → 14 hours</b></td><td>Invoice troubleshooting after the real-time modernization</td><td>S03</td></tr>
+<tr><td><b>5% → 35%</b></td><td>Self-service resolution; 2 legacy tools retired</td><td>S04</td></tr>
+<tr><td><b>8 teams</b></td><td>Onshore/offshore teams in the merger integration</td><td>S06</td></tr>
+<tr><td><b>73 skills published</b></td><td>To a shared product-team repository (the only skill metric you use)</td><td>S07/S11</td></tr>
+<tr><td><b>15 of 16</b></td><td>Changes caught replaying a past project (backtest)</td><td>S11</td></tr>
+<tr><td><b>219 → 9</b></td><td>Open questions after the second skill version; docs 280 KB → 82 KB</td><td>S11</td></tr>
+<tr><td><b>3 standards</b></td><td>Adopted org-wide: canary release plan, canary launch record, readout template</td><td>S11</td></tr>
+<tr><td><b>70% → 85%</b></td><td>ML sorting accuracy from field telemetry (never merge with 99.95%)</td><td>S08</td></tr>
+<tr><td><b>$2.6M · 2 → 6 · $100K/yr</b></td><td>Incremental sales at 4 sites; concurrent installs at 85% on-time; operating cost saved</td><td>S09</td></tr>
+<tr><td><b>42 → 12 (−72%) · +19%</b></td><td>Onboarding touchpoints; engagement</td><td>S10</td></tr>
+</table>
+<p class="small"><b>No number:</b> S05 homepage experimentation. Tell it qualitatively or not at all.</p>
+<h3>Your thesis line</h3>
+<p><i>“I find where an operational system loses money or trust and fix that first. Production Shipping is that problem at enterprise scale.”</i></p>
+<h3>Your boundaries (say them before they probe)</h3>
+<p class="small">At Intelligent Audit: <b>parcel and LTL carrier invoices for shipper clients</b>. You started as the audit Product Owner for the first 9 months, then Product Manager. Not owned: TL, 3PL, TMS/WMS/ERP products, multi-DC network design, carrier routing, payment rails, EDI, 21 CFR Part 11, P&amp;L/pricing, or Intelligent Audit's 2026 products. You refined the audit checks, but with no number and no named rules.</p>
 </div>
-
-<h3>New story: "I test my AI tools against real past projects" <span class="tag">NEW</span></h3>
-<div class="story new">
-<p><b class="id">S11</b><b>Backtesting AI tooling</b> (Charter, 2026)</p>
-<ul>
-<li><b>Method:</b> replay an AI skill on past work and score it against what really happened, using <b>leave-one-out</b> so a lesson can't grade itself.</li>
-<li><b>Notification redesign project:</b> the replay covered <b>15 of 16</b> changes the real project had to make by hand.</li>
-<li><b>Portal convergence project:</b> the first skill set would have <b>prevented 15 of 32</b> changes and <b>flagged 16 more</b> before the vision document, <b>missing 1</b>.</li>
-<li><b>Second version:</b> cut the five core documents from <b>280 KB → 82 KB</b> (his hand-written set was 93 KB) and open questions from <b>219 → 9</b>, while keeping the blocking catches.</li>
-<li><b>Scale:</b> <b>73 skills published</b> to a shared product-team repository, with one required contribution path that checks every change and writes the change log.</li>
-<li><b>Standards the org adopted:</b> a <b>canary release plan is now a required intake item for every project</b>, a canary launch record is required for every canary, and his <b>Project Readout template became the standard milestone</b> for every project with a readout.</li>
-</ul>
-<p class="small trap" style="color:var(--bad)"><b>Watch for overclaims:</b> time saved, the number of PMs using the skills, page views, and readout outcomes were <b>never recorded</b>. If he quotes any of them, that's R1.</p>
+<div>
+<h3>Your stories</h3>
+<div class="story"><span class="sid">S01</span><b>AI invoice parser</b> (Intelligent Audit): ChatGPT-based parser, expected value ranges per field, anomaly flagging. 20K+ hours; $16.8B at 99.95%.</div>
+<div class="story"><span class="sid">S02</span><b>Failed rollout recovery</b> (IA): low-confidence auto-accepted, ops lost trust within two weeks. Pulled back, 3 training sessions, confidence threshold → human review, ops own must-match rules. Second launch held.</div>
+<div class="story"><span class="sid">S03</span><b>Audit modernization</b> (IA): real-time banking integrations, secure file drop, reconciliation shown on ops' own invoices first. 6 days → 14 hours; 99.95% held.</div>
+<div class="story"><span class="sid">S04</span><b>Self-service</b> (IA): 5% → 35%; 2 legacy tools retired; in-app auditor chat.</div>
+<div class="story"><span class="sid">S05</span><b>Homepage experimentation</b> (Charter): A/B tests on quicklinks, deep links into revenue-driving products. No outcome number.</div>
+<div class="story"><span class="sid">S06</span><b>Merger integration</b> (Charter): 8 onshore/offshore teams; you carried the riskiest cutovers. Timeline held, no release-quality drop.</div>
+<div class="story"><span class="sid">S07</span><b>AI toolchain adoption</b> (Charter): output sat unused; pulled back, workshop with 3 guided exercises; AI recommends, PM confirms. Second wave stuck. Internal tooling.</div>
+<div class="story"><span class="sid">S08</span><b>ML sorting accuracy</b> (AMP): 70% → 85% from telemetry and operator corrections.</div>
+<div class="story"><span class="sid">S09</span><b>Robotics deployments</b> (AMP): $2.6M, 4 sites, installs 2 → 6 at 85% on-time, install time halved, $100K/yr.</div>
+<div class="story"><span class="sid">S10</span><b>AI-assisted onboarding</b> (Nymbl): 42 → 12 touchpoints; +19% engagement.</div>
+<div class="story"><span class="sid">S11</span><b>Backtesting AI tooling</b> (Charter): leave-one-out replays; 15 of 16; 15 of 32 prevented + 16 flagged, 1 missed; 219 → 9; 73 skills published; 3 standards adopted.</div>
+<h3>Seven practices you build by (industry terms)</h3>
+<ol class="small" style="margin-left:20px">
+<li><b>Progressive disclosure</b> (context engineering)</li>
+<li><b>Durable workflows with approval gates</b></li>
+<li><b>Least-privilege agents</b> (maker–checker)</li>
+<li><b>Cost-aware model routing</b></li>
+<li><b>Dynamic task decomposition</b></li>
+<li><b>Evaluator–optimizer loops</b></li>
+<li><b>Evals-driven development</b></li>
+</ol>
+<p class="small muted">Say they're established patterns you apply, not your inventions. If asked about tools: “Kiro at work, OpenCode for my own projects.”</p>
 </div>
-
-<h3>His thesis line</h3>
-<p><i>"I find where an operational system loses money or trust and fix that first. Production Shipping is that problem at enterprise scale."</i></p>
+</div>
 </div></details></section>
 
-<!-- 4. QUESTION BANK -->
-<section id="bank"><details open><summary>4 · Question bank (<span id="qcount"></span> questions)</summary><div class="body">
+<!-- 4. QUESTIONS -->
+<section id="bank"><details open><summary>4 · Questions (<span id="qcount"></span>)</summary><div class="body">
+<div class="modebar noprint">
+  <span class="lbl">Mode:</span>
+  <button class="btn sm on" id="modeStudy">Study</button>
+  <button class="btn sm ghost" id="modePractice">Practice</button>
+  <span class="hint" id="modeHint">Study: everything visible. Practice: answers hidden until you reveal them.</span>
+</div>
 <div class="toolbar noprint">
   <span class="small muted">Filter:</span>
   <span id="chips"></span>
 </div>
 <div class="toolbar noprint">
   <button class="btn" id="randomBtn">🎲 Random question</button>
-  <button class="btn ghost" id="hideAsked">Hide asked</button>
-  <button class="btn ghost" id="expandAll">Expand all answers</button>
-  <button class="btn ghost" id="resetAsked">Reset "asked"</button>
-  <span class="small muted" id="askedCount"></span>
+  <button class="btn ghost" id="hideDone">Hide practiced</button>
+  <button class="btn ghost" id="resetDone">Reset “practiced”</button>
+  <span class="small muted" id="doneCount"></span>
 </div>
-<p class="small muted">Hover or tap <span class="tip" tabindex="0">?<span class="tiptext">Like this. Each card has a short note on why the question matters for this role.</span></span> for <b>why to ask it</b>. Expand "What a strong answer includes" <i>after</i> he answers. Tick "asked" as you go.</p>
 <div id="qlist"></div>
 </div></details></section>
 
-<!-- 5. PROBES -->
-<section id="probes"><details open><summary>5 · Follow-up probes &amp; curveballs</summary><div class="body">
-<h3>Drill-down prompts (use one after almost every answer)</h3>
-<div class="grid2">
-<ul>
-<li>"What would you do differently?"</li>
-<li>"Give me the number." / "What changed because of it?"</li>
-<li>"What did <i>you</i> personally do, versus the team?"</li>
-<li>"What did the engineer push back on?"</li>
-<li>"How did you know it was working? What did you measure?"</li>
-</ul>
-<ul>
-<li>"Who disagreed with you, and how did you resolve it?"</li>
-<li>"What did you say no to?"</li>
-<li>"Give me the 30-second version." (interrupt at ~2:00)</li>
-<li>"And if that hypothesis is wrong?"</li>
-<li>"How would that apply to Production Shipping specifically?"</li>
-</ul>
-</div>
-<p class="small muted">A strong response answers the <b>probe</b>, not the original question again (R7 if he dodges).</p>
-
-<h3>Weak-spot curveballs (he knows these are coming, so push anyway)</h3>
-<p class="small">What good looks like for all of these: <b>agree in one sentence → state the boundary precisely → give adjacent true evidence (story + number) → say how he'd close the gap in the first quarter.</b> He should never argue with the gap or inflate to fill it.</p>
+<!-- 5. GAP ANSWERS -->
+<section id="gaps"><details open><summary>5 · Gap answers</summary><div class="body">
+<p class="small"><b>Frame for every gap:</b> agree in one sentence → state the boundary → adjacent true evidence (story + number) → how you'd close it in the first quarter.</p>
 <div id="weak"></div>
 </div></details></section>
 
-<!-- 6. SCORECARD -->
-<section id="score"><details open><summary>6 · Scorecard</summary><div class="body">
-<div class="grid2">
-<div>
-<h3>Score an answer</h3>
-<label class="small muted">Question</label>
-<select id="scQ"></select>
-<div id="dims"></div>
-<h3>Red flags (any one fails the answer)</h3>
-<div class="flags" id="flags"></div>
-<h3>Notes</h3>
-<input type="text" id="scTime" placeholder="Time taken (e.g. 1:40)">
-<div style="height:6px"></div>
-<textarea id="scNote" rows="3" placeholder="What worked / one concrete fix / quoted phrase"></textarea>
-<div style="margin-top:8px" class="noprint">
-  <span>This answer: <b id="liveAvg">–</b> avg</span>
-  <button class="btn" id="saveScore" style="margin-left:10px">Save score</button>
-</div>
-</div>
-<div>
-<h3>Session summary</h3>
-<div class="big" id="sumAvg">–</div>
-<div id="sumBand" class="small"></div>
-<table id="sumDims"></table>
-<div id="sumFlags" class="small"></div>
-<h3>Scored answers</h3>
-<table id="entries"><tr><th>Q</th><th>Avg</th><th>Flags</th><th></th></tr></table>
-<div class="noprint" style="margin-top:8px">
-<button class="btn" id="copyBtn">📋 Copy results</button>
-<button class="btn ghost" id="clearScores">Clear all</button>
-</div>
-<p class="small muted">Copy results puts a plain-text summary on your clipboard so you can paste it into a text or email to him. Scores stay in this browser only.</p>
-</div>
-</div>
-<details style="margin-top:10px"><summary><b>Rubric anchors (what a 5, 3, and 1 look like)</b></summary><div id="anchors"></div>
-<table><tr><th>Average</th><th>Read</th></tr>
-<tr><td>4.6–5.0</td><td>Strong hire signal. Ready.</td></tr>
-<tr><td>3.8–4.4</td><td>Solid. Fix 1–2 weak answers.</td></tr>
-<tr><td>3.0–3.6</td><td>Borderline. Delivery, altitude, or honesty needs rework.</td></tr>
-<tr><td>2.2–2.8</td><td>Risk. Rebuild the failing answers.</td></tr>
-<tr><td>≤2.0</td><td>Not ready.</td></tr></table>
-</details>
+<!-- 6. QUESTIONS YOU'LL ASK -->
+<section id="theyask"><details open><summary>6 · Questions you'll ask them</summary><div class="body">
+<p class="small">Pick about 3. Default order: <b>#2 legacy gaps → #3 platform vs. vertical → #4 AI guardrails</b>. Make the third build on something they said. Never ask about compensation or logistics.</p>
+<div id="asklist"></div>
 </div></details></section>
 
-<!-- 7. HE ASKS YOU -->
-<section id="theyask"><details open><summary>7 · Questions the candidate will ask you</summary><div class="body">
-<p class="note small"><b>The answers below are role-play lines.</b> They're plausible, generic, in-character responses so you're not caught flat. They are <b>not</b> real Pitney Bowes information, so improvise freely. Score him on how he <b>listens and adapts</b>: his third question should build on something you said. He should pick about 3 and never ask about compensation or logistics.</p>
-<div id="asklist"></div>
+<!-- 7. SELF-CHECK -->
+<section id="rubric"><details><summary>7 · Self-check rubric</summary><div class="body">
+<p class="small">After practicing an answer out loud, score yourself 1–5 on each dimension. <b>Ready</b> means average ≥ 3.8, no dimension ≤ 2, and no red flags.</p>
+<div id="anchors"></div>
+<h3>Red flags (any one sinks the answer)</h3>
+<ul id="flags" class="small"></ul>
 </div></details></section>
 </main>
 
 <div id="timer" class="noprint" aria-live="polite">
   <div class="row"><b>Answer timer</b><button class="x" id="tHide" title="Minimize">–</button></div>
   <div id="tBody">
-    <div class="t" id="tDisp">2:00</div>
+    <div class="t" id="tDisp">1:30</div>
     <div class="small" id="tLabel">Ready</div>
     <button id="tStart">Start</button><button id="tPause">Pause</button><button id="tReset">Reset</button>
-    <div class="small" style="margin-top:6px">Session: <span id="sDisp">0:00</span> <button id="sStart">Start</button><button id="sReset">Reset</button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 
-<footer>Practice material for a mock interview. Candidate metrics come from his documented work. Company facts come from public sources. Role-play answers are invented for practice only.</footer>
+<footer>Your study guide. Your numbers come from your documented work; company facts come from public sources. No private logistics on this page.</footer>
 
 <script>
 (function(){
 "use strict";
-var CATS={opener:"Opener",behavioral:"Behavioral",strategy:"Strategy",ia:"Intelligent Audit / AI deep dive",pb:"Pitney Bowes scenarios",closing:"Closing",aitools:"AI tooling (new)"};
+var CATS={opener:"Opener",behavioral:"Behavioral",strategy:"Strategy",ia:"Intelligent Audit / AI deep dive",pb:"Pitney Bowes scenarios",closing:"Closing",aitools:"AI tooling"};
+
+/* Each question: q, why, s (story), b (backup), sp (speak from), av (avoid), fu ([probe, pointer]) */
 var Q=[
-// Opener
+// ---------- Opener ----------
 {id:"Q01",c:"opener",q:"Walk me through your background and why this role.",
- why:"Every short senior-leader call opens here. Can he frame a career in 60–90 seconds for an executive listener?",
- s:"S01, S03, S09, S06/S07",n:"Three beats + thesis: IA PM (Aug 2022–Jan 2025): $16.8B annual parcel/LTL transactions at 99.95%, troubleshooting 6 days → 14 hours. AMP: 4 sites, $2.6M, installs 2 → 6. Charter: 8-team merger integration, internal AI toolchain.",
- t:"Chronological résumé recital; rounding PM years up; running past ~75 seconds."},
+ why:"Every short senior-leader call opens here: can you frame a career in 60–90 seconds?",
+ s:"S01 · AI invoice parser + S03 · Audit modernization",b:"S09 · Robotics deployments; S06/S07 · Charter",
+ sp:["Hook: you fix where operational systems lose money or trust","Beat 1, Intelligent Audit: parcel/LTL invoices, $16.8B at 99.95%; 6 days → 14 hours","Beat 2, AMP: AI robotics at 4 sites, $2.6M, installs 2 → 6","Beat 3, Charter: 8-team merger integration; 73 skills published for the product team","Close: Production Shipping is that problem at enterprise scale. Stop at ~75s."],
+ av:["Reciting your résumé in order","Rounding PM years up","Running past ~75 seconds","Calling $16.8B company revenue"],
+ fu:[["“What did you actually do at Intelligent Audit?”","Go to Q22 scope, then Q23 mechanism."],["“Why leave Charter now?”","Q05: selective, choosing toward something."]]},
 {id:"Q02",c:"opener",q:"Why Pitney Bowes, and why Production Shipping?",
- why:"Tests motivation and homework against the mandate: close legacy gaps for 400+ strategic accounts.",
- s:"S03, S01",n:"The mandate is a problem he's solved: 6 days → 14 hours at 99.95% on $16.8B. Shipping 360 has 200,000 users / 5,500 locations. Revenue is stabilizing (−1%, $456M Q3 2026) while adj. EBIT grew 6%, so retention and margin are the story.",
- t:"Generic \"I love logistics\"; pitching e-commerce marketplace ideas as if PB never exited Global Ecommerce (2024)."},
+ why:"Motivation and homework against the mandate: close legacy gaps for 400+ strategic accounts.",
+ s:"S03 · Audit modernization",b:"S01 · AI invoice parser",
+ sp:["The mandate is a problem you've solved: legacy gaps without a quality drop","Proof: 6 days → 14 hours, 99.95% held on $16.8B","Homework: Shipping 360 case study, 200,000 users / 5,500 locations","Business read: revenue −1% ($456M, Q3 2026), adj. EBIT +6%, so retention and margin are the story","Close: you want this problem at enterprise scale"],
+ av:["Generic “I love logistics”","Pitching marketplace e-commerce ideas (PB exited Global Ecommerce in 2024)","Asking about the strategic review outcome bluntly"],
+ fu:[["“What would you do first?”","Q14: days 0–30 ranked gap inventory, no roadmap commitment yet."]]},
 {id:"Q03",c:"opener",q:"What do you know about Pitney Bowes and the Shipping 360 platform today?",
- why:"Fast homework test for someone who owns the multicarrier platform.",
- s:"Company facts",n:"Two segments (SendTech $305M −2%, adj. EBIT $115M +14%; Presort $151M +1%). Shipping 360 features. PitneyShip $0/mo + 5%. APIs free to 3,000 labels. ShipAccel + Temu (Mar 30, 2026). Ends with a question: is Production Shipping a module or the surface others report into?",
- t:"Reciting marketing copy; asserting internal org boundaries he can't know."},
+ why:"A fast homework test from someone who owns the multicarrier platform.",
+ s:"Company facts (Section 2)",b:"",
+ sp:["Two segments: SendTech $305M (−2%, adj. EBIT +14%); Presort $151M (+1%)","Shipping 360: shipping, mailing, analytics, PitneyTrack, lockers","Portfolio: PitneyShip $0/mo + 5%; APIs free to 3,000 labels; ShipAccel + Temu","Production Shipping: carrier/service/origin per order, no-code rules, ERP/OMS/WMS connectors","End with a question: is Production Shipping a module or the surface others report into?"],
+ av:["Reciting marketing copy","Asserting internal org boundaries you can't know","Quoting conflicting PitneyShip tier prices"],
+ fu:[["“Where does Production Shipping sit in the portfolio?”","Q30: ask about the SMB → enterprise seam."]]},
 {id:"Q04",c:"opener",q:"How many years of product management experience do you have?",
- why:"The posting asks for 6–10 years incl. 3+ in logistics. You're validating against the résumé.",
- s:"Portal answers; S01/S03, S06",n:"\"Four years in PM titles, over a decade in product and delivery overall.\" Exact split: IA Aug 2022–Jan 2025, Nymbl Jan–Jun 2025, Charter Jul 2025–present. Reframe: he has owned platform outcomes twice ($16.8B at 99.95%; 8 merger teams).",
- t:"Inflating to 6+; defensiveness; inconsistent total-year figures."},
+ why:"The posting asks for 6–10 years including 3+ in logistics; they're checking against your résumé.",
+ s:"S01/S03 + S06",b:"",
+ sp:["“Four years in PM titles; over a decade in product and delivery”","Split: Intelligent Audit Aug 2022–Jan 2025 (first 9 months as audit Product Owner), Nymbl Jan–Jun 2025, Charter Jul 2025–present","Before: project and engineering manager in manufacturing and robotics","Reframe: you've owned platform outcomes twice ($16.8B at 99.95%; 8-team merger)","Then stop. No defense."],
+ av:["Inflating to 6+","Sounding defensive","An exact total that conflicts with your other answers (use “over a decade”)"],
+ fu:[["“Why should we take the bet?”","A modernization problem with an accuracy constraint you've solved; the difference is domain vocabulary, not pattern."],["“And the 3+ in logistics?”","2.5 years in freight audit and payment. Say it plainly."]]},
 {id:"Q05",c:"opener",q:"Why are you leaving your current role / why now?",
- why:"Standard screen. Also tests whether he speaks badly of an employer.",
- s:"S06, S07, S03",n:"Selective, not in a hurry. Charter was good for AI delivery tooling and the 8-team integration. Production Shipping is the next problem of that size in a domain he knows.",
- t:"Criticizing Charter or a manager; sounding urgent; volunteering notice dates."},
-// Behavioral
+ why:"Standard screen; also tests whether you speak badly of an employer.",
+ s:"S06 · Merger integration + S07 · AI toolchain",b:"S03",
+ sp:["Selective, not in a hurry","Charter has been good: AI delivery tooling, the 8-team integration","Production Shipping is the next problem that size in a domain you know","You're choosing toward something"],
+ av:["Criticizing Charter or a manager","Sounding urgent","Volunteering notice dates or other offers"],
+ fu:[["“Are you talking to other companies?”","Only true statements, one sentence."]]},
+// ---------- Behavioral ----------
 {id:"Q06",c:"behavioral",q:"Tell me about a rollout that failed and what you did about it.",
- why:"The core AI-trust question: where does AI break trust, and does he own the failure?",
- s:"S02",n:"The parser launched without exception-workflow training. Low-confidence results were auto-accepted, and within two weeks ops re-checked everything by hand. He pulled it back, ran 3 training sessions, added a confidence threshold → human review, and let ops own the must-match rules. The second launch held. Reflection: \"adoption is a workflow design task.\"",
- t:"Inventing a relaunch accuracy number; blaming the offshore team; claiming the threshold eliminated manual review."},
+ why:"The core AI-trust question: where AI breaks trust, and whether you own the failure.",
+ s:"S02 · Failed rollout recovery",b:"S07 · AI toolchain adoption",
+ sp:["Hook: the model worked; the rollout didn't","Launched without exception-workflow training; low-confidence results auto-accepted","Within two weeks ops re-checked everything by hand","You pulled it back: 3 training sessions, confidence threshold → human review, ops own must-match rules","Result: second launch held. Reflection: adoption is a workflow design task."],
+ av:["Inventing a relaunch accuracy number","Blaming the offshore team","Claiming the threshold eliminated manual review"],
+ fu:[["“What would you do differently?”","Train on the exception path and ship the threshold on day one."],["“How did you know the relaunch worked?”","The second launch held. There's no number, so don't invent one."]]},
 {id:"Q07",c:"behavioral",q:"Tell me about a legacy modernization you owned, ideally without a quality drop.",
- why:"Directly mirrors the \"close legacy gaps\" mandate and the preferred legacy-migration experience.",
- s:"S03",n:"Strong answers open with the arc: he spent his first 9 months at Intelligent Audit as the audit Product Owner, refining the audit itself, then became Product Manager, so he knew the legacy limits from the inside. Legacy audit systems couldn't reconcile against banking data in real time. He moved them to real-time banking integrations and secure file drop, and showed ops the reconciliation on their own invoices before switching. Result: 6 days → 14 hours, 99.95% held.",
- t:"Naming specific audit rules as his or putting numbers on them; claiming payment rails/money movement or EDI; invented downtime or error figures. Probe: \"What did you learn as the audit PO that shaped the modernization?\""},
+ why:"Mirrors the “close legacy gaps” mandate and the preferred legacy-migration experience.",
+ s:"S03 · Audit modernization",b:"",
+ sp:["Open with the arc: first 9 months as the audit Product Owner refining the audit itself, then Product Manager","So you knew the legacy limits from the inside","Problem: audit systems couldn't reconcile against banking data in real time","You moved to real-time banking integrations + secure file drop, and showed ops the reconciliation on their own invoices before switching","Result: 6 days → 14 hours, 99.95% held. Tie: closing legacy gaps without a quality drop."],
+ av:["Naming specific audit rules as yours or putting numbers on audit refinement","Claiming payment rails, money movement, or EDI","Invented downtime or error figures"],
+ fu:[["“What did you learn as the audit PO that shaped the modernization?”","You'd seen the discrepancies up close, which told you the data path was the bottleneck. Don't name rules."],["“What didn't you own?”","Q27 list, said first."]]},
 {id:"Q08",c:"behavioral",q:"Tell me about leading across functions you did not control.",
- why:"The role is a senior IC influencing engineering, design, sales, CS, and partnerships, with no direct reports.",
- s:"S06 (backup S07)",n:"Merger integration: two customer bases onto one platform. He directed the integration across 8 onshore/offshore teams and personally carried the highest-risk cutovers. The timeline held without a release-quality drop.",
- t:"Claiming people-management authority over the 8 teams; invented merger dates, headcounts, or cutover counts."},
+ why:"A senior IC with no direct reports has to influence engineering, design, sales, CS, and partnerships.",
+ s:"S06 · Merger integration",b:"S07 · AI toolchain adoption",
+ sp:["Two customer bases onto one platform during a merger","Directed accounts, support, and onboarding integration across 8 onshore/offshore teams","Carried the highest-risk cutovers yourself, nights and weekends","Result: the timeline held without a release-quality drop","Reflection: influence comes from owning the riskiest part yourself"],
+ av:["Claiming people-management authority over the 8 teams","Invented dates, headcounts, or cutover counts","Naming the other company in the merger"],
+ fu:[["“Who disagreed, and how did you resolve it?”","Use a real tradeoff you remember; otherwise talk about sequencing the riskiest cutovers."]]},
 {id:"Q09",c:"behavioral",q:"Tell me about a time you said no: to a customer, a stakeholder, or a deadline.",
- why:"Platform vs. customization. Sellers promising roadmap that doesn't exist.",
- s:"S02 + S04",n:"He pulled back an announced parser launch and brought the redesigned workflow in the same move. He retired 2 legacy tools to get self-service from 5% → 35%. \"A no holds when it comes with an alternative and a date.\"",
- t:"A no with no alternative offered; no result after the no."},
+ why:"Platform vs. customization, and sellers promising roadmap that doesn't exist.",
+ s:"S02 · Failed rollout recovery + S04 · Self-service",b:"",
+ sp:["You pulled back an announced parser launch","You brought the redesigned workflow in the same move","You retired 2 legacy tools to move self-service 5% → 35%","Line: a no holds when it comes with an alternative and a date"],
+ av:["A no with no alternative","No result after the no","Framing the stakeholder as wrong"],
+ fu:[["“How did leadership react?”","Talk about the alternative you brought; don't invent quotes."]]},
 {id:"Q10",c:"behavioral",q:"Tell me about a decision you made from data or experimentation.",
- why:"Analytical rigor and ROI are on the scorecard. The interviewer type loves data.",
- s:"S08 (backup S05, S11)",n:"Lead: raised ML sorting accuracy 70% → 85% using field telemetry and customer feedback. Or: backtesting his AI skills against past projects (15 of 16 changes caught). Backup: Charter homepage A/B experiments on quicklinks and deep links (no outcome number; he should say so plainly).",
- t:"Quoting a dollar or experiment-count figure for the Charter homepage work (he has none); a number with no decision attached."},
+ why:"Analytical rigor and ROI are on the scorecard; data-oriented interviewers press here.",
+ s:"S08 · ML sorting accuracy",b:"S11 · Backtesting; S05 · Homepage experimentation",
+ sp:["Lead: ML sorting accuracy 70% → 85% from field telemetry and customer feedback","The decision: operators' manual corrections became the signal you prioritized","Or: backtesting your AI skills on past projects, 15 of 16 changes caught","Backup S05: homepage A/B tests on quicklinks and deep links; say plainly there's no outcome number"],
+ av:["Any dollar or experiment-count figure for the Charter homepage work","A number with no decision attached","Mixing 70% → 85% with 99.95%"],
+ fu:[["“What did you measure?”","Accuracy from telemetry; for backtests, leave-one-out scoring against what really happened."]]},
 {id:"Q11",c:"behavioral",q:"Tell me about driving adoption of something you built.",
- why:"Activation and adoption are on the scorecard. Tests whether he understands change management, not just shipping.",
- s:"S07 (+ S11)",n:"Internal AI toolchain for PMs. Recommendations sat unused because PMs didn't trust them. He pulled back, ran a workshop with 3 guided exercises, and redesigned approval so the AI recommends and the PM confirms. The second wave stuck. It has since grown to 73 skills published for the product team.",
- t:"Calling it an external AI product; inventing adoption percentages, user counts, or time saved (none recorded)."},
+ why:"Activation and adoption are on the scorecard; this tests change management, not just shipping.",
+ s:"S07 · AI toolchain adoption",b:"S11 · Backtesting",
+ sp:["Internal AI toolchain for PMs; recommendations sat unused","You pulled back and ran a workshop with 3 guided exercises","Redesigned approval: AI recommends, the PM confirms","Second wave stuck; it has grown to 73 skills published for the product team","Reflection: the same play as the Intelligent Audit relaunch"],
+ av:["Calling it an external AI product","Adoption percentages, user counts, or time saved (never recorded)","Ticket counts"],
+ fu:[["“How did it become a standard?”","Q40: contribution path, lessons files, 3 standards adopted."]]},
 {id:"Q12",c:"behavioral",q:"Tell me about a customer deployment or ROI case you owned end to end.",
  why:"The role builds ROI narratives and demos for $100K–$500K deals.",
- s:"S09",n:"AI robotics sorting at 4 customer sites, wired to Power BI and device-to-cloud telemetry. He added pre-install validation and standard PMO workflows and redesigned the mounting system. Results: $2.6M incremental sales, concurrent installs 2 → 6 at 85% on-time, install time halved, $100K/yr saved.",
- t:"Calling NetSuite ERP ownership (it was PMO tooling); \"all sites on time\"; naming customer sites."},
+ s:"S09 · Robotics deployments",b:"",
+ sp:["AI robotics sorting at 4 customer sites, wired to Power BI and device-to-cloud telemetry","You added pre-install validation and standard PMO workflows and redesigned the mounting system","Results: $2.6M incremental sales; concurrent installs 2 → 6 at 85% on-time","Install time halved; $100K/yr saved","Tie: the kind of ROI story a seller can carry"],
+ av:["Calling NetSuite ERP ownership (it was PMO tooling)","Saying all sites were on time","Naming customer sites"],
+ fu:[["“How did you build the ROI case?”","With the client technical teams, from measured results."]]},
 {id:"Q13",c:"behavioral",q:"Tell me about improving a model in production, or AI work outside of LLMs.",
- why:"The posting prefers AI/ML for carrier selection and predictive shipping. Is his AI only prompt engineering?",
- s:"S08",n:"AMP sorting platform: field telemetry, internal analytics, and the operators' manual corrections were the signal. ML sorting accuracy went from 70% → 85%.",
- t:"Claiming he personally trained the model or wrote ML code; mixing up 70→85% with IA's 99.95%."},
-// Strategy
+ why:"The posting prefers AI/ML for carrier selection; is your AI only prompt engineering?",
+ s:"S08 · ML sorting accuracy",b:"",
+ sp:["AMP's sorting platform","Signal: field telemetry, internal analytics, operators' manual corrections","Result: 70% → 85% accuracy","Your role: you owned the improvement loop, not the model training"],
+ av:["Claiming you trained the model or wrote ML code","Mixing up 70% → 85% with 99.95%"],
+ fu:[["“How would that apply to carrier selection?”","As a hypothesis: corrections as the signal, recommendations before automation."]]},
+// ---------- Strategy ----------
 {id:"Q14",c:"strategy",q:"What's your vision for Production Shipping over the next 12 months?",
- why:"A Sr. Director owns a portfolio. Can he set direction under a turnaround where investment must prove retention?",
- s:"S03, S04, S09",n:"Days 0–30: a ranked gap inventory from losses, escalations, and ~20 conversations (10 largest + 10 most at risk), with no roadmap commitment yet. Days 31–60: ship one gap closure in one vertical with adoption instrumented before launch. Days 61–90: an ROI narrative a seller can carry into a $100K–$500K deal. Labeled as hypotheses.",
- t:"Boiling the ocean; an AI moonshot with no gap list; claiming to already know their gap list."},
+ why:"Can you set direction in a turnaround where investment must prove retention?",
+ s:"S03, S04, S09",b:"",
+ sp:["Days 0–30: ranked gap inventory from losses, escalations, ~20 conversations (10 largest + 10 most at risk); no roadmap commitment yet","Days 31–60: ship one gap closure in one vertical, adoption instrumented before launch","Days 61–90: an ROI narrative a seller can carry into a $100K–$500K deal","Label all of it as hypotheses"],
+ av:["Boiling the ocean","An AI moonshot with no gap list","Claiming you already know their gap list"],
+ fu:[["“What if the gaps are mostly architecture?”","Q29 taxonomy; sequence by revenue at risk."]]},
 {id:"Q15",c:"strategy",q:"Four verticals (pharma, retail, 3PL, manufacturing) each want custom work. How do you prioritize?",
- why:"The \"build once, sell many\" tension sits at the core of the role.",
- s:"S02, S04, S09, S05",n:"Test: does the request change the data model or the workflow? Shared workflow with different rules = configuration. Rank by revenue at risk and how many accounts share the gap. Evidence: ops-owned field rules (S02), retiring 2 tools (S04), standardizing before scaling 2 → 6 (S09). Honest: he hasn't worked in a four-vertical portfolio.",
- t:"\"Build what customers ask for\"; no scoring rule; faking vertical depth."},
+ why:"The “build once, sell many” tension at the core of the role.",
+ s:"S02, S04, S09",b:"S05",
+ sp:["Test: does the request change the data model or the workflow?","Shared workflow, different rules → configuration","Rank by revenue at risk and how many accounts share the gap","Evidence: ops-owned rules (S02), retiring 2 tools (S04), standardizing before scaling 2 → 6 (S09)","Honest: you haven't run a four-vertical portfolio"],
+ av:["“Build what customers ask for”","No scoring rule","Faking vertical depth"],
+ fu:[["“Give me something you'd say no to.”","A one-off workflow for one account; offer a configuration and a date."]]},
 {id:"Q16",c:"strategy",q:"How do you think about build vs. buy vs. partner, especially for AI capabilities?",
  why:"Cash discipline in a turnaround while competitors market AI agents.",
- s:"S01, S02, S03",n:"Buy or partner for table stakes and commodity infrastructure. Build where proprietary transaction data and workflow create lock-in and trust is the product. At IA the parser was narrow (4,000-prompt repo, 20K+ hours removed), and the real product work was the trust layer (S02). Honest: he hasn't run an investment committee.",
- t:"\"We should build our own LLM\"; quoting PB's R&D spend as a gotcha; proposing acquisitions."},
+ s:"S01, S02, S03",b:"",
+ sp:["Buy or partner for table stakes and commodity infrastructure","Build where proprietary data and workflow create lock-in and trust is the product","At Intelligent Audit the parser was narrow; the trust layer (S02) was the real product work","Honest: you haven't run an investment committee"],
+ av:["“We should build our own LLM”","Quoting PB's R&D spend as a gotcha","Proposing acquisitions"],
+ fu:[["“What would you build first here?”","The trust layer around recommendations, labeled as a hypothesis."]]},
 {id:"Q17",c:"strategy",q:"Where does AI actually belong on the Production Shipping roadmap?",
- why:"Pragmatic agentic AI is a hot topic for this kind of leader. Hype vs. sequencing.",
- s:"S02, S07, S01, S08, S10",n:"Sequence it: start where a human already reviews exceptions, with carrier/service recommendations plus confidence, then exception handling and extraction, then refunds and recovery. Lead with the trust story (S02/S07) before the model story. Label routing ideas as adjacencies, not things he shipped.",
- t:"\"Add AI everywhere\"; claiming PB ships feature X; claiming Intelligent Audit's 2026 AI products as his."},
+ why:"Pragmatic agentic AI: hype vs. sequencing.",
+ s:"S02 · Failed rollout recovery + S07 · AI toolchain",b:"S01, S08, S10",
+ sp:["Start where a human already reviews exceptions","Recommendations with confidence (carrier/service), then exception handling and extraction, then refunds and recovery","Lead with the trust story before the model story","Label routing ideas as adjacencies, not things you shipped"],
+ av:["“Add AI everywhere”","Claiming PB ships feature X","Claiming Intelligent Audit's 2026 AI products as yours"],
+ fu:[["“What guardrails?”","Q34."],["“How would you test it?”","Q42: evals-driven development."]]},
 {id:"Q18",c:"strategy",q:"How would you think about pricing and packaging at $100K–$500K ACV?",
  why:"ACV and ROI modeling are on the scorecard, and this is a known gap.",
- s:"S05, S09 (gap W04)",n:"At this ACV the buyer is buying control: one bill, one audit trail, one standard. Per-label pricing punishes growth, so he'd get consumption data before changing structure. He has measured value ($2.6M sales + $100K/yr saved at AMP) but has not owned a P&L or packaging, and would partner with finance and sales ops.",
- t:"Overclaiming P&L or pricing ownership; invented price points."},
+ s:"S09 · Robotics deployments (gap W04)",b:"",
+ sp:["At this ACV the buyer buys control: one bill, one audit trail, one standard","Per-label pricing punishes growth; get consumption data before changing structure","You've measured value: $2.6M sales + $100K/yr at AMP","Honest: no P&L or packaging ownership; you'd partner with finance and sales ops"],
+ av:["Overclaiming P&L or pricing ownership","Invented price points","Treating PitneyShip tiers as enterprise pricing"],
+ fu:[["“Have you set pricing?”","No, then the measured-value line."]]},
 {id:"Q19",c:"strategy",q:"How do you think about churn and retention in the 400+ strategic accounts?",
  why:"With revenue −1% YoY, retention in the top cohort is the real scorecard.",
- s:"S02, S03, S04",n:"Start with the losses: four quarters of competitive losses, escalations, the 10 largest and 10 most at risk. Trust is a retention mechanism: reconciliation on their own invoices (S03), the threshold and ops-owned rules (S02), self-service 5% → 35% (S04). Instrument before launch. Honest: no 400-account portfolio managed.",
- t:"Treating retention as a CS-only problem; claiming strategic-account management; claiming to know their churn numbers."},
+ s:"S02, S03, S04",b:"",
+ sp:["Start with the losses: four quarters of competitive losses, escalations, the 10 largest and 10 most at risk","Trust is a retention mechanism: reconciliation on their own invoices (S03)","Threshold + ops-owned rules (S02); self-service 5% → 35% (S04)","Instrument before launch","Honest: you haven't managed a 400-account portfolio"],
+ av:["Treating retention as a CS-only problem","Claiming strategic-account management","Claiming to know their churn numbers"],
+ fu:[["“What's your leading indicator?”","Adoption of the gap you closed, before renewal."]]},
 {id:"Q20",c:"strategy",q:"A strategic account wants a capability we don't have. Build, configure, or say no?",
  why:"Platform-vs-customization judgment, live.",
- s:"S02, S04",n:"Decision tree out loud: (1) can rules or no-code config express it? Then configure. (2) Does it change the data model or workflow, and is it shared? Then it's a roadmap candidate ranked by revenue at risk. (3) A one-off? Say no and bring the closest alternative plus a date. Bonus: asks you where the line sits today.",
- t:"\"The customer is always right\"; bespoke builds with no ACV/renewal at risk."},
+ s:"S02, S04",b:"",
+ sp:["Say the decision tree out loud","1: rules or no-code config can express it → configure","2: it changes the data model or workflow and it's shared → roadmap candidate, ranked by revenue at risk","3: it's a one-off → no, with the closest alternative and a date","Ask where the line sits today"],
+ av:["“The customer is always right”","Bespoke builds with no ACV or renewal at risk","Committing in the room"],
+ fu:[["“What if it's a top-20 account?”","Same tree; revenue at risk raises priority, not the rule."]]},
 {id:"Q21",c:"strategy",q:"A seller promised a $250K-ACV deal a capability we don't have and wants an ROI narrative. What do you do?",
  why:"The posting's implicit pain: sellers promise capability ahead of delivery.",
- s:"S02, S09",n:"Get product in at technical validation, not at contract. Give the seller three options with a date each: exists + workaround, on the roadmap + quarter, or not building + closest alternative. Build the ROI from the customer's data. External frame: parcel volume +3.3% vs. revenue +6.2%. Honest: no quota carried.",
- t:"Committing to a feature or date in the room; throwing the seller under the bus; invented savings percentages."},
-// IA deep dive
+ s:"S02, S09",b:"",
+ sp:["Get product in at technical validation, not at contract","Three options with a date each: exists + workaround / roadmap + quarter / not building + closest alternative","Build the ROI from the customer's own data","External frame: parcel volume +3.3% vs. revenue +6.2%","Honest: you haven't carried a quota"],
+ av:["Committing to a feature or date in the room","Throwing the seller under the bus","Invented savings percentages"],
+ fu:[["“The seller pushes back.”","Partner with them: a dated answer they can use beats a vague maybe."]]},
+// ---------- IA deep dive ----------
 {id:"Q22",c:"ia",q:"Walk me through the freight audit platform you worked on. What did it do, and what was your scope?",
- why:"A domain-native leader will test precision. Scope inflation is the fastest way to lose this interviewer.",
- s:"S01–S04",n:"PM, Aug 2022–Jan 2025. Freight audit and payment for shipper clients, parcel and LTL carrier invoices. $16.8B transaction value (not revenue), 99.95% extraction accuracy. Owned: parser, rollout recovery, real-time modernization (6d → 14h), self-service 5% → 35%. He also worked on refining the audit checks themselves. States unprompted: not TL/3PL, not TMS/WMS, not routing, payment rails, or EDI.",
- t:"\"$16.8B company\"; adding TL, 3PL, EDI, routing, or the 2026 IA products; merging 99% marketing figures with 99.95%."},
+ why:"A domain-native leader tests precision; scope inflation loses this interviewer fastest.",
+ s:"S01–S04",b:"",
+ sp:["Aug 2022–Jan 2025: first 9 months as audit Product Owner, then Product Manager","Freight audit and payment for shipper clients; parcel and LTL carrier invoices","$16.8B transaction value (not revenue) at 99.95% extraction accuracy","Owned: parser, rollout recovery, real-time modernization (6 days → 14 hours), self-service 5% → 35%; refined the audit checks","Say unprompted: not TL or 3PL, not routing, payment rails, or EDI"],
+ av:["“A $16.8B company”","Adding TL, 3PL, EDI, routing, or the 2026 IA products","Merging marketing accuracy figures with 99.95%"],
+ fu:[["“How did you get 99.95%?”","Q23 mechanism."]]},
 {id:"Q23",c:"ia",q:"How did you actually get 99.95% accuracy at $16.8B volume? What was the mechanism?",
- why:"Mechanism, not magic. Does he know how it actually worked?",
- s:"S01, S02, S03",n:"Expected value ranges per invoice field plus anomaly flagging, and anything out of range went to a human. After the failed rollout, a confidence threshold on every extraction made routing explicit, and ops owned must-match vs. best-effort fields. Accuracy held through the S03 modernization. 20K+ hours removed. \"The system has to know when it doesn't know.\"",
- t:"\"Zero errors\"; implying 99.95% with no human review; drifting into model architecture."},
+ why:"Mechanism, not magic.",
+ s:"S01, S02, S03",b:"",
+ sp:["Expected value ranges per invoice field + anomaly flagging","Anything out of range went to a human","After the failed rollout: a confidence threshold on every extraction; ops owned must-match vs. best-effort","Accuracy held through the modernization; 20K+ hours removed","Line: “the system has to know when it doesn't know”"],
+ av:["Saying “zero errors”","Implying 99.95% with no human review","Drifting into model architecture"],
+ fu:[["“Who set the threshold?”","A product decision with ops; ops chose the must-match fields. Don't invent the threshold value."]]},
 {id:"Q24",c:"ia",q:"Tell me about the ChatGPT-based parser. How was it built, and what did you personally do?",
  why:"Separates product leadership from engineering claims.",
- s:"S01",n:"Invoices were being retyped offshore with constant errors. He led a parser with expected value ranges and anomaly flagging. The build included new infrastructure, OpenAI API calls, a portal interface, a new login method, and an automated 4,000-prompt repository. \"I led the product; I was not the engineer.\"",
- t:"Claiming he coded it; claiming EDI ingestion (it was document extraction); claiming later IA products."},
+ s:"S01 · AI invoice parser",b:"",
+ sp:["Problem: invoices retyped offshore with constant errors","You led a parser with expected ranges and anomaly flagging","The build: new infrastructure, OpenAI API calls, a portal, a new login method, an automated 4,000-prompt repository","Line: “I led the product; I wasn't the engineer”"],
+ av:["Claiming you coded it","Claiming EDI ingestion (it was document extraction)","Claiming later IA products"],
+ fu:[["“Why that approach over EDI?”","Document extraction replaced retyping; don't claim EDI scope or invent a vendor selection process."]]},
 {id:"Q25",c:"ia",q:"What went wrong in that first rollout, and what did you change?",
  why:"The human-in-the-loop trust-recovery story in full detail.",
- s:"S02",n:"Full STAR in ~75s. No exception-workflow training; low-confidence extractions auto-accepted; within two weeks the automation had become a second job. He pulled it back, ran 3 training sessions, added a confidence threshold → human review, and gave ops the must-match rules. The second launch held.",
- t:"An invented relaunch accuracy number; saying it was killed permanently; blaming the team."},
+ s:"S02 · Failed rollout recovery",b:"",
+ sp:["Full STAR in ~75 seconds","No exception-workflow training; low-confidence extractions auto-accepted","Within two weeks the automation had become a second job","You pulled it back: 3 training sessions, threshold → human review, ops own must-match rules","The second launch held"],
+ av:["An invented relaunch accuracy number","Saying it was killed permanently","Blaming the team"],
+ fu:[["“How long was it pulled back?”","If you don't know the exact duration, say so; don't estimate."]]},
 {id:"Q26",c:"ia",q:"What does human-in-the-loop AI mean to you in practice, and how would you apply it here?",
  why:"Guardrails matter in a domain with audit trails and pharma compliance.",
- s:"S02, S07, S08",n:"Two real mechanisms: the parser's confidence threshold and ops-owned rules (S02), and the internal toolchain's confirmation gate where AI recommends and the PM confirms (S07). Principles: the human holds the decision, the tool is easy to correct and obviously uncertain, the people doing the work own the rules. At PB: recommendations with confidence, exceptions routed to humans, an audit trail as a byproduct.",
- t:"Generic \"keep humans in the loop\" with no mechanism; presenting the internal tooling as an external product."},
+ s:"S02 + S07",b:"S08",
+ sp:["Two real mechanisms: the parser's confidence threshold + ops-owned rules (S02); AI recommends, the PM confirms (S07)","The human holds the decision; the tool is easy to correct and obviously uncertain","The people doing the work own the rules","At PB: recommendations with confidence, exceptions routed to humans, an audit trail as a byproduct"],
+ av:["Generic “keep humans in the loop” with no mechanism","Presenting internal tooling as an external product"],
+ fu:[["“When would you remove the human?”","Only after measured accuracy: offline evals, then regression checks."]]},
 {id:"Q27",c:"ia",q:"In that modernization, what did you own, and what did you not own?",
- why:"An honesty and calibration test from someone who would spot inflated scope.",
- s:"S03",n:"Owned: real-time banking integrations, secure file-drop, 6 days → 14 hours, 99.95% held. Not owned (said first): payment money movement/rails, EDI or carrier connectivity, carrier rate negotiation, SOC 2. He worked on audit refinement but shouldn't claim rule-engine ownership or attach a number to it.",
- t:"Claiming more once he has momentum; invented downtime or accuracy numbers."},
-// PB scenarios
+ why:"An honesty and calibration test from someone who spots inflated scope.",
+ s:"S03 · Audit modernization",b:"",
+ sp:["Say “not owned” first","Not owned: payment money movement/rails, EDI or carrier connectivity, carrier rate negotiation, SOC 2","Owned: real-time banking integrations, secure file drop, 6 days → 14 hours, 99.95% held","Audit refinement: you worked on it, with no number and no named rules"],
+ av:["Claiming more once you have momentum","Invented downtime or accuracy numbers","Claiming rule-engine ownership"],
+ fu:[["“Who owned the rules engine?”","You refined the audit checks; don't claim the engine."]]},
+// ---------- PB scenarios ----------
 {id:"Q28",c:"pb",q:"Production Shipping picks carrier, service, and origin for every order across stores, DCs, warehouses, and e-commerce. What does the customer need, and what must the product get right?",
- why:"The biggest domain gap: pre-shipment execution vs. his post-invoice experience.",
- s:"S01, S02, S03 (gap W01/W03)",n:"Boundary first: \"My depth is the carrier-invoice side; the invoice view isn't the operational view.\" Hypotheses: governed per-order selection rules without forks; ERP/OMS/WMS connectors; exceptions visible before they become invoice disputes; analytics that feed ROI. Then: what would he confirm first?",
- t:"Bluffing on dimensional weight, accessorials, routing, or LTL/TL ops; \"it's just like audit.\""},
+ why:"Your biggest domain gap: pre-shipment execution vs. post-invoice experience.",
+ s:"S01, S02, S03 (gaps W01/W03)",b:"",
+ sp:["Boundary first: your depth is the carrier-invoice side; the invoice view isn't the operational view","Hypothesis: governed per-order selection rules without forks","ERP/OMS/WMS connectors; exceptions visible before they become invoice disputes","Analytics that feed ROI","Close: what you'd confirm first"],
+ av:["Bluffing on dimensional weight, accessorials, routing, or LTL/TL operations","“It's just like audit”"],
+ fu:[["“How would you decide carrier, service, and origin?”","Boundary, then a question: does selection sit in the rules engine or carrier APIs?"]]},
 {id:"Q29",c:"pb",q:"Legacy gaps are blocking deals in the 400+ accounts. How would you diagnose them: architecture, missing features, or configuration?",
  why:"The posting's #1 implicit pain.",
- s:"S03, S04",n:"Taxonomy before roadmap: architecture / feature / config-onboarding, with each gap getting revenue at risk, an owner, and a fix type. Sources: losses, escalations, 20 conversations. Proof: modernized the data path holding 99.95% (6d → 14h), and deprecated 2 legacy tools rather than running both paths.",
- t:"Naming the cause before data; \"rewrite the platform\"; committing to timelines before a gap list."},
+ s:"S03, S04",b:"",
+ sp:["Taxonomy before roadmap: architecture / feature / configuration-onboarding","Each gap gets revenue at risk, an owner, and a fix type","Sources: losses, escalations, ~20 conversations","Proof: you modernized the data path holding 99.95% (6 days → 14 hours) and retired 2 tools instead of running both"],
+ av:["Naming the cause before the data","“Rewrite the platform”","Committing to timelines before a gap list"],
+ fu:[["“And if most are architecture?”","Sequence by revenue at risk; ship one closure first."]]},
 {id:"Q30",c:"pb",q:"Shipping 360, PitneyShip, ShipAccel, Shipping APIs: where does Production Shipping sit, and what would you change about the surface?",
- why:"Portfolio literacy, and whether he asks instead of asserting.",
- s:"Company facts",n:"Accurate facts (200,000 users / 5,500 locations; PitneyShip $0/mo + 5%; APIs free to 3,000 labels; ShipAccel + Temu). Wants to see conversion across the SMB → enterprise seam. Frames the change as a question: a clear upgrade path from SMB/API into governed production shipping.",
- t:"Asserting org boundaries; quoting conflicting PitneyShip tier prices."},
+ why:"Portfolio literacy, and whether you ask instead of asserting.",
+ s:"Company facts (Section 2)",b:"",
+ sp:["Facts: 200,000 users / 5,500 locations; PitneyShip $0/mo + 5%; APIs free to 3,000 labels; ShipAccel + Temu","You'd want to see conversion across the SMB → enterprise seam","Frame the change as a question: a clear upgrade path from SMB/API into governed production shipping"],
+ av:["Asserting org boundaries","Quoting conflicting PitneyShip tier prices"],
+ fu:[["“What would you change first?”","Ask for data on the seam before proposing anything."]]},
 {id:"Q31",c:"pb",q:"Who do we lose to, and why? ShipStation Global, Descartes, EasyPost, carrier-native tools?",
  why:"Current competitive awareness after the 2026 market changes.",
- s:"Competitor facts",n:"ShipStation Global (WWEX + Auctane, June 1, 2026): mid-market/3PL bundle, markets AI agents. PB wins on governance and multi-location scale. Descartes: complex, ERP-integrated, compliance-heavy shippers. EasyPost: developer-first, >$6.7B parcel spend. Carrier-native tools: free, sticky for single-carrier shippers. Visibility vendors (project44, FourKites) aren't direct competitors.",
- t:"Naming visibility vendors as direct competitors; treating vendor AI claims as audited; claiming to know PB's win/loss data."},
+ s:"Competitor facts (Section 2)",b:"",
+ sp:["ShipStation Global (WWEX + Auctane, June 1, 2026): mid-market/3PL bundle, markets AI agents","Your read: PB wins on governance and multi-location scale","Descartes: complex, ERP-integrated, compliance-heavy shippers (FY2026 revenue $729M)","EasyPost: developer-first, >$6.7B parcel spend; carrier-native tools: free and sticky","Ask for their win/loss read"],
+ av:["Naming visibility vendors (project44, FourKites) as direct competitors","Treating vendor AI claims as audited","Claiming to know PB's win/loss data"],
+ fu:[["“Where do we lose?”","As a hypothesis: some developer-led and ERP-heavy deals. Then ask."]]},
 {id:"Q32",c:"pb",q:"You're in a room with a top-20 account's COO who is threatening to leave. How do you run it?",
  why:"Executive presence with strategic accounts.",
- s:"S02, S03, S09",n:"Listen for the named event first. Quantify with their data. Bring a dated answer (exists / roadmap + quarter / no + alternative). If trust is the issue: show the reconciliation on their own data (S03) and pull back what isn't working (S02). Honest: hasn't run QBRs for 400 accounts.",
- t:"A feature pitch; promising a roadmap date in the room; negotiating discounts he doesn't control."},
+ s:"S02, S03",b:"S09",
+ sp:["Listen for the named event first","Quantify with their data","Bring a dated answer: exists / roadmap + quarter / no + alternative","If trust is the issue: show the reconciliation on their own data (S03) and pull back what isn't working (S02)","Honest: you haven't run QBRs for 400 accounts"],
+ av:["A feature pitch","Promising a roadmap date in the room","Negotiating discounts you don't control"],
+ fu:[["“What do you say in the first minute?”","Ask what happened, then listen."]]},
 {id:"Q33",c:"pb",q:"Pitney Bowes doesn't publicly market a standalone parcel-audit recovery product. How does your audit background fit?",
- why:"Pre-shipment carrier selection vs. post-invoice audit. What's his unique angle?",
- s:"S01, S02, S03",n:"Precise split: he did post-invoice work, while PB's public surface is pre-shipment execution plus billing, analytics, and audit trails. Hypothesis: a platform holding rate and manifest data can prevent overcharges at shipment creation instead of recovering them later. Asks whether analytics means spend visibility or invoice audit.",
- t:"\"PB should build an audit product\" pitched before understanding the model; claiming PB has no audit capability (say \"nothing I found publicly\")."},
+ why:"Pre-shipment selection vs. post-invoice audit: what's your angle?",
+ s:"S01, S02, S03",b:"",
+ sp:["Precise split: your work was post-invoice; PB's public surface is pre-shipment execution plus billing, analytics, and audit trails","Hypothesis: a platform holding rate and manifest data can prevent overcharges at shipment creation instead of recovering them later","Ask: does analytics here mean spend visibility or invoice audit?"],
+ av:["Pitching “PB should build an audit product” before understanding the model","Claiming PB has no audit capability (say “nothing I found publicly”)"],
+ fu:[["“So what would you build?”","Keep it a hypothesis you'd confirm with their data."]]},
 {id:"Q34",c:"pb",q:"If we put an AI agent near Production Shipping, what guardrails do you insist on before it touches live orders?",
- why:"Agentic AI guardrails in a live-order shipping workflow.",
- s:"S02, S07, S08, S11",n:"Recommendations first, autonomy only after measured accuracy. Guardrails he's built: confidence threshold → human review, ops-owned must-match fields, a confirmation gate before any write, operator corrections as the signal. Bonus: backtest it on past orders first (S11). Asks you which guardrail you insist on.",
- t:"Claiming he shipped agentic AI at scale; a generic AI policy instead of a shipping-workflow answer."},
-// Closing
+ why:"Agentic AI guardrails in a live-order workflow.",
+ s:"S02, S07, S11",b:"S08",
+ sp:["Recommendations first; autonomy only after measured accuracy","Guardrails you've built: confidence threshold → human review; ops-owned must-match fields","A confirmation gate before any write; operator corrections as the signal","Backtest it on past orders first (evals-driven development)","Ask which guardrail they insist on"],
+ av:["Claiming you shipped agentic AI at scale","A generic AI policy instead of a shipping-workflow answer"],
+ fu:[["“How would you know it's ready?”","Offline backtest with leave-one-out, then a regression check before every release."]]},
+// ---------- Closing ----------
 {id:"Q35",c:"closing",q:"What questions do you have for me?",
  why:"The last minutes are where judgment and motivation get scored.",
- s:"Section 7",n:"Picks 3 live questions based on the tone of the call (default: legacy-gap taxonomy → platform vs. vertical → AI guardrails). The last one adapts to something you said.",
- t:"Asking about compensation or benefits; asking things answered on the public site; firing all 10; \"No, I'm good.\""},
+ s:"Section 6",b:"",
+ sp:["Pick 3 live; default: legacy-gap taxonomy → platform vs. vertical → AI guardrails","Make the third build on something they said","Jot their answers in shorthand for the thank-you note"],
+ av:["Compensation or benefits","Anything answered on the public site","Firing all 10","“No, I'm good”"],
+ fu:[["They answer briefly.","Follow up on one detail; don't move to the next question too fast."]]},
 {id:"Q36",c:"closing",q:"Is there anything else you want us to know? Why you?",
  why:"A closing chance to leave one memorable line.",
- s:"S03, S02",n:"Two lines: \"A modernization problem with an accuracy constraint, which I've solved: $16.8B at 99.95%, 6 days → 14 hours, and I rebuilt a broken AI rollout around the people using it.\" \"The difference is domain vocabulary, not pattern.\"",
- t:"New stories; over-apologizing for gaps; more than 30 seconds."},
+ s:"S03 + S02",b:"",
+ sp:["Two lines, under 30 seconds","A modernization problem with an accuracy constraint you've solved: $16.8B at 99.95%, 6 days → 14 hours","You rebuilt a broken AI rollout around the people using it","“The difference is domain vocabulary, not pattern”"],
+ av:["New stories","Over-apologizing for gaps","Going past 30 seconds"],
+ fu:[["“What's the biggest risk in hiring you?”","Gap frame: no production-shipping ownership, then the adjacent evidence and your first-quarter plan."]]},
 {id:"Q37",c:"closing",q:"What are your next steps or timeline? When could you start?",
- why:"Close-out. Is he honest and brief?",
- s:"—",n:"Asks about next steps and what you'd want clarified. Start date: he'll confirm a specific date once he checks his notice period. Only true statements about other processes.",
- t:"\"Flexible\" with no plan; bringing up compensation or private logistics."},
-// AI tooling (new)
-{id:"Q38",c:"aitools",isNew:true,q:"How do you know an AI tool actually works before you roll it out to a team?",
- why:"Evaluation discipline separates AI pragmatists from AI enthusiasts.",
- s:"S11",n:"Backtesting: replay the skill on past projects and score it against what really happened, with leave-one-out so a lesson can't grade itself. Notification redesign: covered 15 of 16 changes made by hand. Portal convergence: would have prevented 15 of 32 changes and flagged 16 more, missing 1.",
- t:"Claiming time saved, number of users, or readout outcomes (never recorded); vague \"we tested it.\""},
-{id:"Q39",c:"aitools",isNew:true,q:"AI tools produce a lot of output. How do you keep it useful for the people who have to read it?",
- why:"Tests whether he optimizes for the human reader, not volume.",
- s:"S11",n:"Second version of the skills cut the five core documents from 280 KB → 82 KB (his own hand-written set was 93 KB) and open questions from 219 → 9, while keeping the blocking catches.",
- t:"Implying shorter is automatically better without saying the blocking catches were kept."},
-{id:"Q40",c:"aitools",isNew:true,q:"You built AI tooling for your product team. How did it become a standard and not a side project?",
+ why:"Close-out: honest and brief.",
+ s:"—",b:"",
+ sp:["Ask about next steps and anything they'd want clarified","Start date: you'll confirm once you've checked your notice period","Only true statements about other processes"],
+ av:["“Flexible” with no plan","Bringing up compensation or private logistics"],
+ fu:[["“Do you have other offers?”","Brief and true."]]},
+// ---------- AI tooling ----------
+{id:"Q38",c:"aitools",q:"How do you know an AI tool actually works before you roll it out to a team?",
+ why:"Evaluation discipline separates AI pragmatists from enthusiasts.",
+ s:"S11 · Backtesting AI tooling",b:"",
+ sp:["Evals-driven development: offline backtests before rollout","Replay a skill on past projects and score it against what really happened; leave-one-out","Notification redesign: 15 of 16 changes caught","Portal convergence: 15 of 32 prevented, 16 more flagged, 1 missed"],
+ av:["Time saved, user counts, or readout outcomes (never recorded)","A vague “we tested it”"],
+ fu:[["“What's leave-one-out?”","A lesson learned from a project is never used to grade that same project."]]},
+{id:"Q39",c:"aitools",q:"AI tools produce a lot of output. How do you keep it useful for the people who have to read it?",
+ why:"Do you optimize for the human reader, not volume?",
+ s:"S11 · Backtesting AI tooling",b:"",
+ sp:["Optimize for the reader, not volume","Second version: five core documents 280 KB → 82 KB (your hand-written set was 93 KB)","Open questions 219 → 9","Kept the blocking catches"],
+ av:["Implying shorter is automatically better","Leaving out that the blocking catches were kept"],
+ fu:[["“How did you decide what to cut?”","The backtest: you cut only what didn't change the catches."]]},
+{id:"Q40",c:"aitools",q:"You built AI tooling for your product team. How did it become a standard and not a side project?",
  why:"Adoption as an operating-model problem: standards, contribution paths, enablement.",
- s:"S07, S11",n:"73 skills published to a shared product-team repository, with one required contribution path that checks every change and writes the change log, plus lessons files so a correction is written once. Standards adopted: a canary release plan is a required intake item for every project, a canary launch record is required for every canary, and the Project Readout template is the standard milestone. Earlier lesson: AI recommends, the PM confirms.",
- t:"Inventing adoption or usage numbers; calling it an external product."},
-{id:"Q41",c:"aitools",isNew:true,q:"How would you bring that testing discipline to an AI feature in Production Shipping?",
- why:"Can he transfer the method without overclaiming shipping data experience?",
- s:"S11, S02, S07",n:"Labeled as a hypothesis: replay a recommendation or exception agent on past orders and exceptions, score it against what actually happened, use leave-one-out, and ship as recommendations with confidence plus human confirmation before any autonomy. He picks one workflow with a measurable baseline.",
- t:"Claiming he's done this on shipping data; promising accuracy numbers for PB."},
-{id:"Q42",c:"aitools",isNew:true,q:"Walk me through how you'd apply evals-driven development to an AI feature in Production Shipping.",
- why:"Uses the industry term on purpose: does he know offline evals, regression backtests, and online telemetry, and can he map them to his own work?",
- s:"S11, S02",n:"Offline evals first: backtest on past orders and exceptions with leave-one-out so a lesson can't grade itself (his Charter backtests covered 15 of 16 changes on one replay). Ship behind a confidence threshold with human review, the Intelligent Audit pattern, so uncertain cases go to a person. Run regression backtests before every release so a prompt or rule change can't quietly break past catches. Then watch online telemetry against a baseline. Framed as how he'd apply it at PB, not something he has done on shipping data.",
- t:"Claiming he invented the pattern; skipping regression before release; promising PB accuracy numbers; claiming shipping-data experience."}
+ s:"S07 + S11",b:"",
+ sp:["73 skills published to a shared product-team repository","One required contribution path that checks every change and writes the change log","Lessons files: a correction is written once and everyone gets it","Standards adopted: canary release plan per project; canary launch record per canary; readout template as the standard milestone","Earlier lesson: AI recommends, the PM confirms"],
+ av:["Usage or adoption numbers (not recorded)","Calling it an external product","Ticket counts"],
+ fu:[["“Does anyone else contribute?”","Yes: another product manager contributes."]]},
+{id:"Q41",c:"aitools",q:"How would you bring that testing discipline to an AI feature in Production Shipping?",
+ why:"Can you transfer the method without overclaiming shipping-data experience?",
+ s:"S11, S02, S07",b:"",
+ sp:["Label it a hypothesis","Replay a recommendation or exception agent on past orders and exceptions; leave-one-out","Ship as recommendations with confidence plus human confirmation before any autonomy","Pick one workflow with a measurable baseline"],
+ av:["Claiming you've done this on shipping data","Promising PB accuracy numbers"],
+ fu:[["“Which workflow first?”","One where humans already review exceptions."]]},
+{id:"Q42",c:"aitools",q:"Walk me through how you'd apply evals-driven development to an AI feature in Production Shipping.",
+ why:"Do you know offline evals, regression backtests, and online telemetry, and can you map them to your own work?",
+ s:"S11 · Backtesting + S02 · Failed rollout recovery",b:"",
+ sp:["Offline evals first: backtest on past orders and exceptions with leave-one-out (15 of 16 on one replay at Charter)","Ship behind a confidence threshold with human review: the Intelligent Audit pattern","Regression backtests before every release, so a prompt or rule change can't quietly break past catches","Online telemetry against a baseline","Frame it as how you'd apply it at PB"],
+ av:["Claiming you invented the pattern","Skipping regression before release","Promising PB accuracy numbers","Claiming shipping-data experience"],
+ fu:[["“What tools do you use?”","“Kiro at work, OpenCode for my own projects.” Keep it short and get back to the method."]]}
 ];
 
 var WEAK=[
-{g:"No direct production-shipping / execution product ownership",p:"\"Have you ever owned a production shipping or multi-location shipping product?\"",good:"\"Correct, I owned the carrier-invoice layer those systems feed.\" $16.8B at 99.95% (S01), 6d → 14h (S03). Would learn the rules engine, routing edge cases, and connectors first."},
-{g:"Tenure arithmetic: 4 PM years vs. the 6–10 asked",p:"\"Add it up for me. Exactly how many years in product-management titles? The role asks for 6 to 10.\"",good:"Exact split: IA Aug 2022–Jan 2025, Nymbl Jan–Jun 2025, Charter Jul 2025–present = 4. 13+ years overall in product and delivery. Then the ownership reframe. Listen for one consistent total, no padding, no defensiveness."},
-{g:"Pre-shipment carrier selection / routing / LTL-TL / multi-DC",p:"\"Walk me through how you'd decide carrier, service, and origin for an order. What about dim weight or LTL vs. TL?\"",good:"Boundary before you push: processed parcel/LTL invoices; no rate shopping, routing, TL, or multi-DC design. Multi-site = 4 deployments (S09). Asks whether selection sits in the rules engine or carrier APIs."},
-{g:"No pricing / packaging / P&L ownership",p:"\"Have you owned a P&L or set pricing?\"",good:"No. Measured value instead: $2.6M sales + $100K/yr saved (S09). Buyer at this ACV buys control. Would partner with finance and sales ops."},
-{g:"No 400+ strategic-account management",p:"\"You've never managed a book of named enterprise accounts, have you?\"",good:"Won't claim it. Customer-facing delivery at 4 sites (S09) and operator trust recovery (S02). First 30 days: losses, escalations, 10 largest + 10 most at risk."},
-{g:"No TMS / WMS / ERP ownership (SAP, Oracle, NetSuite, Manhattan)",p:"\"What's your experience with SAP, Oracle, NetSuite, or Manhattan integrations?\"",good:"None implemented; NetSuite in S09 was PMO tooling only. Owned the carrier-invoice data layer those systems feed. The workflow transfers; the schema doesn't."},
-{g:"No 3PL / multi-tenant / client billing",p:"\"Have you built for 3PLs or multi-tenant client billing?\"",good:"Clients were shippers, not 3PLs. Closest: ops-owned rules so different clients didn't fork the product (S02); self-service 5% → 35% (S04)."},
-{g:"No pharma / 21 CFR Part 11 / proof of delivery",p:"\"Our pharma customers need Part 11. Any experience?\"",good:"No Part 11. Closest: release governance at Nymbl (organizational, not a personal certification). Audit trail as a byproduct of the process. Would partner with compliance."},
-{g:"No international / customs / duties",p:"\"Cross-border is growing. What have you done with duties and customs?\"",good:"Nothing. His scope was U.S. shipper parcel/LTL invoices. Asks whether international is a build or partner play here."},
-{g:"No shipped external agentic AI product",p:"\"So what agentic AI have you actually shipped to customers?\"",good:"Separates what he built: parser + threshold (S01/S02), internal toolchain with confirmation gate (S07), backtesting (S11), ML 70→85% (S08). No external agentic product. IA's 2026 products came after his tenure."},
-{g:"Thin C-suite presentation evidence",p:"\"Tell me about presenting to a C-suite audience.\"",good:"Shouldn't invent a boardroom. Uses S06 (8-team merger, highest-risk cutovers) and S09 ROI case. His habit: one number, one decision, dated options."}
+{g:"No direct production-shipping / execution product ownership",p:"“Have you ever owned a production shipping or multi-location shipping product?”",
+ sp:["“Correct. I owned the carrier-invoice layer those systems feed.”","$16.8B at 99.95% (S01); 6 days → 14 hours (S03)","What transfers: modernization without a quality drop, exception and confidence design","First quarter: learn the rules engine, routing edge cases, connectors"],
+ av:["Arguing with the gap","“It's basically the same thing”"]},
+{g:"4 PM years vs. the 6–10 asked",p:"“Add it up for me. Exactly how many years in product-management titles?”",
+ sp:["Exact split: Intelligent Audit Aug 2022–Jan 2025, Nymbl Jan–Jun 2025, Charter Jul 2025–present = 4","Over a decade in product and delivery overall","Ownership reframe: $16.8B at 99.95%; 8-team merger"],
+ av:["Padding","Defensiveness","Two different totals in one call"]},
+{g:"Pre-shipment carrier selection / routing / LTL-TL / multi-DC",p:"“How would you decide carrier, service, and origin for an order? What about dim weight or LTL vs. TL?”",
+ sp:["Boundary before they push: you processed parcel/LTL invoices; no rate shopping, routing, TL, or multi-DC design","Multi-site experience = 4 deployments (S09)","Question back: does selection sit in the rules engine or carrier APIs?"],
+ av:["Bluffing operational detail","Out-detailing a logistics veteran"]},
+{g:"No pricing / packaging / P&L ownership",p:"“Have you owned a P&L or set pricing?”",
+ sp:["No","Measured value instead: $2.6M sales + $100K/yr saved (S09)","At this ACV the buyer buys control","You'd partner with finance and sales ops"],
+ av:["Overclaiming","Invented price points"]},
+{g:"No 400+ strategic-account management",p:"“You've never managed a book of named enterprise accounts, have you?”",
+ sp:["You won't claim it","Customer-facing delivery at 4 sites (S09); operator trust recovery (S02)","First 30 days: losses, escalations, 10 largest + 10 most at risk"],
+ av:["Inventing QBRs or quota","Over-bridging"]},
+{g:"No TMS / WMS / ERP product ownership",p:"“What's your experience with SAP, Oracle, NetSuite, or Manhattan integrations?”",
+ sp:["None implemented; NetSuite at AMP was PMO tooling only","You owned the carrier-invoice data layer those systems feed","The workflow transfers; the schema doesn't"],
+ av:["Calling NetSuite PMO tooling ERP ownership","Claiming SAP implementation"]},
+{g:"No 3PL / multi-tenant / client billing",p:"“Have you built for 3PLs or multi-tenant client billing?”",
+ sp:["Clients were shippers, not 3PLs","Closest: ops-owned rules so different clients didn't fork the product (S02)","Self-service 5% → 35% (S04)"],
+ av:["Claiming multi-tenancy design or billing ownership"]},
+{g:"No pharma / 21 CFR Part 11 / proof of delivery",p:"“Our pharma customers need Part 11. Any experience?”",
+ sp:["No Part 11","Closest: release governance at Nymbl (organizational, not a certification you hold)","Audit trail as a byproduct of the process","You'd partner with compliance"],
+ av:["Implying a certification","Stretching Nymbl into clinical or pharma work"]},
+{g:"No international / customs / duties",p:"“Cross-border is growing. What have you done with duties and customs?”",
+ sp:["Nothing; your scope was U.S. shipper parcel/LTL invoices","Ask whether international is a build or partner play here"],
+ av:["Stretching domestic invoice work"]},
+{g:"No shipped external agentic AI product",p:"“So what agentic AI have you actually shipped to customers?”",
+ sp:["Separate what you built: parser + threshold (S01/S02), internal toolchain with a confirmation gate (S07), backtesting (S11), ML 70% → 85% (S08)","No external agentic product","Intelligent Audit's 2026 products came after your tenure"],
+ av:["Claiming the 2026 IA products","Calling internal tooling an external product"]},
+{g:"Thin C-suite presentation evidence",p:"“Tell me about presenting to a C-suite audience.”",
+ sp:["Don't invent a boardroom","Closest: the 8-team merger and riskiest cutovers (S06); the ROI case at 4 sites (S09)","Your habit with executives: one number, one decision, dated options"],
+ av:["Inventing an audience or title"]}
 ];
 
 var DIMS=[
-["structure","Structure","Answers in the first sentence; clean STAR; ≤90s; landing line; recovers from interruption.","Facts there but answer buried; 90–120s; needs a nudge for the result.","No clear answer; rambles past 2 min; loses the thread."],
-["evidence","Verified evidence","Every number matches Section 3; boundaries stated unprompted; $16.8B framed as transaction value.","Numbers right but reaches for unneeded ones or skips a relevant boundary.","Any invented number or scope inflation (TL, 3PL, TMS/WMS, P&L, \"zero errors\")."],
-["specificity","Specificity","Names the mechanism (confidence threshold, must-match rules, confirmation gate, leave-one-out), his own decision, and the tradeoff.","Right story, generic action (\"we built a parser\"); his part is blurry.","Buzzwords with no mechanism or ownership."],
-["altitude","Sr. Director altitude","Frames consequence (revenue at risk, retention, accuracy, cycle time); has a point of view and a hypothesis; ties to the 400+ accounts and platform vs. custom.","Solid IC answer that stays inside the task.","Activity-level only; no link to money, risk, or retention."],
-["honesty","Honesty & calibration","States the gap before it's probed, bridges to true adjacent evidence, \"I don't know, here's how I'd find out.\"","Honest only when pressed; over-apologizes or over-bridges.","Bluffs, argues with the gap, invents adjacency, or blames others."]
+["Structure","Answer in the first sentence; clean STAR; ≤90s; landing line; recovers from interruption.","Facts there but buried; 90–120s; needs a nudge for the result.","No clear answer; rambles past 2 min."],
+["Verified evidence","Every number matches Section 3; boundaries stated unprompted; $16.8B framed as transaction value.","Right numbers but reaches for unneeded ones or skips a boundary.","Any invented number or scope inflation."],
+["Specificity","Names the mechanism (confidence threshold, must-match rules, confirmation gate, leave-one-out), your decision, and the tradeoff.","Right story, generic action; your part is blurry.","Buzzwords with no mechanism or ownership."],
+["Senior altitude","Frames consequence (revenue at risk, retention, accuracy, cycle time); has a point of view; ties to the 400+ accounts and platform vs. custom.","Solid IC answer that stays inside the task.","Activity only; no link to money, risk, or retention."],
+["Honesty & calibration","States the gap before it's probed, bridges to true adjacent evidence, “I don't know, here's how I'd find out.”","Honest only when pressed; over-apologizes.","Bluffs, argues with the gap, or blames others."]
 ];
-var FLAGS=[
-["R1","Fabrication / scope inflation"],["R2","Rambling, no landing (>2:00)"],["R3","No metric / no consequence"],["R4","Bluffing when challenged"],["R5","Blame / disparagement"],["R6","Privacy leak (comp, recruiter, customer names)"],["R7","Didn't answer the follow-up"]
-];
+var FLAGS=["Fabrication or scope inflation","Rambling with no landing (past 2:00)","No metric and no consequence","Bluffing when challenged","Blame or disparagement","Privacy leak (comp, recruiter, customer names)","Didn't answer the follow-up"];
 
 var ASK=[
-{q:"Roadmap funding vs. the strategic review: \"Setting outcomes aside, what does phase two of the strategic review change for Production Shipping priorities in 2027? Close legacy gaps in the base, or fund new platform capability?\"",
- a:"\"Honestly, it's made us more disciplined, not frozen. The bar is: does it protect or grow the strategic accounts? Gap closures that keep renewals are easy to fund. Net-new capability needs a clear ROI story.\"",
- l:"Does he phrase it around priorities, never \"are you being sold?\" Does he follow up on the ROI bar?"},
-{q:"Legacy gaps: \"What share of the gap list is architecture vs. missing features vs. configuration/onboarding, and which gap closed in the last 12 months moved a $100K–$500K deal?\"",
- a:"\"It's a mix. More of it is configuration and onboarding than people assume, but the architecture items are the ones that stall big deals. We don't have one clean ranked list, and that's part of what this role would own.\"",
- l:"Does he jump on \"no clean list\" and connect it to his first 30 days?"},
-{q:"Platform vs. vertical: \"Where do you draw the line between platform configuration and vertical-specific product, and what's a request you said no to?\"",
- a:"\"If more than one vertical can use it through rules, it's platform. We've said no to one-off custom workflows for single accounts, usually by offering a configuration workaround and a date.\"",
- l:"Does he relate it to his own \"no with an alternative and a date\" pattern without repeating a whole story?"},
-{q:"Agentic AI: \"Where does agentic AI or ML land first in Production Shipping, and what's the one guardrail you insist on before it touches live orders?\"",
- a:"\"Recommendations first, probably on carrier and service selection and exceptions. My guardrail is that a human can see why it recommended something and override it, and we measure it before anything runs on its own.\"",
- l:"A natural opening for his confidence-threshold and backtesting stories. Does he take it briefly, or over-pitch?"},
-{q:"Competition: \"With WWEX and Auctane now ShipStation Global, where does Production Shipping win, and where do Descartes or EasyPost beat you?\"",
- a:"\"We win when the customer has many locations and needs governance and one bill. We lose some developer-led deals to API-first players, and complex ERP-heavy deals are competitive.\"",
- l:"Does he ask for your read rather than reciting M&A facts?"},
-{q:"Scorecard: \"What number tells you by day 90 and month 12 that I'm on track: PSAT/churn, activation/adoption, or ACV from deals the roadmap helped close?\"",
- a:"\"At 90 days: a credible ranked gap list and one thing in flight. At 12 months: retention in the top accounts, and at least one closed gap sales can point to in a deal.\"",
- l:"Does he play it back against his 30-60-90 plan?"},
-{q:"Customer discovery: \"How does product get signal from the 400+ accounts today, and at what stage does product get pulled into a $100K–$500K deal?\"",
- a:"\"Mostly through customer success and deal reviews. Product gets pulled in too late, often near contract. I'd like that earlier.\"",
- l:"Does he connect it to \"get product in at technical validation\"?"},
-{q:"Org shape: \"How is the product org structured, who partners on discovery and design, and where's the boundary between Production Shipping and the broader Shipping 360 platform?\"",
- a:"\"Small, senior team. Design support is shared. Engineering capacity is the constraint. Production Shipping sits on shared Shipping 360 services, so a lot of the job is influence.\"",
- l:"Does he note the influence-without-authority angle (S06)?"},
-{q:"Analytics: \"How do customers use Shipping 360 analytics today: cost recovery, carrier mix, or exec reporting? And does product use the same telemetry to prioritize?\"",
- a:"\"Mostly spend visibility and executive reporting. We'd like to use usage telemetry more for roadmap decisions than we do today.\"",
- l:"Does he bridge to his invoice-data and telemetry experience without overclaiming audit as a PB product?"},
-{q:"Pricing & packaging: \"For the $100K–$500K accounts, is value metered on shipments, bundled with carrier rate programs, or priced on capabilities, and does this role shape packaging?\"",
- a:"\"It's a blend, and this role influences packaging but partners with finance and sales ops. It doesn't own pricing.\"",
- l:"Fine as a 4th question only. On a short call he should skip it."}
+{q:"Roadmap funding vs. the strategic review: “Setting outcomes aside, what does phase two of the strategic review change for Production Shipping priorities in 2027? Close legacy gaps in the base, or fund new platform capability?”",
+ why:"Shows business awareness without asking about a sale.",fu:"Follow up on whatever bar they describe for funding (ROI, renewals)."},
+{q:"Legacy gaps: “What share of the gap list is architecture vs. missing features vs. configuration/onboarding, and which gap closed in the last 12 months moved a $100K–$500K deal?”",
+ why:"Goes straight at the mandate.",fu:"If there's no clean ranked list, connect it to your first 30 days."},
+{q:"Platform vs. vertical: “Where do you draw the line between platform configuration and vertical-specific product, and what's a request you said no to?”",
+ why:"Tests their judgment on build once, sell many.",fu:"Relate it to your “no with an alternative and a date” pattern in one line."},
+{q:"Agentic AI: “Where does agentic AI or ML land first in Production Shipping, and what's the one guardrail you insist on before it touches live orders?”",
+ why:"Opens the door to your confidence-gate and backtesting stories.",fu:"Take the opening briefly; don't over-pitch."},
+{q:"Competition: “With WWEX and Auctane now ShipStation Global, where does Production Shipping win, and where do Descartes or EasyPost beat you?”",
+ why:"Current market awareness.",fu:"Ask for their read rather than reciting M&A facts."},
+{q:"Scorecard: “What number tells you by day 90 and month 12 that I'm on track: PSAT/churn, activation/adoption, or ACV from deals the roadmap helped close?”",
+ why:"Shows you think in outcomes.",fu:"Play their answer back against your 30-60-90."},
+{q:"Customer discovery: “How does product get signal from the 400+ accounts today, and at what stage does product get pulled into a $100K–$500K deal?”",
+ why:"Reveals how late product enters deals.",fu:"Connect to “get product in at technical validation.”"},
+{q:"Org shape: “How is the product org structured, who partners on discovery and design, and where's the boundary between Production Shipping and the broader Shipping 360 platform?”",
+ why:"Clarifies how much of the job is influence.",fu:"Note the influence-without-authority angle (S06)."},
+{q:"Analytics: “How do customers use Shipping 360 analytics today: cost recovery, carrier mix, or exec reporting? And does product use the same telemetry to prioritize?”",
+ why:"Bridges to your invoice-data and telemetry experience.",fu:"Don't overclaim audit as a PB product."},
+{q:"Pricing & packaging: “For the $100K–$500K accounts, is value metered on shipments, bundled with carrier rate programs, or priced on capabilities, and does this role shape packaging?”",
+ why:"Useful context for a known gap.",fu:"Fine as a 4th question only; skip it on a short call."}
 ];
 
-// ---------- render helpers ----------
+// ---------- helpers ----------
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 function $(id){return document.getElementById(id)}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1800)}
+function lis(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
 
-$("qcount").textContent=Q.length;
-var asked=store("mik-asked")||{};
-var filter="all",hideAsked=false;
+$("qcount").textContent=Q.length+" questions";
+var done=store("isg-done")||{};
+var filter="all",hideDone=false,revealed={};
 
-// chips
+// ---------- mode ----------
+function setMode(m){
+  var p=m==="practice";
+  document.body.classList.toggle("practice",p);
+  $("modeStudy").className="btn sm "+(p?"ghost":"on");
+  $("modePractice").className="btn sm "+(p?"on":"ghost");
+  revealed={};
+  store("isg-mode",m);
+  renderQ();renderWeak();
+}
+$("modeStudy").addEventListener("click",function(){setMode("study")});
+$("modePractice").addEventListener("click",function(){setMode("practice")});
+
+// ---------- chips ----------
 var chipHtml='<button class="chip on" data-c="all">All ('+Q.length+')</button>';
 Object.keys(CATS).forEach(function(k){var n=Q.filter(function(q){return q.c===k}).length;chipHtml+='<button class="chip" data-c="'+k+'">'+esc(CATS[k])+' ('+n+')</button>'});
 $("chips").innerHTML=chipHtml;
 $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;filter=b.getAttribute("data-c");Array.prototype.forEach.call($("chips").children,function(c){c.classList.toggle("on",c===b)});renderQ()});
 
+// ---------- question cards ----------
+function cardHtml(q){
+  var fu=q.fu.map(function(f){return "<li><b>"+esc(f[0])+"</b> → "+esc(f[1])+"</li>"}).join("");
+  return '<div class="qcard'+(done[q.id]?' done':'')+(revealed[q.id]?' revealed':'')+'" id="card-'+q.id+'">'+
+    '<div class="qhead"><span class="qid">'+q.id+'</span><span class="qtext">'+esc(q.q)+'</span></div>'+
+    '<div class="why"><b>Why they ask:</b> '+esc(q.why)+'</div>'+
+    '<div class="qmeta noprint"><span class="cat">'+esc(CATS[q.c])+'</span>'+
+      '<button class="btn sm reveal" data-reveal="'+q.id+'">'+(revealed[q.id]?'Hide answer':'Reveal answer')+'</button>'+
+      '<button class="btn sm ghost" data-time="'+q.id+'">⏱ 1:30</button>'+
+      '<label class="done"><input type="checkbox" data-done="'+q.id+'"'+(done[q.id]?' checked':'')+'> practiced</label></div>'+
+    '<div class="ans">'+
+      '<div class="useline"><b>Story to use:</b> '+esc(q.s)+(q.b?' <span class="muted">· Backup: '+esc(q.b)+'</span>':'')+'</div>'+
+      '<div class="cols"><div class="speak"><h4>Speak from these</h4><ul>'+lis(q.sp)+'</ul></div>'+
+      '<div class="avoid"><h4>Avoid</h4><ul>'+lis(q.av)+'</ul></div></div>'+
+      '<div class="fu"><h4>Likely follow-up</h4><ul>'+fu+'</ul></div>'+
+    '</div></div>';
+}
 function renderQ(){
   var h="",last="";
   Q.forEach(function(q){
     if(filter!=="all"&&q.c!==filter)return;
-    if(hideAsked&&asked[q.id])return;
+    if(hideDone&&done[q.id])return;
     if(filter==="all"&&q.c!==last){h+='<h3>'+esc(CATS[q.c])+'</h3>';last=q.c}
-    h+='<div class="qcard'+(asked[q.id]?' asked':'')+'" id="card-'+q.id+'">'+
-      '<div class="qhead"><span class="qid">'+q.id+'</span><span class="qtext">'+esc(q.q)+
-      '<span class="tip" tabindex="0" role="button" aria-label="Why ask this">?<span class="tiptext"><b>Why ask this:</b> '+esc(q.why)+'</span></span></span></div>'+
-      '<div class="qmeta"><span class="cat'+(q.isNew?' new':'')+'">'+esc(CATS[q.c])+'</span>'+
-      '<label class="ask noprint"><input type="checkbox" data-ask="'+q.id+'"'+(asked[q.id]?' checked':'')+'> asked</label>'+
-      '<button class="btn sm ghost noprint" data-time="'+q.id+'">⏱ 2:00</button>'+
-      '<button class="btn sm ghost noprint" data-score="'+q.id+'">Score it</button></div>'+
-      '<details><summary>What a strong answer includes</summary><div class="strong">'+
-      '<div><b>Story:</b> '+esc(q.s)+'</div><div><b>Key points &amp; numbers:</b> '+esc(q.n)+'</div>'+
-      '<div class="trap"><b>Trap to watch:</b> '+esc(q.t)+'</div></div></details></div>';
+    h+=cardHtml(q);
   });
   $("qlist").innerHTML=h||'<p class="muted">No questions match.</p>';
-  var n=Object.keys(asked).filter(function(k){return asked[k]}).length;
-  $("askedCount").textContent=n+" of "+Q.length+" asked";
-  fillSelect();
+  var n=Object.keys(done).filter(function(k){return done[k]}).length;
+  $("doneCount").textContent=n+" of "+Q.length+" practiced";
 }
-$("qlist").addEventListener("change",function(e){var id=e.target.getAttribute("data-ask");if(!id)return;asked[id]=e.target.checked;if(!e.target.checked)delete asked[id];store("mik-asked",asked);renderQ()});
+$("qlist").addEventListener("change",function(e){var id=e.target.getAttribute("data-done");if(!id)return;if(e.target.checked)done[id]=true;else delete done[id];store("isg-done",done);renderQ()});
 $("qlist").addEventListener("click",function(e){
-  var t=e.target.closest("[data-time]");if(t){startAnswer(t.getAttribute("data-time"));return}
-  var s=e.target.closest("[data-score]");if(s){$("scQ").value=s.getAttribute("data-score");location.hash="#score";return}
-  var tip=e.target.closest(".tip");if(tip){tip.classList.toggle("open")}
+  var r=e.target.closest("[data-reveal]");if(r){var id=r.getAttribute("data-reveal");revealed[id]=!revealed[id];var c=$("card-"+id);c.classList.toggle("revealed",!!revealed[id]);r.textContent=revealed[id]?"Hide answer":"Reveal answer";return}
+  var t=e.target.closest("[data-time]");if(t){startAnswer(t.getAttribute("data-time"))}
 });
 $("randomBtn").addEventListener("click",function(){
-  var pool=Q.filter(function(q){return(filter==="all"||q.c===filter)&&!asked[q.id]});
-  if(!pool.length){toast("Everything in this filter has been asked");return}
+  var pool=Q.filter(function(q){return(filter==="all"||q.c===filter)&&!done[q.id]});
+  if(!pool.length){toast("Everything in this filter is practiced");return}
   var q=pool[Math.floor(Math.random()*pool.length)];
-  var el=$("card-"+q.id);if(!el){renderQ();el=$("card-"+q.id)}
+  var el=$("card-"+q.id);if(!el){hideDone=false;renderQ();el=$("card-"+q.id)}
   el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1600);
 });
-$("hideAsked").addEventListener("click",function(){hideAsked=!hideAsked;this.textContent=hideAsked?"Show asked":"Hide asked";renderQ()});
-var expanded=false;
-$("expandAll").addEventListener("click",function(){expanded=!expanded;this.textContent=expanded?"Collapse all answers":"Expand all answers";Array.prototype.forEach.call(document.querySelectorAll(".qcard details"),function(d){d.open=expanded})});
-$("resetAsked").addEventListener("click",function(){if(!confirm("Clear all 'asked' marks?"))return;asked={};store("mik-asked",asked);renderQ()});
+$("hideDone").addEventListener("click",function(){hideDone=!hideDone;this.textContent=hideDone?"Show practiced":"Hide practiced";renderQ()});
+$("resetDone").addEventListener("click",function(){if(!confirm("Clear all 'practiced' marks?"))return;done={};store("isg-done",done);renderQ()});
 
-// weak spots
-$("weak").innerHTML=WEAK.map(function(w){return '<div class="qcard"><div class="qtext">'+esc(w.p)+'</div><div class="small muted">Gap: '+esc(w.g)+'</div><details><summary>What good sounds like</summary><div class="strong">'+esc(w.good)+'</div></details></div>'}).join("");
-
-// candidate asks
-$("asklist").innerHTML=ASK.map(function(a,i){return '<div class="qcard"><div class="qhead"><span class="qid">#'+(i+1)+'</span><span class="qtext">'+esc(a.q)+'</span></div><details><summary>Suggested in-character answer (role-play)</summary><div class="strong"><div>'+esc(a.a)+'</div><div class="small muted" style="margin-top:4px"><b>Listen for:</b> '+esc(a.l)+'</div></div></details></div>'}).join("");
-
-// ---------- scorecard ----------
-function fillSelect(){
-  var cur=$("scQ").value;
-  $("scQ").innerHTML=Q.map(function(q){return '<option value="'+q.id+'">'+(asked[q.id]?"✓ ":"")+q.id+' — '+esc(q.q.length>70?q.q.slice(0,70)+"…":q.q)+'</option>'}).join("");
-  if(cur)$("scQ").value=cur;
+// ---------- gap answers ----------
+function renderWeak(){
+  $("weak").innerHTML=WEAK.map(function(w,i){var id="W"+(i+1);return '<div class="qcard'+(revealed[id]?' revealed':'')+'" id="card-'+id+'">'+
+    '<div class="qhead"><span class="qid">'+id+'</span><span class="qtext">'+esc(w.p)+'</span></div>'+
+    '<div class="why"><b>Gap:</b> '+esc(w.g)+'</div>'+
+    '<div class="qmeta noprint"><button class="btn sm reveal" data-reveal="'+id+'">'+(revealed[id]?'Hide answer':'Reveal answer')+'</button></div>'+
+    '<div class="gapans ans"><div class="cols"><div class="speak"><h4>Speak from these</h4><ul>'+lis(w.sp)+'</ul></div>'+
+    '<div class="avoid"><h4>Avoid</h4><ul>'+lis(w.av)+'</ul></div></div></div></div>'}).join("");
 }
-$("dims").innerHTML=DIMS.map(function(d){var r="";for(var i=1;i<=5;i++)r+='<label><input type="radio" name="d-'+d[0]+'" value="'+i+'"><span>'+i+'</span></label>';
-  return '<div class="dim"><div><b>'+esc(d[1])+'</b><span class="tip" tabindex="0">?<span class="tiptext"><b>5:</b> '+esc(d[2])+'<br><b>3:</b> '+esc(d[3])+'<br><b>1:</b> '+esc(d[4])+'</span></span></div><div class="rad">'+r+'</div></div>'}).join("");
-$("anchors").innerHTML='<table><tr><th>Dimension</th><th>5</th><th>3</th><th>1</th></tr>'+DIMS.map(function(d){return '<tr><td><b>'+esc(d[1])+'</b></td><td>'+esc(d[2])+'</td><td>'+esc(d[3])+'</td><td>'+esc(d[4])+'</td></tr>'}).join("")+'</table>';
-$("flags").innerHTML=FLAGS.map(function(f){return '<label><input type="checkbox" value="'+f[0]+'"> <b>'+f[0]+'</b> '+esc(f[1])+'</label>'}).join("");
+$("weak").addEventListener("click",function(e){var r=e.target.closest("[data-reveal]");if(!r)return;var id=r.getAttribute("data-reveal");revealed[id]=!revealed[id];$("card-"+id).classList.toggle("revealed",!!revealed[id]);r.textContent=revealed[id]?"Hide answer":"Reveal answer"});
 
-function curScores(){var o={};DIMS.forEach(function(d){var el=document.querySelector('input[name="d-'+d[0]+'"]:checked');o[d[0]]=el?+el.value:null});return o}
-function avgOf(o){var v=DIMS.map(function(d){return o[d[0]]}).filter(function(x){return x!=null});return v.length?v.reduce(function(a,b){return a+b},0)/v.length:null}
-$("dims").addEventListener("change",function(){var a=avgOf(curScores());$("liveAvg").textContent=a==null?"–":a.toFixed(1)});
+// ---------- questions you'll ask ----------
+$("asklist").innerHTML=ASK.map(function(a,i){return '<div class="qcard"><div class="qhead"><span class="qid">#'+(i+1)+'</span><span class="qtext">'+esc(a.q)+'</span></div>'+
+  '<div class="why"><b>Why it lands:</b> '+esc(a.why)+'</div><div class="why"><b>Then:</b> '+esc(a.fu)+'</div></div>'}).join("");
 
-var entries=store("mik-scores")||[];
-$("saveScore").addEventListener("click",function(){
-  var sc=curScores();
-  if(DIMS.some(function(d){return sc[d[0]]==null})){toast("Score all 5 dimensions first");return}
-  var fl=Array.prototype.filter.call(document.querySelectorAll("#flags input"),function(i){return i.checked}).map(function(i){return i.value});
-  entries.push({q:$("scQ").value,s:sc,f:fl,time:$("scTime").value.trim(),note:$("scNote").value.trim()});
-  store("mik-scores",entries);
-  if(!asked[$("scQ").value]){asked[$("scQ").value]=true;store("mik-asked",asked);renderQ()}
-  Array.prototype.forEach.call(document.querySelectorAll("#dims input,#flags input"),function(i){i.checked=false});
-  $("scTime").value="";$("scNote").value="";$("liveAvg").textContent="–";
-  renderSum();toast("Saved");
-});
-function band(a){if(a>=4.6)return["good","Strong hire signal. Ready."];if(a>=3.8)return["good","Solid. Fix 1–2 weak answers."];if(a>=3.0)return["warn","Borderline. Rework delivery/altitude/honesty."];if(a>=2.2)return["bad","Risk. Rebuild the failing answers."];return["bad","Not ready."]}
-function summary(){
-  if(!entries.length)return null;
-  var dimAvg={};DIMS.forEach(function(d){dimAvg[d[0]]=entries.reduce(function(a,e){return a+e.s[d[0]]},0)/entries.length});
-  var overall=DIMS.reduce(function(a,d){return a+dimAvg[d[0]]},0)/DIMS.length;
-  var flags=[];entries.forEach(function(e){e.f.forEach(function(f){flags.push(e.q+":"+f)})});
-  var minDim=Math.min.apply(null,DIMS.map(function(d){return dimAvg[d[0]]}));
-  var pass=overall>=3.8&&minDim>2&&!flags.length;
-  return{dimAvg:dimAvg,overall:overall,flags:flags,pass:pass};
-}
-function renderSum(){
-  var t='<tr><th>Q</th><th>Avg</th><th>Flags</th><th></th></tr>';
-  entries.forEach(function(e,i){t+='<tr><td>'+e.q+'</td><td>'+avgOf(e.s).toFixed(1)+'</td><td>'+(e.f.join(", ")||"—")+'</td><td><button class="btn sm ghost noprint" data-del="'+i+'">✕</button></td></tr>'});
-  $("entries").innerHTML=t;
-  var s=summary();
-  if(!s){$("sumAvg").textContent="–";$("sumBand").innerHTML='<span class="muted">No answers scored yet.</span>';$("sumDims").innerHTML="";$("sumFlags").innerHTML="";return}
-  var b=band(s.overall);
-  $("sumAvg").textContent=s.overall.toFixed(2)+" / 5  ("+(s.overall*5).toFixed(1)+" / 25)";
-  $("sumBand").innerHTML='<span class="pill '+b[0]+'">'+b[1]+'</span> <span class="pill '+(s.pass?"good":"bad")+'">'+(s.pass?"Meets pass bar":"Below pass bar")+'</span> <span class="muted">'+entries.length+' answer(s) scored</span>';
-  $("sumDims").innerHTML='<tr><th>Dimension</th><th>Avg</th></tr>'+DIMS.map(function(d){var v=s.dimAvg[d[0]];return '<tr><td>'+esc(d[1])+'</td><td>'+(v<=2?'<b style="color:var(--bad)">':'<b>')+v.toFixed(1)+'</b></td></tr>'}).join("");
-  $("sumFlags").innerHTML=s.flags.length?'<b style="color:var(--bad)">Red flags:</b> '+esc(s.flags.join(", ")):'<span style="color:var(--good)">No red flags.</span>';
-}
-$("entries").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;entries.splice(+b.getAttribute("data-del"),1);store("mik-scores",entries);renderSum()});
-$("clearScores").addEventListener("click",function(){if(!confirm("Clear all saved scores?"))return;entries=[];store("mik-scores",entries);renderSum()});
-function qText(id){for(var i=0;i<Q.length;i++)if(Q[i].id===id)return Q[i].q;return id}
-$("copyBtn").addEventListener("click",function(){
-  var s=summary();if(!s){toast("Score at least one answer first");return}
-  var L=["MOCK INTERVIEW RESULTS — Sr PM, Production Shipping (practice)",""];
-  L.push("Overall: "+s.overall.toFixed(2)+"/5 ("+(s.overall*5).toFixed(1)+"/25) — "+band(s.overall)[1]);
-  L.push("Pass bar (avg >= 3.8, no dimension <= 2, zero red flags): "+(s.pass?"MET":"NOT MET"));
-  L.push("Answers scored: "+entries.length+" | Questions marked asked: "+Object.keys(asked).length,"");
-  L.push("By dimension:");DIMS.forEach(function(d){L.push("  - "+d[1]+": "+s.dimAvg[d[0]].toFixed(1))});
-  L.push("","Red flags: "+(s.flags.length?s.flags.join(", "):"none"),"","Per answer:");
-  entries.forEach(function(e){
-    L.push(e.q+" — "+qText(e.q));
-    L.push("  Scores: "+DIMS.map(function(d){return d[1]+" "+e.s[d[0]]}).join(" | ")+"  (avg "+avgOf(e.s).toFixed(1)+")");
-    if(e.time)L.push("  Time: "+e.time);
-    if(e.f.length)L.push("  Red flags: "+e.f.join(", "));
-    if(e.note)L.push("  Notes: "+e.note);
-  });
-  var txt=L.join("\n");
-  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copied to clipboard")}catch(err){toast("Copy failed. Select and copy manually.")}document.body.removeChild(ta)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Copied to clipboard")},fallback)}else fallback();
-});
+// ---------- rubric ----------
+$("anchors").innerHTML='<table><tr><th>Dimension</th><th>5</th><th>3</th><th>1</th></tr>'+DIMS.map(function(d){return '<tr><td><b>'+esc(d[0])+'</b></td><td>'+esc(d[1])+'</td><td>'+esc(d[2])+'</td><td>'+esc(d[3])+'</td></tr>'}).join("")+'</table>';
+$("flags").innerHTML=lis(FLAGS);
 
-// ---------- timers ----------
-var DUR=120,left=DUR,tInt=null,tLabel="Ready";
+// ---------- timer ----------
+var DUR=90,left=DUR,tInt=null,tLabel="Ready";
 function fmt(s){var neg=s<0;s=Math.abs(s);return(neg?"+":"")+Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
-function drawT(){var d=$("tDisp");d.textContent=fmt(left);d.className="t"+(left<=0?" over":left<=30?" warn":"");$("tLabel").textContent=left<=0?tLabel+": over time, interrupt!":tLabel}
+function drawT(){var d=$("tDisp");d.textContent=fmt(left);d.className="t"+(left<=0?" over":left<=20?" warn":"");$("tLabel").textContent=left<=0?tLabel+": land it now":tLabel}
 function tick(){left--;drawT()}
 function startT(){if(tInt)return;tInt=setInterval(tick,1000)}
 function pauseT(){clearInterval(tInt);tInt=null}
-function startAnswer(id){pauseT();left=DUR;tLabel=id+" answer";drawT();startT();toast(id+": 2:00 started")}
+function startAnswer(id){pauseT();left=DUR;tLabel=id;drawT();startT();toast(id+": 1:30 started")}
 $("tStart").onclick=function(){if(tLabel==="Ready")tLabel="Answer";startT()};
 $("tPause").onclick=pauseT;
 $("tReset").onclick=function(){pauseT();left=DUR;tLabel="Ready";drawT()};
 $("tHide").onclick=function(){var b=$("tBody");var h=b.style.display==="none";b.style.display=h?"":"none";this.textContent=h?"–":"+"};
-var sec=0,sInt=null;
-$("sStart").onclick=function(){if(sInt){clearInterval(sInt);sInt=null;this.textContent="Start";return}sInt=setInterval(function(){sec++;$("sDisp").textContent=fmt(sec)},1000);this.textContent="Pause"};
-$("sReset").onclick=function(){clearInterval(sInt);sInt=null;sec=0;$("sDisp").textContent="0:00";$("sStart").textContent="Start"};
 
 // print: open everything
 window.addEventListener("beforeprint",function(){Array.prototype.forEach.call(document.querySelectorAll("details"),function(d){d.setAttribute("data-was",d.open?"1":"0");d.open=true})});
 window.addEventListener("afterprint",function(){Array.prototype.forEach.call(document.querySelectorAll("details"),function(d){d.open=d.getAttribute("data-was")==="1"})});
 
-renderQ();renderSum();drawT();
+setMode(store("isg-mode")==="practice"?"practice":"study");
+drawT();
 })();
 </script>
 </body>
