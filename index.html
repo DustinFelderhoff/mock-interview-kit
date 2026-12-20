@@ -89,6 +89,17 @@ body.practice .qcard.revealed .gapans{display:block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;z-index:80}
 .toast.show{opacity:1}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+/* company deep dive */
+.dd{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff}
+.dd>summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:15px;list-style:none}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::before{content:"+ ";color:var(--accent)}
+.dd[open]>summary::before{content:"− "}
+.dd .ddb{padding:0 14px 10px;font-size:14px}
+.dd h4{margin:10px 0 4px;color:var(--accent)}
+a.src{font-size:10px;font-weight:700;text-decoration:none;color:var(--accent);background:var(--accent2);border-radius:3px;padding:0 3px;margin-left:2px}
+a.src:hover{text-decoration:underline}
+.unconf{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #f1d58a;border-radius:4px;padding:0 5px;margin-left:4px}
 @media print{
   nav,#timer,.toolbar,.modebar,.noprint,.btn{display:none!important}
   body{background:#fff;font-size:12px}
@@ -105,15 +116,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <span class="brand">Interview Study Guide</span>
   <a href="#how">1 · How to answer</a>
   <a href="#role">2 · The role</a>
-  <a href="#you">3 · Your numbers &amp; stories</a>
-  <a href="#bank">4 · Questions</a>
-  <a href="#gaps">5 · Gap answers</a>
-  <a href="#theyask">6 · Questions you'll ask</a>
-  <a href="#rubric">7 · Self-check</a>
+  <a href="#company">3 · Company deep dive</a>
+  <a href="#you">4 · Your numbers &amp; stories</a>
+  <a href="#bank">5 · Questions</a>
+  <a href="#gaps">6 · Gap answers</a>
+  <a href="#theyask">7 · Questions you'll ask</a>
+  <a href="#rubric">8 · Self-check</a>
 </nav>
 
 <main>
-<p class="note small"><b>Your study guide.</b> Every question below shows the story to use, the points to speak from, what to avoid, and the follow-up you're likely to get. These are <b>talking points, not a script</b>: learn the shape, say it in your own words. Turn on <b>Practice mode</b> in Section 4 to hide the answers, say yours out loud, then reveal and compare.</p>
+<p class="note small"><b>Your study guide.</b> Every question below shows the story to use, the points to speak from, what to avoid, and the follow-up you're likely to get. These are <b>talking points, not a script</b>: learn the shape, say it in your own words. Turn on <b>Practice mode</b> in Section 5 to hide the answers, say yours out loud, then reveal and compare.</p>
 
 <!-- 1. HOW TO ANSWER -->
 <section id="how"><details open><summary>1 · How to answer</summary><div class="body">
@@ -206,8 +218,104 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div>
 </div></details></section>
 
-<!-- 3. YOUR NUMBERS & STORIES -->
-<section id="you"><details open><summary>3 · Your numbers &amp; stories</summary><div class="body">
+<!-- 3. COMPANY DEEP DIVE -->
+<section id="company"><details open><summary>3 · Company deep dive</summary><div class="body">
+<p class="small muted">Researched Dec 2026 from public pages. Each <a class="src" href="#company">src</a> link opens the public source. Items tagged <span class="unconf">unconfirmed: ask, don't state</span> are open questions, not facts.</p>
+
+<details class="dd" open><summary>In one minute</summary><div class="ddb"><ul>
+<li>Shelton, Connecticut (moved from Stamford end of 2025)<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026008604/q42025earningspressrelea.htm" target="_blank" rel="noopener noreferrer">src</a></sup>; NYSE: PBI; founded 1920 around the first postage meter<sup><a class="src" href="https://en.wikipedia.org/wiki/Pitney_Bowes" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Sells three things: <b>digital shipping software</b>, <b>mailing technology</b>, <b>financial services</b>. Customers: 90%+ of the Fortune 500 plus hundreds of thousands of small businesses<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026067888/ex991q32026earningspress.htm" target="_blank" rel="noopener noreferrer">src</a></sup> <span class="unconf">company claim, not independently verified</span></li>
+<li>Two segments: <b>SendTech Solutions</b> (shipping and mailing tech, financing, services, supplies) and <b>Presort Services</b> (mail sorting for USPS discounts). Pitney Bowes Bank becomes its own segment in 2027<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026008604/a2025pbannualletter.htm" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>FY2025: revenue <b>$1,893M (−7%)</b>, net income <b>$145M</b> (vs. a $204M loss in 2024), adj. EPS $1.35, free cash flow $358M<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026008604/q42025earningspressrelea.htm" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Q3 2026: revenue <b>$456M (−1%)</b>; SendTech $305M (−2%), Presort $151M (+1%)<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026067888/ex991q32026earningspress.htm" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>FY2026 guidance: revenue $1.83–1.86B<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026067888/ex991q32026earningspress.htm" target="_blank" rel="noopener noreferrer">src</a></sup>; target is revenue <b>growth by end of 2028</b><sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026067888/ex992q32026earningsceole.htm" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>The story in one line: a turnaround.</b> Profit and cash up, revenue still shrinking slightly.</li>
+<li>CEO <b>Kurt Wolf</b> (since May 2025, former activist investor); CFO <b>Paul Evans</b> (since Jul 2025)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/115/pitney-bowes-appoints-kurt-wolf-as-chief-executive-officer-and-announces-value-enhancing-actions" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Strategic Review Phase 2</b> (Jun 30, 2026): the board is weighing options including a full sale, with no timetable<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/89/pitney-bowes-initiates-second-phase-of-strategic-review-process" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Heavy cost cutting: about 3,200 roles in the 2024 plan, 300–400 in the 2025 plan<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/0001628280-26-009650/pbi-20251231.htm" target="_blank" rel="noopener noreferrer">src</a></sup>; debt paydown, buybacks, $0.10 quarterly dividend<sup><a class="src" href="https://www.sec.gov/Archives/edgar/data/78814/000162828026067888/ex991q32026earningspress.htm" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+</ul></div></details>
+
+<details class="dd"><summary>Product map: what they sell</summary><div class="ddb">
+<h4>Shipping software (where your role sits)</h4>
+<ul>
+<li><b>Shipping 360</b> is the cloud platform underneath everything: one login, one admin model, one carrier-billing relationship. Five app families: shipping, mailing, analytics, receiving, distribution<sup><a class="src" href="https://www.pitneybowes.com/us/enterprise-shipping-360.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Shipping is sold in rising tiers:
+<ul>
+<li><b>PitneyShip</b>: single user/location; $0/month plus a usage fee<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>PitneyShip Pro</b>: multi-user, SSO<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/pitneyship-pro.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>PitneyShip Enterprise</b>: multi-location, divisions, cost accounts, audit logs; a separate <b>warehouse fulfillment edition</b> (scan-to-ship, freight/BOL, pallet weight, ZPL printers)<sup><a class="src" href="https://www.pitneybowes.com/us/your-product-update-hub/pitneyship-enterprise/past-updates.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Production Shipping</b>: the high-volume enterprise positioning (your role)<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup> <span class="unconf">unconfirmed: separate SKU or a configured Enterprise edition? Ask, don't state</span></li>
+</ul></li>
+<li><b>ShipAccel</b>: e-commerce order management + shipping for merchants; self-serve from $25/month; Enterprise tier adds API, ERP connectors, own carrier accounts<sup><a class="src" href="https://findstack.com/products/shipaccel/pricing" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Shipping APIs</b>: developer platform; free up to 3,000 labels/month, then $0.05/label; enterprise custom pricing; named users Maersk, Etsy, TikTok, Microsoft<sup><a class="src" href="https://www.pitneybowes.com/us/apis.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>PitneyAnalytics</b>: spend and carrier performance; now markets anomaly/billing-issue detection, surcharge breakdown, rate-change forecasting<sup><a class="src" href="https://www.pitneybowes.com/us/solutions/shipping-data-analytics.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Receiving and smart lockers</b>: inbound packages from dock to desk<sup><a class="src" href="https://www.pitneybowes.com/us/mailroom-software/pitneytrack.html" target="_blank" rel="noopener noreferrer">src</a></sup>; locker APIs for delivery and returns<sup><a class="src" href="https://www.pitneybowes.com/us/parcel-lockers.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Cross-border tools</b> in the APIs: HS codes, landed cost (duties/taxes), denied-party screening<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/crossborderdeliveryservices" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+</ul>
+<h4>Mailing and Presort</h4>
+<ul>
+<li><b>Postage meters (SendPro line)</b>: Mailstation (light, $29.99/month)<sup><a class="src" href="https://www.pitneybowes.com/us/postage-meters/sendpro-mailstation.html" target="_blank" rel="noopener noreferrer">src</a></sup>, SendPro C / CX, CX 500, MailCenter; leased or rented, USPS-regulated<sup><a class="src" href="https://www.pitneybowes.com/us/postage-meters.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>USPS IMI migration</b>: older meters are being decertified; DM Infinity stops printing after Jun 30, 2026, which forces upgrades<sup><a class="src" href="https://www.pitneybowes.com/us/imi/dmi-infinity.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Folder/inserters (Relay)</b>: mail assembly<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-and-mailing/folder-inserters.html" target="_blank" rel="noopener noreferrer">src</a></sup>; not the old production-mail business.</li>
+<li><b>Presort Services</b>: picks up clients' mail, sorts it across a national network, drops it deeper into USPS, and earns on the postage discounts. About 30 sites, 300+ sorters, 2,000+ clients<sup><a class="src" href="https://www.pitneybowes.com/us/presort-mail.html" target="_blank" rel="noopener noreferrer">src</a></sup>; Q3 2026: 3.4B pieces (+4%)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/1229/pitney-bowes-announces-strong-financial-results-for-third-quarter-2026-and-issues-ceo-letter" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Pitney Bowes Bank</b> (Utah, FDIC member): Purchase Power postage credit line, equipment financing and leasing, small-business lending<sup><a class="src" href="https://www.pitneybowes.com/us/financial-services.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+</ul>
+<h4>What they sold or shut down</h4>
+<ul>
+<li>Production mail (2018, $361M → BlueCrest)<sup><a class="src" href="https://www.platinumequity.com/news/news-articles/2018/pitney-bowes-completes-sale-of-document-messaging/" target="_blank" rel="noopener noreferrer">src</a></sup>; Software Solutions (2019, ~$700M → Precisely)<sup><a class="src" href="https://s203.q4cdn.com/910716257/files/doc_news/2019/12/News-Release-1698772698117140.pdf" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Global Ecommerce</b> exited in 2024 (wind-down through Chapter 11)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/138/pitney-bowes-announces-value-maximizing-exit-path-for-global-ecommerce-segment" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>Production Shipping: know this cold</summary><div class="ddb"><ul>
+<li>PB's own definition: cloud software that <b>picks the right carrier, service and origin for every order</b> across stores, DCs, warehouses and e-commerce channels. It decides where an order ships from and how, not just printing labels<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Marketed capabilities<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>:
+<ul>
+<li>no-code business rules (route by cost, delivery date, inventory, location; hazmat rules)</li>
+<li>real-time multi-carrier rating at checkout (parcel, <b>LTL</b>, same-day)</li>
+<li>high-speed labels, exception handling, manual overrides</li>
+<li>network-wide spend, on-time and carrier-performance analytics</li>
+</ul></li>
+<li>Connects to ERP/OMS/WMS including <b>SAP and Microsoft Dynamics 365</b>; claims 99.99% uptime and SOC 2 audited controls, SSO/MFA. Logos on the page: Office Depot, Neiman Marcus, Saks Off 5th, Canadian Tire, Princess Auto, Gem Shopping Network<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Carriers: UPS, FedEx, USPS, DHL plus a long list of regional carriers (OnTrac, LaserShip, Spee-Dee, Canada Post, Purolator and others)<sup><a class="src" href="https://www.pitneybowes.com/us/carriers/additional-carriers.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>LTL/freight is new in 2026</b>: LTL APIs (rate, create, <b>Bill of Lading</b>, freight class) shipped Jun 24, 2026<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/freightshipment" target="_blank" rel="noopener noreferrer">src</a></sup>; the Banyan LIVE Connect freight network and Day &amp; Ross were added Dec 9, 2026<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Pharma</b> is a named vertical: Epic / McKesson / ScriptPro connections<sup><a class="src" href="https://www.pitneybowes.com/us/partners/integrations.html" target="_blank" rel="noopener noreferrer">src</a></sup>, prescription-ID scan-to-ship, pharma carrier rates<sup><a class="src" href="https://www.pitneybowes.com/us/your-product-update-hub/pitneyship-enterprise/past-updates.html" target="_blank" rel="noopener noreferrer">src</a></sup>. No public 21 CFR Part 11 claim found <span class="unconf">unconfirmed: ask, don't state</span></li>
+<li><b>Account structure for 3PLs</b>: enterprise → division → location, with carrier accounts, cost accounts and reporting scoped per level<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/location" target="_blank" rel="noopener noreferrer">src</a></sup>, plus <b>billing codes</b> that attach to shipments, invoices and reports<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/billingcodes" target="_blank" rel="noopener noreferrer">src</a></sup>. That's the raw material for billing 3PL clients <span class="unconf">unconfirmed: true client tenancy? Ask, don't state</span></li>
+<li><b>AI direction</b> (public interview with PB's VP of Global Engineering &amp; AI Transformation): delivery-promise routing that mixes shipping and weather data, autonomy for low-risk small-business decisions, <b>human oversight for large 3PLs</b>; AI agents deflect 50–60% of client-care cases<sup><a class="src" href="https://zinnov.com/podcasts/business-resilience/how-pitney-bowes-is-building-ai-into-a-106-year-old-enterprise-ft-gitika-jain/" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+</ul></div></details>
+
+<details class="dd"><summary>Where your background connects</summary><div class="ddb"><ul>
+<li>PB sells <b>before-shipment</b> cost control (rules, rate shopping, consolidated billing, analytics)<sup><a class="src" href="https://www.pitneybowes.com/us/enterprise-shipping-360/shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>, but no public <b>post-invoice audit and recovery</b> or carrier-payment product. Your Intelligent Audit work sits right next to that gap: call it <b>adjacent</b>, not “the same thing.”</li>
+<li>Their AI stance (human oversight for big accounts) matches your confidence-threshold + human-review approach at Intelligent Audit.</li>
+<li>LTL, billing codes and multi-location are your freight and audit vocabulary. Use it.</li>
+</ul></div></details>
+
+<details class="dd"><summary>Competitors in one line each</summary><div class="ddb"><ul>
+<li><b>Quadient</b><sup><a class="src" href="https://www.quadient.com/" target="_blank" rel="noopener noreferrer">src</a></sup>: meters, mailroom and lockers; direct overlap.</li>
+<li><b>Auctane</b> (ShipStation, Stamps.com, ShipEngine, Endicia, Metapack): multi-carrier shipping from SMB to enterprise; launched AI agents in 2026<sup><a class="src" href="https://www.shipstation.com/press/shipstation-intelligence-announcement/" target="_blank" rel="noopener noreferrer">src</a></sup>. Read: PB wins on enterprise governance, consolidated billing, audit trails; loses on self-serve speed.</li>
+<li><b>EasyPost</b><sup><a class="src" href="https://www.easypost.com/" target="_blank" rel="noopener noreferrer">src</a></sup>: developer-first shipping API; PB's direct API peer.</li>
+<li><b>Descartes</b><sup><a class="src" href="https://www.descartes.com/" target="_blank" rel="noopener noreferrer">src</a></sup>: enterprise multi-carrier shipping plus customs/visibility; closest alternative for ERP-heavy and LTL needs.</li>
+<li><b>Manhattan / Blue Yonder</b>: WMS/TMS with built-in shipping; PB must integrate with or displace them <span class="unconf">unconfirmed: PB connector coverage. Ask, don't state</span></li>
+<li><b>FedEx / UPS / USPS free tools</b><sup><a class="src" href="https://www.fedex.com/en-us/shipping/ship-manager.html" target="_blank" rel="noopener noreferrer">src</a><a class="src" href="https://www.ups.com/us/en/support/shipping-support/shipping-entry-points/campus-ship.page" target="_blank" rel="noopener noreferrer">src</a><a class="src" href="https://tools.usps.com/click-n-ship/" target="_blank" rel="noopener noreferrer">src</a></sup>: default for single-carrier shippers; PB wins on multi-carrier rating, rules and analytics.</li>
+</ul></div></details>
+
+<details class="dd"><summary>Smart questions this research supports</summary><div class="ddb"><ul>
+<li>“Is Production Shipping its own SKU, or a configured PitneyShip Enterprise edition, and how is it priced?”</li>
+<li>“Are divisions and locations true client tenancy for 3PLs, or would client billing need new work?”</li>
+<li>“With LTL just launched, what's the next freight step: more carriers, TL, or freight audit?”</li>
+<li>“How does the strategic review change how roadmap investments get approved?” Ask carefully, last if at all.</li>
+</ul></div></details>
+
+<details class="dd"><summary>Don't say</summary><div class="ddb"><ul>
+<li>That PB has a freight audit product (it doesn't, publicly).</li>
+<li>That you know Production Shipping's pricing, or that it's a separate SKU (unconfirmed).</li>
+<li>Anything from the rejected Jun 2026 “carrier intelligence layer / Carrier Health Score” story (unverified).</li>
+<li>Production mail / BlueCrest as a current PB business (sold in 2018).</li>
+</ul></div></details>
+</div></details></section>
+
+<!-- 4. YOUR NUMBERS & STORIES -->
+<section id="you"><details open><summary>4 · Your numbers &amp; stories</summary><div class="body">
 <div class="grid2">
 <div>
 <h3>Your core numbers</h3>
@@ -261,7 +369,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div></details></section>
 
 <!-- 4. QUESTIONS -->
-<section id="bank"><details open><summary>4 · Questions (<span id="qcount"></span>)</summary><div class="body">
+<section id="bank"><details open><summary>5 · Questions (<span id="qcount"></span>)</summary><div class="body">
 <div class="modebar noprint">
   <span class="lbl">Mode:</span>
   <button class="btn sm on" id="modeStudy">Study</button>
@@ -282,19 +390,19 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 </div></details></section>
 
 <!-- 5. GAP ANSWERS -->
-<section id="gaps"><details open><summary>5 · Gap answers</summary><div class="body">
+<section id="gaps"><details open><summary>6 · Gap answers</summary><div class="body">
 <p class="small"><b>Frame for every gap:</b> agree in one sentence → state the boundary → adjacent true evidence (story + number) → how you'd close it in the first quarter.</p>
 <div id="weak"></div>
 </div></details></section>
 
 <!-- 6. QUESTIONS YOU'LL ASK -->
-<section id="theyask"><details open><summary>6 · Questions you'll ask them</summary><div class="body">
+<section id="theyask"><details open><summary>7 · Questions you'll ask them</summary><div class="body">
 <p class="small">Pick about 3. Default order: <b>#2 legacy gaps → #3 platform vs. vertical → #4 AI guardrails</b>. Make the third build on something they said. Never ask about compensation or logistics.</p>
 <div id="asklist"></div>
 </div></details></section>
 
 <!-- 7. SELF-CHECK -->
-<section id="rubric"><details><summary>7 · Self-check rubric</summary><div class="body">
+<section id="rubric"><details><summary>8 · Self-check rubric</summary><div class="body">
 <p class="small">After practicing an answer out loud, score yourself 1–5 on each dimension. <b>Ready</b> means average ≥ 3.8, no dimension ≤ 2, and no red flags.</p>
 <div id="anchors"></div>
 <h3>Red flags (any one sinks the answer)</h3>
@@ -533,7 +641,7 @@ var Q=[
 // ---------- Closing ----------
 {id:"Q35",c:"closing",q:"What questions do you have for me?",
  why:"The last minutes are where judgment and motivation get scored.",
- s:"Section 6",b:"",
+ s:"Section 7",b:"",
  sp:["Pick 3 live; default: legacy-gap taxonomy → platform vs. vertical → AI guardrails","Make the third build on something they said","Jot their answers in shorthand for the thank-you note"],
  av:["Compensation or benefits","Anything answered on the public site","Firing all 10","“No, I'm good”"],
  fu:[["They answer briefly.","Follow up on one detail; don't move to the next question too fast."]]},
@@ -620,7 +728,7 @@ var WEAK=[
 
 var DIMS=[
 ["Structure","Answer in the first sentence; clean STAR; ≤90s; landing line; recovers from interruption.","Facts there but buried; 90–120s; needs a nudge for the result.","No clear answer; rambles past 2 min."],
-["Verified evidence","Every number matches Section 3; boundaries stated unprompted; $16.8B framed as transaction value.","Right numbers but reaches for unneeded ones or skips a boundary.","Any invented number or scope inflation."],
+["Verified evidence","Every number matches Section 4; boundaries stated unprompted; $16.8B framed as transaction value.","Right numbers but reaches for unneeded ones or skips a boundary.","Any invented number or scope inflation."],
 ["Specificity","Names the mechanism (confidence threshold, must-match rules, confirmation gate, leave-one-out), your decision, and the tradeoff.","Right story, generic action; your part is blurry.","Buzzwords with no mechanism or ownership."],
 ["Senior altitude","Frames consequence (revenue at risk, retention, accuracy, cycle time); has a point of view; ties to the 400+ accounts and platform vs. custom.","Solid IC answer that stays inside the task.","Activity only; no link to money, risk, or retention."],
 ["Honesty & calibration","States the gap before it's probed, bridges to true adjacent evidence, “I don't know, here's how I'd find out.”","Honest only when pressed; over-apologizes.","Bluffs, argues with the gap, or blames others."]
