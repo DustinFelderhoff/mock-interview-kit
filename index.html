@@ -285,6 +285,7 @@ a.src:hover{text-decoration:underline}
 </ul></div></details>
 
 <details class="dd"><summary>Where your background connects</summary><div class="ddb"><ul>
+<li><b>3PL:</b> at Intelligent Audit you worked directly with 3PL customers whose accounts had separate sub-clients. That's the posting's 3PL vertical, and it lines up with PB's enterprise → division → location setup. Boundary: you didn't own how 3PLs re-bill their own customers.</li>
 <li>PB sells <b>before-shipment</b> cost control (rules, rate shopping, consolidated billing, analytics)<sup><a class="src" href="https://www.pitneybowes.com/us/enterprise-shipping-360/shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>, but no public <b>post-invoice audit and recovery</b> or carrier-payment product. Your Intelligent Audit work sits right next to that gap: call it <b>adjacent</b>, not “the same thing.”</li>
 <li>Their AI stance (human oversight for big accounts) matches your confidence-threshold + human-review approach at Intelligent Audit.</li>
 <li>LTL, billing codes and multi-location are your freight and audit vocabulary. Use it.</li>
@@ -338,7 +339,7 @@ a.src:hover{text-decoration:underline}
 <h3>Your thesis line</h3>
 <p><i>“I find where an operational system loses money or trust and fix that first. Production Shipping is that problem at enterprise scale.”</i></p>
 <h3>Your boundaries (say them before they probe)</h3>
-<p class="small">At Intelligent Audit: <b>parcel and LTL carrier invoices for shipper clients</b>. You started as the audit Product Owner for the first 9 months, then Product Manager. Not owned: TL, 3PL, TMS/WMS/ERP products, multi-DC network design, carrier routing, payment rails, EDI, 21 CFR Part 11, P&amp;L/pricing, or Intelligent Audit's 2026 products. You refined the audit checks, but with no number and no named rules.</p>
+<p class="small">At Intelligent Audit: <b>parcel and LTL carrier invoices for shipper clients</b>; you also worked directly with 3PL customers whose accounts had separate sub-clients. You started as the audit Product Owner for the first 9 months, then Product Manager. Not owned: TL, 3PL client re-billing, TMS/WMS/ERP products, multi-DC network design, carrier routing, payment rails, EDI, 21 CFR Part 11, P&amp;L/pricing, or Intelligent Audit's 2026 products. You refined the audit checks, but with no number and no named rules.</p>
 </div>
 <div>
 <h3>Your stories</h3>
@@ -519,7 +520,7 @@ var Q=[
 {id:"Q15",c:"strategy",q:"Four verticals (pharma, retail, 3PL, manufacturing) each want custom work. How do you prioritize?",
  why:"The “build once, sell many” tension at the core of the role.",
  s:"S02, S04, S09",b:"S05",
- sp:["Test: does the request change the data model or the workflow?","Shared workflow, different rules → configuration","Rank by revenue at risk and how many accounts share the gap","Evidence: ops-owned rules (S02), retiring 2 tools (S04), standardizing before scaling 2 → 6 (S09)","Honest: you haven't run a four-vertical portfolio"],
+ sp:["Test: does the request change the data model or the workflow?","Shared workflow, different rules → configuration","Rank by revenue at risk and how many accounts share the gap","Evidence: ops-owned rules (S02), retiring 2 tools (S04), standardizing before scaling 2 → 6 (S09)","Vertical you know: 3PL. At Intelligent Audit you worked directly with 3PL customers whose accounts had separate sub-clients","Honest: you haven't run a four-vertical portfolio"],
  av:["“Build what customers ask for”","No scoring rule","Faking vertical depth"],
  fu:[["“Give me something you'd say no to.”","A one-off workflow for one account; offer a configuration and a date."]]},
 {id:"Q16",c:"strategy",q:"How do you think about build vs. buy vs. partner, especially for AI capabilities?",
@@ -562,8 +563,8 @@ var Q=[
 {id:"Q22",c:"ia",q:"Walk me through the freight audit platform you worked on. What did it do, and what was your scope?",
  why:"A domain-native leader tests precision; scope inflation loses this interviewer fastest.",
  s:"S01–S04",b:"",
- sp:["Aug 2022–Jan 2025: first 9 months as audit Product Owner, then Product Manager","Freight audit and payment for shipper clients; parcel and LTL carrier invoices","$16.8B transaction value (not revenue) at 99.95% extraction accuracy","Owned: parser, rollout recovery, real-time modernization (6 days → 14 hours), self-service 5% → 35%; refined the audit checks","Say unprompted: not TL or 3PL, not routing, payment rails, or EDI"],
- av:["“A $16.8B company”","Adding TL, 3PL, EDI, routing, or the 2026 IA products","Merging marketing accuracy figures with 99.95%"],
+ sp:["Aug 2022–Jan 2025: first 9 months as audit Product Owner, then Product Manager","Freight audit and payment for shipper clients; parcel and LTL carrier invoices","$16.8B transaction value (not revenue) at 99.95% extraction accuracy","Owned: parser, rollout recovery, real-time modernization (6 days → 14 hours), self-service 5% → 35%; refined the audit checks","Worked directly with 3PL customers; their accounts had separate sub-clients","Say unprompted: not TL, not routing, payment rails, or EDI"],
+ av:["“A $16.8B company”","Adding TL, EDI, routing, 3PL client re-billing ownership, or the 2026 IA products","Merging marketing accuracy figures with 99.95%"],
  fu:[["“How did you get 99.95%?”","Q23 mechanism."]]},
 {id:"Q23",c:"ia",q:"How did you actually get 99.95% accuracy at $16.8B volume? What was the mechanism?",
  why:"Mechanism, not magic.",
@@ -709,9 +710,9 @@ var WEAK=[
 {g:"No TMS / WMS / ERP product ownership",p:"“What's your experience with SAP, Oracle, NetSuite, or Manhattan integrations?”",
  sp:["None implemented; NetSuite at AMP was PMO tooling only","You owned the carrier-invoice data layer those systems feed","The workflow transfers; the schema doesn't"],
  av:["Calling NetSuite PMO tooling ERP ownership","Claiming SAP implementation"]},
-{g:"No 3PL / multi-tenant / client billing",p:"“Have you built for 3PLs or multi-tenant client billing?”",
- sp:["Clients were shippers, not 3PLs","Closest: ops-owned rules so different clients didn't fork the product (S02)","Self-service 5% → 35% (S04)"],
- av:["Claiming multi-tenancy design or billing ownership"]},
+{g:"3PL / multi-tenant / client billing (partial strength)",p:"“Have you built for 3PLs or multi-tenant client billing?”",
+ sp:["Yes: at Intelligent Audit you worked directly with 3PL customers","Their accounts were set up with separate sub-clients in the platform","Boundary: you didn't own how they re-billed their own customers","Bridge: ask whether PB's divisions/locations are true client tenancy"],
+ av:["Claiming you designed the multi-tenant model or owned client billing","Giving counts of 3PLs or sub-clients"]},
 {g:"No pharma / 21 CFR Part 11 / proof of delivery",p:"“Our pharma customers need Part 11. Any experience?”",
  sp:["No Part 11","Closest: release governance at Nymbl (organizational, not a certification you hold)","Audit trail as a byproduct of the process","You'd partner with compliance"],
  av:["Implying a certification","Stretching Nymbl into clinical or pharma work"]},
