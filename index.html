@@ -403,8 +403,9 @@ a.src:hover{text-decoration:underline}
 
 <!-- 6. QUESTIONS YOU'LL ASK -->
 <section id="theyask"><details open><summary>7 · Questions you'll ask them</summary><div class="body">
-<p class="small">Pick about 3. Default order: <b>#2 legacy gaps → #3 platform vs. vertical → #4 AI guardrails</b>. Make the third build on something they said. Never ask about compensation or logistics.</p>
+<p class="small">Ask like a senior PM: outcomes, trade-offs, who decides, and how success is measured. If you only get about 5 minutes, ask the three marked <b>Ask first</b>. Ask one at a time, follow up once, and save your strongest for last.</p>
 <div id="asklist"></div>
+<div class="avoid small" style="margin-top:10px"><b>Avoid:</b> asking about the strategic review or a sale (let him raise it); stating that Production Shipping is a separate product or that it connects to Manhattan or Blue Yonder (both unconfirmed); asking about salary, benefits or remote work in this round.</div>
 </div></details></section>
 
 <!-- 7. SELF-CHECK -->
@@ -934,26 +935,28 @@ var DIMS=[
 var FLAGS=["Fabrication or scope inflation","Rambling with no landing (past 2:00)","No metric and no consequence","Bluffing when challenged","Blame or disparagement","Privacy leak (comp, recruiter, customer names)","Didn't answer the follow-up"];
 
 var ASK=[
-{q:"Roadmap funding vs. the strategic review: “Setting outcomes aside, what does phase two of the strategic review change for Production Shipping priorities in 2027? Close legacy gaps in the base, or fund new platform capability?”",
- why:"Shows business awareness without asking about a sale.",fu:"Follow up on whatever bar they describe for funding (ROI, renewals)."},
-{q:"Legacy gaps: “What share of the gap list is architecture vs. missing features vs. configuration/onboarding, and which gap closed in the last 12 months moved a $100K–$500K deal?”",
- why:"Goes straight at the mandate.",fu:"If there's no clean ranked list, connect it to your first 30 days."},
-{q:"Platform vs. vertical: “Where do you draw the line between platform configuration and vertical-specific product, and what's a request you said no to?”",
- why:"Tests their judgment on build once, sell many.",fu:"Relate it to your “no with an alternative and a date” pattern in one line."},
-{q:"Agentic AI: “Where does agentic AI or ML land first in Production Shipping, and what's the one guardrail you insist on before it touches live orders?”",
- why:"Opens the door to your confidence-gate and backtesting stories.",fu:"Take the opening briefly; don't over-pitch."},
-{q:"Competition: “With WWEX and Auctane now ShipStation Global, where does Production Shipping win, and where do Descartes or EasyPost beat you?”",
- why:"Current market awareness.",fu:"Ask for their read rather than reciting M&A facts."},
-{q:"Scorecard: “What number tells you by day 90 and month 12 that I'm on track: PSAT/churn, activation/adoption, or ACV from deals the roadmap helped close?”",
- why:"Shows you think in outcomes.",fu:"Play their answer back against your 30-60-90."},
-{q:"Customer discovery: “How does product get signal from the 400+ accounts today, and at what stage does product get pulled into a $100K–$500K deal?”",
- why:"Reveals how late product enters deals.",fu:"Connect to “get product in at technical validation.”"},
-{q:"Org shape: “How is the product org structured, who partners on discovery and design, and where's the boundary between Production Shipping and the broader Shipping 360 platform?”",
- why:"Clarifies how much of the job is influence.",fu:"Note the influence-without-authority angle (S06)."},
-{q:"Analytics: “How do customers use Shipping 360 analytics today: cost recovery, carrier mix, or exec reporting? And does product use the same telemetry to prioritize?”",
- why:"Bridges to your invoice-data and telemetry experience.",fu:"Don't overclaim audit as a PB product."},
-{q:"Pricing & packaging: “For the $100K–$500K accounts, is value metered on shipments, bundled with carrier rate programs, or priced on capabilities, and does this role shape packaging?”",
- why:"Useful context for a known gap.",fu:"Fine as a 4th question only; skip it on a short call."}
+{g:"Ask first",top:1,t:"Strategy and trade-offs",q:"“Production Shipping chooses the carrier, service and ship-from location for every order. In the big accounts, what's the bigger lever over the next year: lowering cost per shipment, or making the delivery promise at checkout more accurate? Where do those two goals pull against each other?”",
+ why:"Makes him name the main bet and the tension inside it.",fu:"Listen for whether the team is judged on saving customers money or on keeping delivery promises."},
+{g:"Ask first",top:1,t:"Platform vs. custom work",q:"“The posting covers pharma, retail, 3PL and manufacturing, but Shipping 360 is sold as one rules engine. Where do you draw the line between something customers configure and building a feature for one industry? What's a recent request you turned down?”",
+ why:"Shows you can say no to a big account.",fu:"Listen for who makes that call, and whether sales can override it."},
+{g:"Ask first",top:1,t:"Success in the role",q:"“A year from now, what would make you say this hire was a clear win? Is it a metric, a launch, or an account you kept?”",
+ why:"Asks what “good” looks like instead of what tasks come with the job.",fu:"Play his answer back against your 30-60-90."},
+{g:"Product line and packaging",t:"Tiers and packaging",q:"“From what I've read, shipping is sold in tiers: PitneyShip, Pro, Enterprise, then Production Shipping. Is Production Shipping its own product with its own pricing, or a set-up of Enterprise? How does a customer move up from one tier to the next?”",
+ why:"Packaging decides what you can sell and how accounts grow. Unconfirmed in your research, so ask it; don't state it.",fu:"Listen for who owns packaging and whether this role shapes it."},
+{g:"Product line and packaging",t:"Freight (LTL) next steps",q:"“Freight (LTL) shipping launched this year, with Bills of Lading in June and the Banyan freight network in December. What's next for freight: more carriers, full truckload (TL), or freight cost analytics? How will you know whether customers are using it?”",
+ why:"Ties a launch to adoption, not just to shipping the feature.",fu:"Listen for an adoption metric. If there isn't one, that's a place you can help."},
+{g:"Product line and packaging",t:"3PL client accounts",q:"“Divisions, locations and billing codes look like the building blocks for 3PL client billing. Do they work as true separate accounts for a 3PL's clients today, or is that still to be built?”",
+ why:"Bridges to your direct work with 3PL customers whose accounts had separate sub-clients.",fu:"Don't claim you owned client re-billing."},
+{g:"Customers and measurement",t:"Legacy gaps and evidence",q:"“How does product hear about legacy gaps in the 400+ strategic accounts: account teams, lost deals, usage data? And which number tells you a gap is costing you revenue?”",
+ why:"About how discovery feeds the roadmap and what evidence a decision rests on.",fu:"If there's no ranked gap list, connect it to your first 30 days."},
+{g:"Customers and measurement",t:"Analytics and billing errors",q:"“PitneyAnalytics now flags billing anomalies and forecasts the effect of carrier rate changes. Is that meant to stay spend visibility, or could it grow into catching carrier billing errors after the invoice arrives?”",
+ why:"Bridges to your Intelligent Audit background.",fu:"Frame it as an adjacent area, not a pitch. Don't say PB has an audit product."},
+{g:"AI and how the team runs",t:"AI guardrails",q:"“Your VP of engineering has said low-risk shipping decisions can run on their own, but large 3PLs keep a human in the loop. Who sets that line for Production Shipping, product or engineering, and how do you test an AI change before it reaches customers?”",
+ why:"Opens the door to your confidence-threshold, backtesting and evals work.",fu:"Take the opening briefly; don't over-pitch."},
+{g:"AI and how the team runs",t:"Decision rights",q:"“How are decisions split between product, engineering and the Shipping 360 platform team? Where does the platform end and Production Shipping begin?”",
+ why:"Shows how much of the job is influence without authority.",fu:"Note the influence-without-authority angle (S06)."},
+{g:"If there's time",t:"Competition",q:"“With WWEX and Auctane now ShipStation Global, where does Production Shipping win, and where do Descartes or EasyPost beat you?”",
+ why:"Current market awareness.",fu:"Ask for his read rather than reciting M&A facts."}
 ];
 
 // ---------- helpers ----------
@@ -1051,8 +1054,9 @@ function renderWeak(){
 $("weak").addEventListener("click",function(e){var r=e.target.closest("[data-reveal]");if(!r)return;var id=r.getAttribute("data-reveal");revealed[id]=!revealed[id];$("card-"+id).classList.toggle("revealed",!!revealed[id]);r.textContent=revealed[id]?"Hide answer":"Reveal answer"});
 
 // ---------- questions you'll ask ----------
-$("asklist").innerHTML=ASK.map(function(a,i){return '<div class="qcard"><div class="qhead"><span class="qid">#'+(i+1)+'</span><span class="qtext">'+esc(a.q)+'</span></div>'+
-  '<div class="why"><b>Why it lands:</b> '+esc(a.why)+'</div><div class="why"><b>Then:</b> '+esc(a.fu)+'</div></div>'}).join("");
+(function(){var last="";$("asklist").innerHTML=ASK.map(function(a,i){var h=a.g!==last?'<h3>'+esc(a.g)+'</h3>':'';last=a.g;
+  return h+'<div class="qcard"><div class="qhead"><span class="qid">#'+(i+1)+'</span><span class="qtext"><b>'+esc(a.t)+(a.top?' · Ask first':'')+':</b> '+esc(a.q)+'</span></div>'+
+  '<div class="why"><b>Why it’s senior:</b> '+esc(a.why)+'</div><div class="why"><b>Listen for / then:</b> '+esc(a.fu)+'</div></div>'}).join("");})();
 
 // ---------- rubric ----------
 $("anchors").innerHTML='<table><tr><th>Dimension</th><th>5</th><th>3</th><th>1</th></tr>'+DIMS.map(function(d){return '<tr><td><b>'+esc(d[0])+'</b></td><td>'+esc(d[1])+'</td><td>'+esc(d[2])+'</td><td>'+esc(d[3])+'</td></tr>'}).join("")+'</table>';
