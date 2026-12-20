@@ -69,6 +69,11 @@ label.done{display:flex;gap:4px;align-items:center;cursor:pointer}
 .avoid h4{color:var(--bad)}
 .fu{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
 .fu h4{color:var(--accent)}
+details.script{margin-top:10px;background:#fafbfc;border:1px dashed #c9d2de;border-radius:8px}
+details.script>summary{cursor:pointer;padding:6px 10px;font-size:13px;color:var(--muted);font-weight:600}
+details.script .scriptbody{padding:2px 12px 8px;font-size:13.5px;color:#374151;line-height:1.55}
+details.script .scriptbody p{margin:6px 0}
+.sh{font-weight:700;color:var(--accent);font-size:.92em;white-space:nowrap}
 .speak ul,.avoid ul,.fu ul{margin:2px 0 2px 18px;font-size:14px}
 .reveal{display:none}
 body.practice .ans{display:none}
@@ -727,6 +732,198 @@ var WEAK=[
  av:["Inventing an audience or title"]}
 ];
 
+/* Full spoken scripts, first person. [[X]] renders as a shorthand tag "(X)" after the full term. Facts only from the cards and story bank. */
+var SCRIPTS={
+Q01:["Thanks. The short version: I fix the places where operational systems lose money or trust.",
+"At Intelligent Audit I was a product manager [[PM]] on a freight audit and payment [[FAP]] platform handling parcel and less-than-truckload [[LTL]] carrier invoices. It ran $16.8 billion a year in transactions at 99.95% accuracy, and we took invoice troubleshooting from six days to fourteen hours.",
+"Before that, at AMP Robotics, I deployed AI sorting systems at four customer sites: $2.6 million in incremental sales, and we went from two concurrent installs to six.",
+"Today at Charter I directed a merger integration across eight onshore and offshore teams, and I've published 73 AI skills our product team uses.",
+"Production Shipping is that same problem at enterprise scale: legacy gaps, accuracy that can't slip, and accounts that have to trust the system. That's why this role."],
+Q02:["Two reasons. First, the mandate. Closing legacy gaps for strategic accounts without a drop in quality is a problem I've solved. At Intelligent Audit we modernized the audit systems to real time and took troubleshooting from six days to fourteen hours, holding 99.95% accuracy on $16.8 billion in annual transactions.",
+"Second, the scale. From what I've read, Shipping 360 has an enterprise case study with 200,000 users across 5,500 locations, so the platform already runs where governance matters.",
+"And the business moment fits. In the Q3 2026 results, revenue was down about 1% to $456 million while adjusted earnings before interest and taxes [[adj. EBIT]] grew 6%. My read is that retention and margin are the story, not land-grab growth. That's the version of the problem I want to work on."],
+Q03:["From what I've read, Pitney Bowes now runs two segments. SendTech, the shipping and mailing technology side, did $305 million in Q3 2026, down 2%, with adjusted segment earnings before interest and taxes [[EBIT]] up 14%. Presort did $151 million, up 1%.",
+"Shipping 360 is the cloud platform underneath: shipping, mailing, analytics, PitneyTrack for receiving, and lockers. The portfolio climbs from PitneyShip for small and midsize businesses [[SMB]], at zero dollars a month plus a 5% usage fee, to Shipping APIs that are free up to 3,000 labels a month, to ShipAccel for e-commerce sellers, which added a Temu integration this year.",
+"Production Shipping is the enterprise layer that picks carrier, service and origin for every order, with no-code rules and connectors into enterprise resource planning [[ERP]], order management [[OMS]] and warehouse management systems [[WMS]].",
+"One thing I'd want to understand: is Production Shipping a module on Shipping 360, or the surface the others report into?"],
+Q04:["Four years in product management [[PM]] titles, and over a decade in product and delivery overall.",
+"The four: Intelligent Audit from August 2022 to January 2025, where I spent my first nine months as the audit Product Owner [[PO]] and then became Product Manager. Then Nymbl as Product Owner from January to June 2025, and Charter as Senior PM since July 2025. Before that I was a project and engineering manager in manufacturing and robotics.",
+"The more useful question is whether I've owned platform outcomes, and I have, twice: $16.8 billion a year at 99.95% accuracy at Intelligent Audit, and a merger integration across eight teams at Charter."],
+Q05:["I'm being selective, not in a hurry. Charter has been good to me: I've built AI delivery tooling the product team uses, and I directed an integration across eight teams during a merger.",
+"What pulls me here is the problem. Production Shipping is the next problem of that size, in a domain I actually know: carriers, invoices, and the accuracy enterprise shippers depend on. So I'm choosing toward something, not away from something."],
+Q06:["The model worked. The rollout didn't.",
+"At Intelligent Audit we launched a ChatGPT-based invoice parser before the offshore operations team was trained on the exception workflow. Low-confidence extractions were auto-accepted, and within two weeks ops was re-checking everything by hand. The automation had become a second job.",
+"So I pulled it back. I ran three hands-on training sessions, added a confidence threshold so low-confidence results routed to human review, a human-in-the-loop [[HITL]] step, and let the ops team own which fields were must-match versus best-effort.",
+"The second launch held.",
+"What I took from it: adoption is a workflow design task, not a training memo. If I did it again, I'd train on the exception path and ship the threshold on day one. Any automated carrier or service recommendation in Production Shipping faces that same trust problem."],
+Q07:["I knew this system from the inside. I spent my first nine months at Intelligent Audit as the audit Product Owner [[PO]], refining the audit itself, and then became Product Manager. So I'd seen where discrepancies came from.",
+"The problem was that the legacy audit systems couldn't reconcile against banking data in real time. Every discrepancy turned into a multi-day investigation.",
+"I moved us to real-time banking integrations and secure file drop. Before we switched anyone over, I showed the operations team the reconciliation on their own invoices, so they trusted it before they depended on it.",
+"Invoice troubleshooting went from six days to fourteen hours, and we held 99.95% accuracy through the change.",
+"That's what closing legacy gaps should look like: modernize the data path, prove it on the customer's own data, and don't let quality drop on the way."],
+Q08:["At Charter, two customer bases had to land on one platform during a merger, and none of the eight teams involved reported to me.",
+"I directed the accounts, support and onboarding integration across eight onshore and offshore teams. Where the risk was highest, I didn't delegate. I carried those cutovers myself, on nights and weekends.",
+"The timeline held, and release quality didn't drop.",
+"What I learned is that influence without authority comes from owning the riskiest part yourself. When the teams see you on the hardest cutover, coordination gets a lot easier. This role has the same shape: a senior individual contributor [[IC]] aligning engineering, sales and customer success [[CS]] without owning any of them."],
+Q09:["At Intelligent Audit, I pulled back a parser launch that had already been announced. It was auto-accepting low-confidence results, and the operations team had stopped trusting it.",
+"Saying no only worked because I brought the alternative in the same move: a redesigned workflow with a confidence threshold, human review and ops-owned rules, plus a plan to relaunch.",
+"I did something similar with legacy tools. To move customer self-service from 5% to 35%, I retired two legacy tools rather than running both paths.",
+"My rule: a no holds when it comes with an alternative and a date. That's how I'd handle a seller or a strategic account asking for something we shouldn't build."],
+Q10:["At AMP Robotics, our machine learning [[ML]] sorting model misclassified material often enough that operators had to re-sort by hand.",
+"The decision I made was about the signal. Instead of chasing new features, I treated the operators' manual corrections, plus field telemetry and customer feedback, as the input that set our priorities.",
+"Sorting accuracy went from 70% to 85%.",
+"A more recent example: at Charter I backtest my AI skills against past projects before rolling them out. On one replay, the skills caught 15 of the 16 changes the real project had to make by hand.",
+"The lesson in both: let the data that shows where the system is wrong drive the next decision."],
+Q11:["At Charter I built an internal AI toolchain for product managers, and at first it sat unused. The recommendations were technically correct, but PMs didn't trust them.",
+"So I pulled the automation back. I ran a workshop with three guided exercises, and I redesigned the approval step so the AI recommends and the PM confirms.",
+"The second adoption wave stuck, and it has since grown into 73 skills published to a shared repository for the product team.",
+"It's the same play I ran at Intelligent Audit after the parser rollout. Adoption isn't a launch announcement; it's a workflow where the person doing the work stays in control. That's how I'd think about activation for any new Production Shipping capability."],
+Q12:["At AMP Robotics I owned deployments of AI robotics sorting systems at four customer sites, working with their technical teams and wiring the systems into Power BI and device-to-cloud telemetry.",
+"I added pre-install validation and standard project workflows, and I redesigned the robot's mounting system so it installed in a single pass.",
+"The results: $2.6 million in incremental sales, concurrent installs went from two to six at an 85% on-time rate, install time was cut in half, and we saved $100,000 a year in operating cost.",
+"That's the kind of return on investment [[ROI]] story a seller can carry into a $100K to $500K annual contract value [[ACV]] deal, built from measured results, not projections."],
+Q13:["At AMP Robotics, the sorting platform's model misclassified material often enough to force manual re-sorts.",
+"I owned the improvement loop, not the model training. The signal came from field telemetry, our internal analytics, and the operators' manual corrections, and I used that to prioritize platform improvements.",
+"Machine learning [[ML]] accuracy went from 70% to 85%.",
+"If I applied that to carrier selection, and that's a hypothesis, I'd use operator overrides as the signal and keep the system recommending until it has earned more automation."],
+Q14:["I'd treat the first ninety days as a hypothesis, not a roadmap.",
+"Days zero to thirty: build a ranked gap inventory. I'd pull the last four quarters of losses and escalations and have about twenty conversations, split between the ten largest accounts and the ten most at risk. No roadmap commitments yet.",
+"Days thirty-one to sixty: ship one gap closure in one vertical, with adoption instrumented before launch, so we can see whether it worked.",
+"Days sixty-one to ninety: turn that into a return on investment [[ROI]] narrative a seller can carry into a $100K to $500K deal.",
+"I've done the pieces before: modernizing a legacy data path without a quality drop at Intelligent Audit, retiring legacy tools to raise self-service, and standardizing deployments before scaling them at AMP. But I wouldn't claim to know your gap list before I've done the work."],
+Q15:["My first test is whether the request changes the data model or the workflow. If it's a shared workflow with different rules, that's configuration, not custom product.",
+"Then I rank by revenue at risk and by how many accounts share the gap.",
+"I've used that thinking before. At Intelligent Audit, letting operations own the field rules meant different requirements didn't fork the product. I retired two legacy tools instead of maintaining both. At AMP we standardized before scaling from two to six concurrent deployments.",
+"The vertical I know best is third-party logistics [[3PL]]. At Intelligent Audit I worked directly with 3PL customers whose accounts had separate sub-clients, so I know how those requests show up.",
+"To be honest, I haven't run a four-vertical portfolio. I'd use that rule to keep build once, sell many intact."],
+Q16:["I'd buy or partner for table stakes and commodity infrastructure, and build where our own data and workflow create lock-in and where trust is the product.",
+"At Intelligent Audit, the parser itself was fairly narrow. The real product work was the trust layer around it: the confidence threshold, human review, and ops-owned rules that made people willing to rely on it.",
+"So for AI here, I'd separate what's commodity, like the underlying model, from what only Pitney Bowes has, like transaction data and the governed workflow, and build the second.",
+"I haven't run an investment committee, so I'd bring that framing and partner with finance on the numbers."],
+Q17:["I'd start where a human already reviews exceptions, because that's where AI can help without breaking trust.",
+"First, recommendations with a confidence level, for example on carrier and service. Then exception handling and document extraction. Then refunds and recovery. Each step earns the next.",
+"I'd lead with the trust design before the model. At Intelligent Audit our first parser rollout failed because low-confidence results were auto-accepted; the relaunch held once uncertain cases went to a person and ops owned the rules. At Charter, my AI tooling only stuck when the AI recommended and the PM confirmed.",
+"To be clear, routing and carrier selection are adjacencies for me, not something I've shipped. And before anything touched live orders, I'd test it the way I test my own tools: evaluations [[evals]] on past data first."],
+Q18:["At this annual contract value [[ACV]], I think the buyer is buying control: one bill, one audit trail, one standard across locations.",
+"Per-label pricing can punish growth, so I'd want consumption data before changing the structure.",
+"What I have done is measure and prove value. At AMP Robotics we delivered $2.6 million in incremental sales and $100,000 a year in operating savings, and I built that case with the customers' technical teams.",
+"I haven't owned a profit and loss [[P&L]] or set packaging, so I'd partner with finance and sales operations and tie any packaging change to value we can prove."],
+Q19:["I'd start with the losses, not the roadmap: the last four quarters of competitive losses, open escalations, and conversations with the ten largest and ten most at-risk accounts.",
+"Then I'd treat trust as a retention mechanism. At Intelligent Audit, before switching to real-time reconciliation, I showed operations the result on their own invoices. After a failed rollout, the confidence threshold and ops-owned rules won people back. And self-service went from 5% to 35%, which took friction out of the relationship.",
+"I'd instrument adoption before launch, so we can see whether a closed gap is actually used before renewal.",
+"I haven't managed a 400-account portfolio, so I'd lean on customer success [[CS]] and sales for the account view."],
+Q20:["I'd walk through it out loud.",
+"One: can rules or no-code configuration express it? Then we configure it, and we're done.",
+"Two: does it change the data model or the workflow, and do other accounts share it? Then it's a roadmap candidate, ranked by revenue at risk.",
+"Three: if it's a one-off, the answer is no, but I bring the closest alternative and a date.",
+"I've used that pattern before: ops-owned rules at Intelligent Audit kept clients from forking the product, and retiring legacy tools let self-service grow.",
+"I'd also want to know where you draw that line today, because it shapes what configure means here."],
+Q21:["First, I'd want product in at technical validation, not at contract. That's the fix for next time.",
+"For this deal, I'd give the seller three options, each with a date: it exists with a workaround; it's on the roadmap for a specific quarter; or we're not building it, and here's the closest alternative.",
+"I'd build the return on investment [[ROI]] story from the customer's own data, not our marketing.",
+"There's a market frame that helps. From the Pitney Bowes Parcel Shipping Index, U.S. parcel volume grew 3.3% while revenue grew 6.2%. My read is that carriers are raising yield through things like general rate increases [[GRIs]] and surcharges, so cost control is the story.",
+"I haven't carried a quota, so I'd partner with the seller rather than take over the deal."],
+Q22:["I was at Intelligent Audit from August 2022 to January 2025: my first nine months as the audit Product Owner, then Product Manager.",
+"It's a freight audit and payment [[FAP]] platform for shipper clients. My scope was parcel and less-than-truckload [[LTL]] carrier invoices. The pipeline handled $16.8 billion a year in transactions, and that's transaction value, not company revenue, at 99.95% extraction accuracy.",
+"I owned the ChatGPT-based parser, the rollout recovery, the real-time modernization that took troubleshooting from six days to fourteen hours, and self-service that went from 5% to 35%. I also worked on refining the audit checks themselves, and I worked directly with third-party logistics [[3PL]] customers whose accounts had separate sub-clients.",
+"What I didn't own: truckload [[TL]], carrier routing, payment rails, or electronic data interchange [[EDI]]."],
+Q23:["No magic. Three layers.",
+"First, the parser checked every invoice field against an expected value range and flagged anomalies. Anything out of range went to a person.",
+"Second, after our first rollout failed, we added a confidence threshold on every extraction, so uncertain results routed to human review, and the operations team owned which fields were must-match versus best-effort.",
+"Third, we held accuracy through the real-time modernization rather than trading it for speed.",
+"That's how we got 99.95% while removing more than 20,000 hours of manual processing. The principle I'd bring here: the system has to know when it doesn't know."],
+Q24:["Carrier invoices were being shipped offshore and retyped into spreadsheets, with constant data-entry errors.",
+"I led the product for a ChatGPT-based parser that read each invoice against expected value ranges per field and flagged anomalies. The build needed new infrastructure, calls to the OpenAI API, a portal interface, a new login method, and an automated repository of 4,000 prompts.",
+"My part was the product: the requirements, the exception design, the rollout and the operators' workflow. I led the product; I wasn't the engineer.",
+"And it was document extraction from invoices, not electronic data interchange [[EDI]]."],
+Q25:["We launched the parser before the offshore operations team was trained on the exception workflow. Low-confidence extractions were auto-accepted. Within two weeks the team was re-checking everything by hand, so the automation had become a second job.",
+"I pulled it back. I ran three hands-on training sessions, added a confidence threshold so low-confidence results went to human review, and gave the operations team ownership of which fields were must-match.",
+"The second launch held.",
+"The change that mattered most wasn't the model. It was making the system honest about uncertainty and putting the people doing the work in charge of the rules."],
+Q26:["For me, human-in-the-loop [[HITL]] means a specific mechanism, not a slogan. I've built two.",
+"At Intelligent Audit, the parser had a confidence threshold: low-confidence results went to a person, and the operations team owned the must-match rules. At Charter, my internal AI toolchain uses a confirmation gate: the AI recommends and the PM confirms before anything is written.",
+"The principles: the human holds the decision, the tool is easy to correct and obviously uncertain, and the people doing the work own the rules.",
+"At Pitney Bowes I'd apply it as recommendations with a confidence level, exceptions routed to a person, and an audit trail as a byproduct. From what I've read, PB's engineering leadership talks about human oversight for large third-party logistics [[3PL]] accounts, which is the same instinct."],
+Q27:["I'll start with what I didn't own: payment money movement or payment rails, electronic data interchange [[EDI]] or carrier connectivity, carrier rate negotiation, and SOC 2.",
+"What I did own: the real-time banking integrations and secure file drop that took invoice troubleshooting from six days to fourteen hours, while we held 99.95% accuracy.",
+"I also worked on refining the audit checks themselves, going back to my time as the audit Product Owner, but I wouldn't put a number on that or claim I owned the rules engine."],
+Q28:["I'll be upfront: my depth is the carrier-invoice side. The invoice view isn't the operational view, and I'd want to learn the operational side from your team.",
+"With that caveat, my hypothesis is that the customer needs governed, per-order selection rules that every location follows without forking. From what I've read, Production Shipping routes by cost, delivery date, inventory and location. They need connectors into their enterprise resource planning [[ERP]], order management [[OMS]] and warehouse management systems [[WMS]]. They need exceptions visible before they turn into invoice disputes, which is exactly where I've lived. And they need analytics on spend and carrier performance that feed a return on investment [[ROI]] story.",
+"What I'd confirm first: does carrier and service selection sit in your rules engine, in carrier APIs, or a mix?"],
+Q29:["I'd build a taxonomy before a roadmap: architecture gaps, feature gaps, and configuration or onboarding gaps.",
+"Every gap gets a revenue-at-risk number, an owner, and a fix type. The sources are the losses, the escalations, and about twenty account conversations.",
+"I've done the architecture version of this. At Intelligent Audit we modernized the data path to real-time banking integrations, took troubleshooting from six days to fourteen hours, and held 99.95% accuracy. I also retired two legacy tools instead of running two paths.",
+"If most gaps turn out to be architecture, I'd sequence by revenue at risk and ship one closure first, rather than proposing a rewrite."],
+Q30:["From what I've read, the portfolio climbs from PitneyShip for small and midsize businesses [[SMB]], at zero a month plus a 5% usage fee, to Shipping APIs that are free up to 3,000 labels a month, to ShipAccel for e-commerce, with Shipping 360 underneath and an enterprise case study of 200,000 users across 5,500 locations.",
+"What I'd want to see is conversion across the seam from SMB and API customers into governed production shipping.",
+"So my question would be: is there a clear upgrade path today, and where do customers stall? I'd want that data before proposing a change."],
+Q31:["From what I've read, ShipStation Global, the WWEX and Auctane combination from June 2026, is a mid-market and third-party logistics [[3PL]] bundle, and it's marketing AI agents. Descartes is strong with complex, compliance-heavy shippers tied into enterprise resource planning [[ERP]] systems, with about $729 million in fiscal 2026 revenue. EasyPost is developer-first, with more than $6.7 billion in parcel spend. And carrier-native tools are free and sticky for single-carrier shippers.",
+"My read is that Pitney Bowes wins on governance and multi-location scale, and probably loses some developer-led and ERP-heavy deals.",
+"But I'd rather hear your win-loss reality than guess. Where do you lose most often?"],
+Q32:["I'd start by listening for the named event. Something specific usually triggered it.",
+"Then I'd quantify it with their data, not ours.",
+"I'd bring a dated answer: it exists, and here's the workaround; it's on the roadmap for a specific quarter; or we won't build it, and here's the closest alternative.",
+"If the issue is trust, I'd do what I did at Intelligent Audit: show the reconciliation on their own data, and be willing to pull back what isn't working, the way I pulled back a parser rollout that had lost the operations team.",
+"I haven't run quarterly business reviews [[QBRs]] for 400 accounts, so I'd go in with the account owner and keep my promises small and dated."],
+Q33:["I'd be precise about the split. My work was post-invoice: auditing carrier invoices after shipment. From what I've read, Pitney Bowes's public surface is pre-shipment execution, plus billing, analytics and audit trails, and I didn't find a standalone audit and recovery product publicly.",
+"My hypothesis is that a platform already holding rate and manifest data could prevent overcharges at shipment creation, instead of recovering them later. That's where the audit background helps: I know where carrier charges go wrong.",
+"I'd want to understand one thing first: does analytics here mean spend visibility, or invoice-level audit?"],
+Q34:["Recommendations first, and autonomy only after measured accuracy.",
+"The guardrails I'd insist on are ones I've actually built. A confidence threshold that routes uncertain cases to a person, which is how we recovered the parser rollout at Intelligent Audit. Operations-owned must-match rules, so the people doing the work decide what can't be wrong. A confirmation gate before any write, like the one in my Charter AI toolchain, where the AI recommends and a person confirms. And operator corrections as the signal for improvement.",
+"Before it touched a live order, I'd backtest it on past orders with evaluations [[evals]]: replay it on history and score it against what really happened.",
+"I'm curious which guardrail you'd insist on."],
+Q35:["Yes, a few.",
+"First: what share of the gap list is architecture versus missing features versus configuration and onboarding, and which gap closed in the last year actually moved a large deal?",
+"Second: where do you draw the line between platform configuration and vertical-specific product, and what's a request you said no to?",
+"Third: where does agentic AI land first in Production Shipping, and what's the one guardrail you'd insist on before it touches live orders?",
+"Then I'd follow up on whichever answer opens something up, rather than moving straight to the next question."],
+Q36:["Just this. Production Shipping is a modernization problem with an accuracy constraint, and I've solved that one: $16.8 billion a year at 99.95% accuracy, and troubleshooting from six days to fourteen hours. I also rebuilt a broken AI rollout around the people using it.",
+"The difference here is domain vocabulary, not the pattern."],
+Q37:["What are the next steps in the process, and is there anything you'd want clarified before the next conversation?",
+"On timing, I'd confirm a specific start date once I've checked my notice period."],
+Q38:["I test it before anyone depends on it, with evaluations [[evals]].",
+"At Charter I replay an AI skill on past projects and score it against what really happened. I use leave-one-out, so a lesson learned from one project never grades that same project.",
+"On a notification redesign, the skills caught 15 of the 16 changes the real project had to make by hand. On a portal convergence project, the first version would have prevented 15 of 32 changes and flagged 16 more, missing one.",
+"That's evals-driven development: offline backtests first, then rollout. I'd use the same discipline on any AI feature in Production Shipping."],
+Q39:["I optimize for the person reading it, not the volume.",
+"On my Charter skills, the second version cut the five core documents from 280 kilobytes [[KB]] to 82, smaller than my own hand-written set at 93, and cut open questions from 219 to 9.",
+"The important part is that we kept the blocking catches. I only cut what didn't change the results in the backtest. Shorter isn't automatically better; shorter without losing the catches is."],
+Q40:["I treated it as an operating-model problem, not a tool launch.",
+"I published 73 skills to a shared product-team repository, with install and update scripts, a guide, and one required contribution path that checks every change and writes the change log. Another product manager contributes. Every skill has a lessons file, so a correction is written once and everyone gets it on update.",
+"Then the practices became standards. A canary release plan is now required for every project, a canary launch record is required for every canary, and my readout template is the standard milestone.",
+"And the earlier lesson still holds: the AI recommends, the PM confirms."],
+Q41:["This is a hypothesis, since I haven't done it on shipping data.",
+"I'd pick one workflow with a measurable baseline, ideally one where people already review exceptions. Then I'd replay a recommendation or exception agent on past orders and exceptions, score it against what actually happened, and use leave-one-out so it isn't grading itself.",
+"It would ship as recommendations with a confidence level and human confirmation, and only earn autonomy once the numbers support it. That's how I test my AI tools at Charter, and how we rebuilt trust in the parser at Intelligent Audit."],
+Q42:["I'd run it in three layers.",
+"Offline evaluations [[evals]] first: backtest on past orders and exceptions with leave-one-out, so a lesson never grades itself. At Charter, one replay of my skills caught 15 of the 16 changes a real project made by hand.",
+"Second, ship behind a confidence threshold with human review, the pattern that recovered our parser rollout at Intelligent Audit. Uncertain cases go to a person.",
+"Third, regression backtests before every release, so a prompt or rule change can't quietly break catches we already had. Then online telemetry against a baseline once it's live.",
+"That's how I'd apply it at Pitney Bowes. I didn't invent the pattern, and I haven't done it on shipping data yet, but it's how I already work."],
+W1:["Correct. I haven't owned an execution platform. I owned the carrier-invoice layer those systems feed: $16.8 billion a year at 99.95% accuracy at Intelligent Audit, and a modernization that took troubleshooting from six days to fourteen hours.",
+"What transfers is modernization without a quality drop, and exception and confidence design. What I'd learn first is your rules engine, routing edge cases, and connectors. I'd spend the first quarter on that rather than assume it maps to audit."],
+W2:["Four years in product management [[PM]] titles: Intelligent Audit from August 2022 to January 2025, Nymbl from January to June 2025, and Charter since July 2025. Over a decade in product and delivery overall.",
+"The split is accurate. The useful question is whether I've owned platform outcomes, and I have: $16.8 billion a year at 99.95% accuracy, and an eight-team merger integration."],
+W3:["That's a real boundary for me. I processed parcel and less-than-truckload [[LTL]] carrier invoices, so I know how they're structured and where they go wrong. I haven't owned rate shopping, routing, truckload [[TL]], or multi-distribution-center [[DC]] network design. My multi-site experience is deploying at four customer sites at AMP.",
+"Dimensional weight [[dim weight]] is exactly the kind of edge case I'd learn from your team. One question back: does carrier and service selection sit in your rules engine or in carrier APIs?"],
+W4:["No, I haven't owned a profit and loss [[P&L]] or set pricing. What I've done is measure and prove value: $2.6 million in incremental sales and $100,000 a year saved at AMP Robotics.",
+"At this deal size the buyer is buying control, so I'd partner with finance and sales operations and tie packaging to value we can prove."],
+W5:["I haven't, and I won't claim it. What I've done is customer-facing delivery at four customer sites at AMP, and winning back an operations team's trust after a failed rollout at Intelligent Audit.",
+"For the accounts here, my first thirty days would start with the losses and escalations, and conversations with the ten largest and ten most at-risk accounts."],
+W6:["I haven't implemented SAP, Oracle, NetSuite or Manhattan, and I haven't owned a transportation management [[TMS]], warehouse management [[WMS]] or enterprise resource planning [[ERP]] product. NetSuite at AMP was project tooling only.",
+"What I owned is the carrier-invoice data layer those systems feed. The workflow transfers; the schema doesn't, and I'd expect to spend the first month learning your integration surface."],
+W7:["Partly, yes. At Intelligent Audit I worked directly with third-party logistics [[3PL]] customers, and their accounts were set up with separate sub-clients in the platform.",
+"I didn't own how they re-billed their own customers. So I'd ask: are your divisions and locations true client tenancy for 3PLs, or would client billing need new work?"],
+W8:["I haven't worked under 21 CFR Part 11, and I haven't built proof of delivery [[POD]] workflows. The closest is release governance at Nymbl, where we re-established our HIPAA and SOC 2 posture by making the release system the source of truth. That's organizational governance, not a certification I hold.",
+"Part 11 asks for the same muscle: an audit trail as a byproduct of the process. I'd partner with compliance on the specific controls."],
+W9:["I haven't. My scope was parcel and less-than-truckload [[LTL]] invoices for U.S. shipper clients, so no duties, taxes or cross-border carriers.",
+"I'd want to know whether international is a build or a partner play here."],
+W10:["I'll separate it out. At Intelligent Audit I shipped the ChatGPT-based parser and the confidence-threshold recovery. At Charter, my AI toolchain is internal, with a confirmation gate, and I backtest it against past projects. At AMP, I improved machine learning [[ML]] sorting accuracy from 70% to 85%.",
+"I haven't shipped an external agentic product, and Intelligent Audit's 2026 AI products came after my time there."],
+W11:["I wouldn't invent a boardroom. The closest is the Charter merger: directing integration across eight teams and carrying the highest-risk cutovers myself. And at AMP, building the return on investment [[ROI]] case with customer technical teams across four sites.",
+"My habit with executives is one number, one decision, and dated options."]
+};
+
 var DIMS=[
 ["Structure","Answer in the first sentence; clean STAR; ≤90s; landing line; recovers from interruption.","Facts there but buried; 90–120s; needs a nudge for the result.","No clear answer; rambles past 2 min."],
 ["Verified evidence","Every number matches Section 4; boundaries stated unprompted; $16.8B framed as transaction value.","Right numbers but reaches for unneeded ones or skips a boundary.","Any invented number or scope inflation."],
@@ -789,6 +986,14 @@ Object.keys(CATS).forEach(function(k){var n=Q.filter(function(q){return q.c===k}
 $("chips").innerHTML=chipHtml;
 $("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;filter=b.getAttribute("data-c");Array.prototype.forEach.call($("chips").children,function(c){c.classList.toggle("on",c===b)});renderQ()});
 
+// ---------- full scripts (collapsed by default) ----------
+function scriptWords(paras){return paras.join(" ").replace(/\[\[(.+?)\]\]/g,"$1").split(/\s+/).filter(function(w){return w.length}).length}
+function scriptHtml(id){
+  var s=SCRIPTS[id];if(!s)return "";
+  return '<details class="script"><summary>Full script (click to expand) · ~'+scriptWords(s)+' words</summary><div class="scriptbody">'+
+    s.map(function(p){return '<p>'+esc(p).replace(/\[\[(.+?)\]\]/g,'<span class="sh">($1)</span>')+'</p>'}).join("")+'</div></details>';
+}
+
 // ---------- question cards ----------
 function cardHtml(q){
   var fu=q.fu.map(function(f){return "<li><b>"+esc(f[0])+"</b> → "+esc(f[1])+"</li>"}).join("");
@@ -803,6 +1008,7 @@ function cardHtml(q){
       '<div class="useline"><b>Story to use:</b> '+esc(q.s)+(q.b?' <span class="muted">· Backup: '+esc(q.b)+'</span>':'')+'</div>'+
       '<div class="cols"><div class="speak"><h4>Speak from these</h4><ul>'+lis(q.sp)+'</ul></div>'+
       '<div class="avoid"><h4>Avoid</h4><ul>'+lis(q.av)+'</ul></div></div>'+
+      scriptHtml(q.id)+
       '<div class="fu"><h4>Likely follow-up</h4><ul>'+fu+'</ul></div>'+
     '</div></div>';
 }
@@ -840,7 +1046,7 @@ function renderWeak(){
     '<div class="why"><b>Gap:</b> '+esc(w.g)+'</div>'+
     '<div class="qmeta noprint"><button class="btn sm reveal" data-reveal="'+id+'">'+(revealed[id]?'Hide answer':'Reveal answer')+'</button></div>'+
     '<div class="gapans ans"><div class="cols"><div class="speak"><h4>Speak from these</h4><ul>'+lis(w.sp)+'</ul></div>'+
-    '<div class="avoid"><h4>Avoid</h4><ul>'+lis(w.av)+'</ul></div></div></div></div>'}).join("");
+    '<div class="avoid"><h4>Avoid</h4><ul>'+lis(w.av)+'</ul></div></div>'+scriptHtml(id)+'</div></div>'}).join("");
 }
 $("weak").addEventListener("click",function(e){var r=e.target.closest("[data-reveal]");if(!r)return;var id=r.getAttribute("data-reveal");revealed[id]=!revealed[id];$("card-"+id).classList.toggle("revealed",!!revealed[id]);r.textContent=revealed[id]?"Hide answer":"Reveal answer"});
 
