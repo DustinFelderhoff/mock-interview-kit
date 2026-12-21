@@ -478,7 +478,7 @@ a.src:hover{text-decoration:underline}
 
 <!-- 6. QUESTIONS YOU'LL ASK -->
 <section id="theyask"><details open><summary>8 · Questions you'll ask them</summary><div class="body">
-<p class="small">Ask like a senior PM: outcomes, trade-offs, who decides, and how success is measured. If you only get about 5 minutes, ask the three marked <b>Ask first</b>. Ask one at a time, follow up once, and save your strongest for last.</p>
+<p class="small">Ask like a senior PM: outcomes, trade-offs, who decides, and how success is measured. If you only get about 5 minutes, <b>open with #1 (your top question)</b>, then pick one or two more marked <b>Ask first</b>. Ask one at a time and follow up once.</p>
 <div id="asklist"></div>
 <div class="avoid small" style="margin-top:10px"><b>Avoid:</b> asking about the strategic review or a sale (let him raise it); stating that Production Shipping is a separate product or that it connects to Manhattan or Blue Yonder (both unconfirmed); asking about salary, benefits or remote work in this round.</div>
 </div></details></section>
@@ -791,7 +791,7 @@ var Q=[
 {id:"Q35",c:"closing",q:"What questions do you have for me?",
  why:"The last minutes are where judgment and motivation get scored.",
  s:"Section 8",b:"",
- sp:["Pick 3 live; default: legacy-gap taxonomy → platform vs. vertical → AI guardrails","Make the third build on something they said","Jot their answers in shorthand for the thank-you note"],
+ sp:["Lead with your top question: rules vs. agentic AI in Production Shipping","Then 1–2 more: trade-offs, platform vs. custom work, or success in the role","Make the third build on something they said","Jot their answers in shorthand for the thank-you note"],
  av:["Compensation or benefits","Anything answered on the public site","Firing all 10","“No, I'm good”"],
  fu:[["They answer briefly.","Follow up on one detail; don't move to the next question too fast."]]},
 {id:"Q36",c:"closing",q:"Is there anything else you want us to know? Why you?",
@@ -1055,9 +1055,9 @@ Q34:["Recommendations first, and autonomy only after measured accuracy.",
 "Before it touched a live order, I'd backtest it on past orders with evaluations [[evals]]: replay it on history and score it against what really happened.",
 "I'm curious which guardrail you'd insist on."],
 Q35:["Yes, a few.",
-"First: what share of the gap list is architecture versus missing features versus configuration and onboarding, and which gap closed in the last year actually moved a large deal?",
+"First: you've talked publicly about agentic AI moving logistics past rule-based decisions. In Production Shipping, where are you still on rules today, and where would you let an agent decide? And how do you test that before it touches live orders?",
 "Second: where do you draw the line between platform configuration and vertical-specific product, and what's a request you said no to?",
-"Third: where does agentic AI land first in Production Shipping, and what's the one guardrail you'd insist on before it touches live orders?",
+"Third: a year from now, what would make you say this hire was a clear win?",
 "Then I'd follow up on whichever answer opens something up, rather than moving straight to the next question."],
 Q36:["Just this. Production Shipping is a modernization problem with an accuracy constraint, and I've solved that one: $16.8 billion a year at 99.95% accuracy, and troubleshooting from six days to fourteen hours. I also rebuilt a broken AI rollout around the people using it.",
 "The difference here is domain vocabulary, not the pattern."],
@@ -1116,6 +1116,8 @@ var DIMS=[
 var FLAGS=["Fabrication or scope inflation","Rambling with no landing (past 2:00)","No metric and no consequence","Bluffing when challenged","Blame or disparagement","Privacy leak (comp, recruiter, customer names)","Didn't answer the follow-up"];
 
 var ASK=[
+{g:"Ask first",top:1,t:"Your top question · From rules to agentic AI",q:"“You've talked publicly about agentic AI moving logistics past rule-based decisions. In Production Shipping, where are you still on rules today, and where would you let an agent decide? And how do you test that change before it touches live orders?”",
+ why:"Asks about his own public work, not company news, and gets him talking about something he cares about. It also opens the door to your strongest AI answer: automate low-risk decisions, keep a person on high-risk ones, and test before release.",fu:"Listen for where he draws the line and who owns it, product or engineering. Then bridge in one or two sentences: the confidence threshold with human review at Intelligent Audit (99.95%), and backtesting tools on past projects. Don't over-pitch, and don't name tools or models."},
 {g:"Ask first",top:1,t:"Strategy and trade-offs",q:"“Production Shipping chooses the carrier, service and ship-from location for every order. In the big accounts, what's the bigger lever over the next year: lowering cost per shipment, or making the delivery promise at checkout more accurate? Where do those two goals pull against each other?”",
  why:"Makes him name the main bet and the tension inside it.",fu:"Listen for whether the team is judged on saving customers money or on keeping delivery promises."},
 {g:"Ask first",top:1,t:"Platform vs. custom work",q:"“The posting covers pharma, retail, 3PL and manufacturing, but Shipping 360 is sold as one rules engine. Where do you draw the line between something customers configure and building a feature for one industry? What's a recent request you turned down?”",
@@ -1132,8 +1134,6 @@ var ASK=[
  why:"About how discovery feeds the roadmap and what evidence a decision rests on.",fu:"If there's no ranked gap list, connect it to your first 30 days."},
 {g:"Customers and measurement",t:"Analytics and billing errors",q:"“PitneyAnalytics now flags billing anomalies and forecasts the effect of carrier rate changes. Is that meant to stay spend visibility, or could it grow into catching carrier billing errors after the invoice arrives?”",
  why:"Bridges to your Intelligent Audit background.",fu:"Frame it as an adjacent area, not a pitch. Don't say PB has an audit product."},
-{g:"AI and how the team runs",t:"AI guardrails",q:"“Your VP of engineering has said low-risk shipping decisions can run on their own, but large 3PLs keep a human in the loop. Who sets that line for Production Shipping, product or engineering, and how do you test an AI change before it reaches customers?”",
- why:"Opens the door to your confidence-threshold, backtesting and evals work.",fu:"Take the opening briefly; don't over-pitch."},
 {g:"AI and how the team runs",t:"Decision rights",q:"“How are decisions split between product, engineering and the Shipping 360 platform team? Where does the platform end and Production Shipping begin?”",
  why:"Shows how much of the job is influence without authority.",fu:"Note the influence-without-authority angle (S06)."},
 {g:"If there's time",t:"Competition",q:"“With WWEX and Auctane now ShipStation Global, where does Production Shipping win, and where do Descartes or EasyPost beat you?”",
