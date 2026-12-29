@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Round 3: Carrier Engagement - Practice</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#dde1e8;--accent:#0b5cad;--accent2:#e8f1fb;--good:#17803d;--goodbg:#eefaf2;--warn:#b45309;--bad:#b91c1c;--badbg:#fdf2f2;--chip:#eef1f5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+nav{position:sticky;top:0;z-index:50;background:#12233f;color:#fff;display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:6px 12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+nav .brand{font-weight:700;margin-right:10px;white-space:nowrap}
+nav a{color:#cfe0ff;text-decoration:none;padding:6px 9px;border-radius:6px;font-size:14px;white-space:nowrap}
+nav a:hover{background:#21406f;color:#fff}
+main{max-width:1050px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden}
+section>details>summary{list-style:none;cursor:pointer;padding:14px 18px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:center;background:#fbfcfd;border-bottom:1px solid var(--line)}
+section>details>summary::-webkit-details-marker{display:none}
+section>details>summary::after{content:"▾";color:var(--muted);font-size:16px}
+section>details:not([open])>summary::after{content:"▸"}
+.body{padding:14px 18px}
+h3{margin:18px 0 6px;font-size:16px}
+h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.note{background:#fff8e6;border:1px solid #f1d58a;border-radius:8px;padding:8px 12px;font-size:14px}
+.callout{background:var(--accent2);border:1px solid #b9d4f2;border-radius:10px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;padding:7px 13px;font-size:14px;cursor:pointer;text-decoration:none;font-weight:600}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.sm{padding:3px 9px;font-size:13px;font-weight:500}
+.btn.on{background:#12233f;border-color:#12233f;color:#fff}
+.btn:hover{filter:brightness(1.08)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f8}
+ul{margin:4px 0 8px 20px;padding:0}
+li{margin:2px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.story{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfdfe;font-size:14px}
+.story b.id,.sid{display:inline-block;background:#12233f;color:#fff;border-radius:5px;padding:0 6px;margin-right:6px;font-size:12px;font-weight:700}
+.frame{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.frame span{background:var(--accent2);border:1px solid #b9d4f2;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600}
+.frame span.arrow{background:none;border:0;padding:3px 0;color:var(--muted)}
+/* question cards */
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.qcard{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:10px 0;background:#fff;transition:box-shadow .2s}
+.qcard.done{background:#f8faf9}
+.qcard.flash{box-shadow:0 0 0 3px #f59e0b}
+.qhead{display:flex;gap:8px;align-items:flex-start}
+.qid{font-weight:700;color:var(--muted);min-width:38px;font-size:13px;padding-top:2px}
+.qtext{flex:1;font-weight:650;font-size:16px}
+.why{margin:4px 0 0 46px;font-size:13px;color:var(--muted)}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 0 46px;font-size:13px}
+.cat{font-size:11px;text-transform:uppercase;letter-spacing:.04em;background:var(--chip);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.cat.new{background:#dff3e6;color:#17633a}
+label.done{display:flex;gap:4px;align-items:center;cursor:pointer}
+.ans{margin:10px 0 0 46px}
+.useline{font-size:14px;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.why,.qmeta,.ans{margin-left:0}}
+.speak{background:var(--goodbg);border:1px solid #b9e2cf;border-radius:8px;padding:8px 12px}
+.speak h4{color:var(--good)}
+.avoid{background:var(--badbg);border:1px solid #f2c1bb;border-radius:8px;padding:8px 12px}
+.avoid h4{color:var(--bad)}
+.fu{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}
+.fu h4{color:var(--accent)}
+details.script{margin-top:10px;background:#fafbfc;border:1px dashed #c9d2de;border-radius:8px}
+details.script>summary{cursor:pointer;padding:6px 10px;font-size:13px;color:var(--muted);font-weight:600}
+details.script .scriptbody{padding:2px 12px 8px;font-size:13.5px;color:#374151;line-height:1.55}
+details.script .scriptbody p{margin:6px 0}
+.sh{font-weight:700;color:var(--accent);font-size:.92em;white-space:nowrap}
+.speak ul,.avoid ul,.fu ul{margin:2px 0 2px 18px;font-size:14px}
+.reveal{display:none}
+body.practice .ans{display:none}
+body.practice .qcard.revealed .ans{display:block}
+body.practice .reveal{display:inline-block}
+body.practice .gapans{display:none}
+body.practice .qcard.revealed .gapans{display:block}
+.modebar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#12233f;color:#fff;border-radius:9px;padding:10px 14px;margin-bottom:10px}
+.modebar .lbl{font-weight:700}
+.modebar .hint{font-size:13px;color:#cfe0ff}
+/* timer */
+#timer{position:fixed;right:14px;bottom:14px;z-index:60;background:#12233f;color:#fff;border-radius:12px;padding:10px 12px;box-shadow:0 4px 16px rgba(0,0,0,.3);min-width:170px;font-size:13px}
+#timer .t{font:700 26px/1 ui-monospace,Consolas,monospace;margin:4px 0}
+#timer .t.warn{color:#fbbf24}#timer .t.over{color:#f87171}
+#timer button{background:#21406f;color:#fff;border:0;border-radius:6px;padding:4px 8px;margin:2px 2px 0 0;cursor:pointer;font-size:12px}
+#timer .row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#timer .x{background:transparent;padding:0 4px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;z-index:80}
+.toast.show{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+/* company deep dive */
+.dd{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff}
+.dd>summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:15px;list-style:none}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::before{content:"+ ";color:var(--accent)}
+.dd[open]>summary::before{content:"− "}
+.dd .ddb{padding:0 14px 10px;font-size:14px}
+.dd h4{margin:10px 0 4px;color:var(--accent)}
+a.src{font-size:10px;font-weight:700;text-decoration:none;color:var(--accent);background:var(--accent2);border-radius:3px;padding:0 3px;margin-left:2px}
+a.src:hover{text-decoration:underline}
+.ourread{display:inline-block;font-size:11px;font-weight:700;background:#eef2f7;color:#475569;border:1px solid #cbd5e1;border-radius:4px;padding:0 5px;margin-left:4px}
+.dd table{font-size:13.5px}
+.unconf{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #f1d58a;border-radius:4px;padding:0 5px;margin-left:4px}
+@media print{
+  nav,#timer,.toolbar,.modebar,.noprint,.btn{display:none!important}
+  body{background:#fff;font-size:12px}
+  body.practice .ans,body.practice .gapans{display:block!important}
+  section{border:0;page-break-inside:auto}
+  details{display:block}
+  details>*{display:block!important}
+  .qcard{page-break-inside:avoid}
+}
+
+.pill{display:inline-block;font-size:12px;font-weight:700;background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <a href="index.html" class="brand" style="color:#fff;text-decoration:none">&larr; Main study guide</a>
+  <a href="#how">1 · This round</a>
+  <a href="#carriers">2 · Carriers in one minute</a>
+  <a href="#you">3 · Your carrier-side proof</a>
+  <a href="#bank">4 · Questions</a>
+  <a href="#theyask">5 · Questions you'll ask</a>
+  <a href="#thanks">6 · Thank-you</a>
+</nav>
+
+<main>
+<p class="small muted"><a href="index.html">&larr; Back to the main study guide</a> · This page is a companion for round 3. Everything in the main guide (your stories, numbers, boundaries) still applies.</p>
+
+<section id="how"><details open><summary>1 · This round: carrier engagement</summary><div class="body">
+<p><span class="pill">30 minutes</span> <span class="pill">carriers, not strategy</span></p>
+<p>Expect a program and operations conversation: how carriers get onboarded and integrated, how you keep integrations healthy, how you handle escalations, and how you work with partners you don't control. The Carrier Engagement team's own public job posting describes its work<sup><a class="src" href="https://simplify.jobs/p/f0c918e7-c141-4b4f-8d76-63651ec22553/Senior-Technical-Program-Manager" target="_blank" rel="noopener noreferrer">src</a></sup>:</p>
+<ul>
+<li>Primary liaison between Pitney Bowes and carrier partners from onboarding through integration, launch and ongoing operational performance.</li>
+<li>End-to-end onboarding and integration programs, from signed contract to production launch.</li>
+<li>Carrier API work covering rating, labeling, tracking and events.</li>
+<li>Monitoring integration health and standardizing onboarding; leading carrier escalations and production incidents with root-cause analysis.</li>
+</ul>
+<p class="small muted">This describes the team, not the person you're meeting. The questions below are likely, not known.</p>
+<div class="frame"><span>Hook</span><span class="arrow">→</span><span>Situation</span><span class="arrow">→</span><span>What you did</span><span class="arrow">→</span><span>One number</span><span class="arrow">→</span><span>Reflection</span></div>
+<div class="note"><b>Your angle:</b> you know carriers from the bill side. Say that early: &ldquo;I've seen what carrier changes look like when they reach the invoice.&rdquo; Don't claim you negotiated carrier contracts or built carrier connections.</div>
+</div></details></section>
+
+<section id="carriers"><details open><summary>2 · Pitney Bowes and carriers, in one minute</summary><div class="body">
+<ul>
+<li>Production Shipping rates and ships across national, regional and LTL carriers, including UPS, FedEx, USPS and DHL<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>The developer docs show the carrier plumbing: carrier account onboarding<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">src</a></sup>, end-of-day manifests (USPS SCAN forms)<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">src</a></sup>, tracking events and webhooks<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Freight (LTL) is new this year: LTL shipment APIs with Bills of Lading (June 2026), then the Banyan freight network and Day &amp; Ross (December 2026)<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Carrier rate changes land on customers constantly: PB publishes a USPS rate-change notice for October 4, 2026<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Say &ldquo;from what I've read&rdquo; for all of it. You don't know internal carrier terms, volumes or contracts.</li>
+</ul>
+</div></details></section>
+
+<section id="you"><details open><summary>3 · Your carrier-side proof (all from your evidence)</summary><div class="body">
+<div class="two">
+<div class="speak"><h4>Say</h4><ul>
+<li>Intelligent Audit: parcel and LTL carrier invoices for shipper clients; $16.8B a year at 99.95% accuracy (S01)</li>
+<li>First 9 months as the audit Product Owner, refining the audit checks; no named rules, no numbers</li>
+<li>Modernized the legacy audit stack to real-time banking integrations and secure file drop alongside the live workflow: 6 days → 14 hours (S03)</li>
+<li>Worked directly with 3PL customers whose accounts had separate sub-clients</li>
+<li>Failed first rollout recovered with a confidence threshold and ops-owned rules (S02)</li>
+<li>AMP: deployments with client technical teams through device-to-cloud APIs, 2 → 6 concurrent at 85% on time (S09)</li>
+</ul></div>
+<div class="avoid"><h4>Don't claim</h4><ul>
+<li>Negotiating carrier rates or contracts</li>
+<li>Building carrier connections or owning carrier onboarding</li>
+<li>Truckload (TL), routing or rate-shopping ownership</li>
+<li>That the audit rules or any numbers on them were yours</li>
+<li>Client re-billing for 3PLs; payment rails; EDI ingestion</li>
+<li>Pitney Bowes internal facts you can't know</li>
+</ul></div>
+</div>
+</div></details></section>
+
+<section id="bank"><details open><summary>4 · Questions (<span id="qcount"></span>)</summary><div class="body">
+<div class="modebar noprint">
+  <span class="lbl">Mode:</span>
+  <button class="btn sm on" id="modeStudy">Study</button>
+  <button class="btn sm ghost" id="modePractice">Practice</button>
+  <span class="hint">Study: everything visible. Practice: answers hidden until you reveal them.</span>
+</div>
+<div class="toolbar noprint"><button class="btn" id="randomBtn">🎲 Random question</button><span class="small muted" id="doneCount"></span></div>
+<div id="qlist"></div>
+</div></details></section>
+
+<section id="theyask"><details open><summary>5 · Questions you'll ask</summary><div class="body">
+<p class="small">Ask like a senior PM who respects the program view: how things actually run. Pick 3. Ask one at a time, follow up once.</p>
+<div id="asklist"></div>
+<div class="avoid small" style="margin-top:10px"><b>Avoid:</b> carrier contract terms or rates; asking him to rank carriers; the company's strategic direction or any sale; salary or logistics.</div>
+</div></details></section>
+
+<section id="thanks"><details><summary>6 · Thank-you note (draft, same style as before)</summary><div class="body">
+<p class="small muted">Send within 24 hours. Fill the bracket with one specific thing he said. Add his name; this page deliberately doesn't hold it.</p>
+<div class="story">
+<p>[Name],</p>
+<p>Thank you for taking the time to speak with me today. I enjoyed learning how carriers get onboarded and kept healthy on the platform, and [one specific thing he said].</p>
+<p>Carrier changes show up on the invoice in the end, which is the side I know from freight audit. I'd welcome the chance to help the platform stay ahead of them.</p>
+<p>Looking forward to hearing the next steps.</p>
+<p>Thanks,<br>Dustin Felderhoff</p>
+</div>
+</div></details></section>
+</main>
+<footer>Round 3 companion to the main study guide. <a href="index.html">Back to the main guide</a>.</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+var CATS={intro:"Opening",bill:"Carrier changes and the bill",program:"Onboarding, health and escalations",partner:"Partners and priorities",ai:"Data and AI",gap:"Gaps"};
+
+var Q=[
+{id:"R01",c:"intro",q:"Tell me about your background, and how it connects to carriers.",
+ why:"A short framing of why a carrier team should care about you.",
+ s:"S03 · Audit modernization + S01 · AI invoice parser",b:"S09 · Robotics deployments",
+ sp:["Hook: you've seen carrier changes from the invoice side","Intelligent Audit: parcel and LTL carrier invoices, $16.8B a year at 99.95%","Modernized legacy audit systems to real-time and secure file drop: 6 days → 14 hours","Carried integrations and deployments with client technical teams at AMP","Tie: Production Shipping depends on carriers behaving; you know where they don't"],
+ av:["Reciting your resume","Claiming you owned carrier relationships","Running past about 75 seconds"],
+ fu:[["“What did you actually do at Intelligent Audit?”","Audit work: parser, modernization, self-service; refined audit checks, no named rules."]]},
+{id:"R02",c:"intro",q:"Why this role, and why carriers?",
+ why:"Motivation and whether you understand that carrier work is operational, not glamorous.",
+ s:"S03 · Audit modernization",b:"S02 · Failed rollout recovery",
+ sp:["Every shipping product is only as good as its carrier connections","You've seen what happens downstream when a carrier change isn't absorbed well","You like integration and reliability work","Honest: you want to learn the carrier side of the house from the people who run it"],
+ av:["“I love logistics”","Pretending to know their internal carrier process","Pitching a roadmap"],
+ fu:[["“What would you want to learn first?”","How onboarding runs today and where it slows down."]]},
+
+{id:"R03",c:"bill",q:"What do carrier changes (rate increases, surcharges, new accessorials) mean for customers?",
+ why:"Do you understand how a carrier change reaches the customer, and who feels it?",
+ s:"S03 · Audit modernization + S04 · Self-service",b:"S01 · AI invoice parser",
+ sp:["Customers feel it on the invoice, often weeks after the change","The change itself is rarely the problem; surprise is","Parcel: fuel, residential, delivery area, dimensional weight; LTL: liftgate, limited access, reweigh and reclass","The product job: make the change visible before the bill, in the customer's terms","Evidence: reconciliation on their own invoices built trust (S03); self-service 5% → 35% (S04)"],
+ av:["Quoting carrier rate figures","Claiming you set or negotiated any rate","Naming audit rules as yours"],
+ fu:[["“How would the platform get ahead of it?”","Notice, impact preview, then rates; ask how it works today."]]},
+{id:"R04",c:"bill",q:"Where do carrier bills most often go wrong, from what you've seen?",
+ why:"Tests real exposure to carrier data, not textbook knowledge.",
+ s:"S01 · AI invoice parser",b:"S03",
+ sp:["Say what you saw: parcel and LTL carrier invoices at volume","Public pattern: accessorials, fuel surcharges, dimensional weight, duplicates, late-delivery refunds","LTL: reweigh and reclass depend on accurate weights and dimensions upstream","The fix starts upstream with clean data, not at the invoice","Keep it general; you're describing categories, not your rules"],
+ av:["Naming specific audit rules as yours","Putting numbers on error rates","Selling an audit product PB doesn't have"],
+ fu:[["“What would you do about it in a product?”","Validate at the point of shipment; expected ranges; route exceptions to a person."]]},
+
+{id:"R05",c:"program",q:"How would you approach onboarding a new carrier from signed contract to production?",
+ why:"The core of the team's work. They want a structure, not a vision.",
+ s:"S09 · Robotics deployments + S03",b:"S06 · Merger integration",
+ sp:["Frame it as a program: contract terms → integration build → test → launch → monitor","Scope the capabilities: rating, labeling, tracking, events","Validate before launch; at AMP pre-install validation helped take installs from 2 to 6 concurrent at 85% on time","Run new alongside live: the audit modernization ran next to the live workflow so accuracy held","Honest: you haven't owned a carrier onboarding; you'd learn their playbook first"],
+ av:["Claiming you've onboarded carriers","Inventing steps they'd have to confirm","Promising timelines"],
+ fu:[["“Where does it usually slip?”","Ask them: contract terms, API readiness, test data, customer setup."]]},
+{id:"R06",c:"program",q:"How do you know a carrier integration is healthy after launch?",
+ why:"Monitoring and ownership after the launch party.",
+ s:"S01 · AI invoice parser + S11 · Backtesting",b:"S08 · ML accuracy",
+ sp:["Pick a few outcome signals, not a dashboard of everything: errors, latency, event completeness","Expected ranges per field and anomaly flags: from the parser, 99.95% accuracy","Telemetry plus operator corrections as the signal (AMP: 70% → 85%)","Alert on drift, not just outages","Honest: you'd confirm what they track today before proposing more"],
+ av:["Listing tools instead of signals","Quoting uptime numbers you can't source","Overbuilding a monitoring program"],
+ fu:[["“Who needs to see it?”","Product, carrier engagement and support; the customer sees status, not logs."]]},
+{id:"R07",c:"program",q:"A carrier has a production issue that is hurting customers. How do you run it?",
+ why:"Escalation discipline: calm, structured, customer-first.",
+ s:"S02 · Failed rollout recovery",b:"S06 · Merger integration",
+ sp:["First, stop the damage: pull back, as you did when the first parser launch lost trust","Single owner, clear channel, customer impact in plain terms","Root cause with engineering and the carrier, written down","Close the loop with customers, then fix the process","Honest: the carrier side of the call is theirs; you'd learn the escalation path"],
+ av:["Blaming the carrier or the ops team","Hero stories with no process","Inventing incident details"],
+ fu:[["“What did you learn from the failed rollout?”","Adoption is a workflow design task; give people a way to see uncertainty and a gate."]]},
+
+{id:"R08",c:"partner",q:"How do you work with partners you don't control?",
+ why:"Carriers have their own roadmaps and priorities.",
+ s:"S06 · Merger integration",b:"S07 · AI toolchain adoption",
+ sp:["Start from their constraints, not your wishlist","Be present for the hard moments (you carried the riskiest cutovers across 8 teams)","Agree what done looks like and how it's tested","Make it easy for them to say yes: clear asks, small steps","Honest: you haven't run external carrier relationships; you've run external client technical teams"],
+ av:["Claiming authority you didn't have","Vague “communication is key” answers","Naming other companies from the merger"],
+ fu:[["“What if they say no?”","Ask for the smallest acceptable version and a date; show the customer cost."]]},
+{id:"R09",c:"partner",q:"How would you decide which carriers to add or fix next?",
+ why:"Prioritization across a fragmented carrier landscape.",
+ s:"S04 · Self-service + S09",b:"S05 · Homepage experimentation (no numbers)",
+ sp:["Rank by customer revenue at risk and how many accounts share the need","Check the carrier's readiness: API quality, test environment, willingness","Separate configuration from new build","Freight is a live example: the LTL launches this year show the platform is widening past parcel","Retire what no longer earns its keep (2 legacy tools retired at IA)"],
+ av:["A framework with no example","Promising a carrier list","Ignoring the cost of maintaining each carrier"],
+ fu:[["“Regional or national first?”","Whichever has more accounts waiting and a cleaner API; ask for their data."]]},
+{id:"R10",c:"partner",q:"What's different about LTL compared with parcel, from a product view?",
+ why:"LTL is new on the platform; they want to see freight vocabulary.",
+ s:"S01 · AI invoice parser",b:"S03",
+ sp:["Pricing keys: freight class, weight, density, lane; documents: Bill of Lading","More accessorials and more disputes: liftgate, limited access, reweigh and reclass","Data quality upstream (weights, dimensions, class) decides billing downstream","You've seen LTL invoices; you haven't run LTL operations or truckload","From what you've read: PB added LTL APIs and Bills of Lading in June 2026, then a freight network and Day & Ross in December"],
+ av:["Claiming truckload or routing experience","Teaching them LTL","Quoting class tables from memory"],
+ fu:[["“What would worry you about scaling freight?”","Weight and class accuracy at the point of quote."]]},
+{id:"R11",c:"partner",q:"Every carrier has a different API. How do you standardize without losing what's different?",
+ why:"The classic integration product question.",
+ s:"S03 · Audit modernization",b:"S09 · Standardize before scaling",
+ sp:["Normalize the common core: rate, label, track, event; keep carrier-specific options behind it","Standardize the process too: one onboarding checklist","Evidence: standardized Jira and pre-install validation took deployments from 2 to 6 at AMP","Evidence: moved an organization to a new architecture, 90% adoption in 2 weeks (GraphQL, Intelligent Audit)","Keep the exceptions visible; don't hide them in the common layer"],
+ av:["“One API for everything”","Naming specific tech stacks","Claiming you designed their API layer"],
+ fu:[["“What do you do with a carrier that won't fit?”","Wrap it, document the gap, and tell customers what's different."]]},
+
+{id:"R12",c:"ai",q:"Where could data or AI help the carrier side of the platform?",
+ why:"Everyone asks about AI; they want grounded answers.",
+ s:"S01 · AI invoice parser + S02",b:"S11 · Backtesting AI tooling",
+ sp:["Start with the dull wins: anomaly flags against expected ranges, early drift detection","Rules for what must be exact; statistics for what's out of line; AI only for messy input","Confidence threshold to human review; ops-owned rules (99.95% at $16.8B a year)","Test before it touches live orders: backtest on past data (15 of 16 changes caught in your own tooling)","Ask what they already measure"],
+ av:["Naming tools or models","“AI will fix carrier ops”","Time-saved claims"],
+ fu:[["“Would you let AI act on its own?”","Low-risk, reversible, measured first; a person on the risky calls."]]},
+
+{id:"R13",c:"gap",q:"Where are you least prepared for a role that touches carriers?",
+ why:"Honesty check and coachability.",
+ s:"S03 · Audit modernization",b:"",
+ sp:["Say it plainly: you haven't negotiated carrier contracts or run carrier onboarding","What you do have: the invoice-side view across parcel and LTL, and integration programs with external technical teams","Not owned: truckload, routing, rate shopping","Plan: learn the onboarding playbook in the first 30 days; ride along on an escalation","Close with the bridge, not an apology"],
+ av:["Over-apologizing","Pretending the invoice side is the same job","Making up a learning plan that's too detailed"],
+ fu:[["“How fast would you ramp?”","Specific about the first 30 days; no big promises."]]}
+];
+
+var SCRIPTS={
+R01:["Short version: I've seen carrier changes from the bill side.","At Intelligent Audit I was a product manager [[PM]] on a freight audit and payment platform handling parcel and less-than-truckload [[LTL]] carrier invoices: $16.8 billion a year at 99.95% accuracy. We moved the legacy audit systems to real-time and secure file drop and took troubleshooting from six days to fourteen hours.","At AMP Robotics I worked with client technical teams on deployments through device-to-cloud APIs.","Production Shipping depends on carriers behaving, and I know where they don't."],
+R02:["Every shipping product is only as good as its carrier connections, and I've seen what happens downstream when a carrier change isn't absorbed well.","I like integration and reliability work, and I'd want to learn the carrier side of the house from the people who run it."],
+R03:["Customers feel it on the invoice, often weeks later. The change itself is rarely the problem; surprise is.","On parcel that's fuel, residential, delivery area and dimensional weight. On LTL it's liftgate, limited access, and reweigh and reclass.","The product job is to make the change visible before the bill, in the customer's terms. At Intelligent Audit, showing ops the reconciliation on their own invoices built trust, and self-service resolution went from 5% to 35%."],
+R04:["From the carrier invoices I saw, it tends to be the same categories: accessorials, fuel surcharges, dimensional weight, duplicates and late-delivery refunds.","On LTL, reweigh and reclass depend on accurate weights and dimensions upstream. So the fix starts upstream, with clean data at the point of shipment, not at the invoice."],
+R05:["I'd frame it as a program: contract terms, integration build, test, launch, then monitoring, across rating, labeling, tracking and events.","The pieces I've done: validating before launch, which helped take AMP deployments from two to six concurrent at 85% on time, and running new next to live, as with the audit modernization.","I haven't owned a carrier onboarding, so I'd learn your playbook first and look for where it slows down."],
+R06:["I'd pick a few outcome signals: errors, latency and event completeness, with expected ranges and anomaly flags like the ones on the parser, which held 99.95%.","And operator corrections are a signal. At AMP they took ML accuracy from 70% to 85%.","I'd alert on drift, not just outages, and first confirm what you track today."],
+R07:["First, stop the damage. When our first parser launch lost the ops team's trust, I pulled the automation back before doing anything else.","Then one owner, one channel, customer impact in plain terms, and a written root cause with engineering and the carrier. After that, fix the process, not just the incident.","The carrier side of that call is yours, so I'd want to learn the escalation path."],
+R08:["I start from their constraints, not my wishlist, and I make the ask small and clear.","In the merger integration across eight teams I carried the riskiest cutovers myself, so I was there for the hard moments.","I haven't run external carrier relationships, but I have run work with external client technical teams."],
+R09:["I'd rank by customer revenue at risk and how many accounts share the need, then check the carrier's readiness: API quality, test environment, willingness.","Freight is a live example: from what I've read, the LTL launches this year show the platform widening past parcel.","And I'd retire what no longer earns its keep. At Intelligent Audit we retired two legacy tools."],
+R10:["From what I've seen on LTL invoices: pricing depends on freight class, weight, density and lane, there's a Bill of Lading, and there are more accessorials and more disputes.","Data quality upstream decides billing downstream. I haven't run LTL operations or truckload, but I know what the paperwork looks like when it has to reconcile."],
+R11:["I'd normalize the common core, rate, label, track and events, and keep carrier-specific options behind it, with one onboarding checklist.","At AMP, standardized workflows and pre-install validation took us from two to six concurrent deployments. At Intelligent Audit, an organization-wide move to a new architecture reached 90% adoption in two weeks.","I'd keep exceptions visible instead of hiding them in the common layer."],
+R12:["I'd start with the dull wins: anomaly flags against expected ranges and early drift detection.","My rule is rules for what must be exact, statistics for what's out of line, AI only for messy input, and a person for the risky calls. On the parser, that held 99.95% on $16.8 billion a year.","And I'd test on past data before anything touches live orders, as I do with my own tooling."],
+R13:["Plainly: I haven't negotiated carrier contracts or run a carrier onboarding.","What I do have is the invoice-side view across parcel and LTL, and integration programs with external technical teams.","In the first 30 days I'd learn your onboarding playbook and ride along on an escalation."]
+};
+
+var ASK=[
+{t:"Where onboarding slows",top:1,q:"“When a new carrier goes from signed contract to live in production, where does it usually slow down: contract terms, API readiness, testing, or customer setup? What would you fix first?”",why:"Shows you think in program flow, and gets him describing what he actually owns.",fu:"Listen for the bottleneck. Connect it to validation-before-launch and running new next to live."},
+{t:"Integration health",q:"“After launch, how do you know a carrier integration is healthy? What do you watch, and who sees it?”",why:"Moves from launch to ownership.",fu:"Listen for signals vs. dashboards. Don't pitch monitoring."},
+{t:"Short-notice changes",q:"“When a carrier changes rates, surcharges or APIs on short notice, how does it reach product and customers, and how quickly?”",why:"Ties to what you know: changes reach the invoice.",fu:"Bridge in one sentence: customers feel it on the bill."},
+{t:"Freight",q:"“LTL came onto the platform this year with the freight APIs, Banyan and Day & Ross. What have carriers and customers taught you so far, and what limits how fast you can add more?”",why:"Current, specific and in his world.",fu:"Don't claim LTL operations; you know the invoices."},
+{t:"Decision rights",q:"“How do product and carrier engagement decide which carrier or capability gets built next?”",why:"Clarifies how much of the job is influence.",fu:"Note the influence-without-authority angle (S06)."},
+{t:"Where a PM helps most",q:"“Where would a product manager on Production Shipping help carrier engagement most?”",why:"Shows you want to make his team's job easier.",fu:"Take notes for the thank-you."}
+];
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1800)}
+function lis(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
+
+$("qcount").textContent=Q.length+" questions";
+var done=store("r3-done")||{},revealed={};
+
+function setMode(m){
+  var p=m==="practice";
+  document.body.classList.toggle("practice",p);
+  $("modeStudy").className="btn sm "+(p?"ghost":"on");
+  $("modePractice").className="btn sm "+(p?"on":"ghost");
+  revealed={};store("r3-mode",m);renderQ();
+}
+$("modeStudy").addEventListener("click",function(){setMode("study")});
+$("modePractice").addEventListener("click",function(){setMode("practice")});
+
+function scriptWords(p){return p.join(" ").replace(/\[\[(.+?)\]\]/g,"$1").split(/\s+/).filter(function(w){return w.length}).length}
+function scriptHtml(id){
+  var s=SCRIPTS[id];if(!s)return "";
+  return '<details class="script"><summary>Full script (click to expand) · ~'+scriptWords(s)+' words</summary><div class="scriptbody">'+
+    s.map(function(p){return '<p>'+esc(p).replace(/\[\[(.+?)\]\]/g,'<span class="sh">($1)</span>')+'</p>'}).join("")+'</div></details>';
+}
+function cardHtml(q){
+  var fu=q.fu.map(function(f){return "<li><b>"+esc(f[0])+"</b> → "+esc(f[1])+"</li>"}).join("");
+  return '<div class="qcard'+(done[q.id]?' done':'')+(revealed[q.id]?' revealed':'')+'" id="card-'+q.id+'">'+
+    '<div class="qhead"><span class="qid">'+q.id+'</span><span class="qtext">'+esc(q.q)+'</span></div>'+
+    '<div class="why"><b>Why they ask:</b> '+esc(q.why)+'</div>'+
+    '<div class="qmeta noprint"><span class="cat">'+esc(CATS[q.c])+'</span>'+
+      '<button class="btn sm reveal" data-reveal="'+q.id+'">'+(revealed[q.id]?'Hide answer':'Reveal answer')+'</button>'+
+      '<label class="done"><input type="checkbox" data-done="'+q.id+'"'+(done[q.id]?' checked':'')+'> practiced</label></div>'+
+    '<div class="ans">'+
+      '<div class="useline"><b>Story to use:</b> '+esc(q.s)+(q.b?' <span class="muted">· Backup: '+esc(q.b)+'</span>':'')+'</div>'+
+      '<div class="cols"><div class="speak"><h4>Speak from these</h4><ul>'+lis(q.sp)+'</ul></div>'+
+      '<div class="avoid"><h4>Avoid</h4><ul>'+lis(q.av)+'</ul></div></div>'+
+      scriptHtml(q.id)+
+      '<div class="fu"><h4>Likely follow-up</h4><ul>'+fu+'</ul></div>'+
+    '</div></div>';
+}
+function renderQ(){
+  var h="",last="";
+  Q.forEach(function(q){if(q.c!==last){h+='<h3>'+esc(CATS[q.c])+'</h3>';last=q.c}h+=cardHtml(q)});
+  $("qlist").innerHTML=h;
+  var n=Object.keys(done).filter(function(k){return done[k]}).length;
+  $("doneCount").textContent=n+" of "+Q.length+" practiced";
+}
+$("qlist").addEventListener("change",function(e){var id=e.target.getAttribute("data-done");if(!id)return;if(e.target.checked)done[id]=true;else delete done[id];store("r3-done",done);renderQ()});
+$("qlist").addEventListener("click",function(e){
+  var r=e.target.closest("[data-reveal]");if(!r)return;
+  var id=r.getAttribute("data-reveal");revealed[id]=!revealed[id];
+  $("card-"+id).classList.toggle("revealed",!!revealed[id]);
+  r.textContent=revealed[id]?"Hide answer":"Reveal answer";
+});
+$("randomBtn").addEventListener("click",function(){
+  var pool=Q.filter(function(q){return !done[q.id]});
+  if(!pool.length){toast("All practiced");return}
+  var q=pool[Math.floor(Math.random()*pool.length)],el=$("card-"+q.id);
+  el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1600);
+});
+(function(){var last="";$("asklist").innerHTML=ASK.map(function(a,i){var h=(i===0)?'<h3>Pick about 3 (start with #1)</h3>':'';
+  return h+'<div class="qcard"><div class="qhead"><span class="qid">#'+(i+1)+'</span><span class="qtext"><b>'+esc(a.t)+(a.top?' · Ask first':'')+':</b> '+esc(a.q)+'</span></div>'+
+  '<div class="why"><b>Why it’s senior:</b> '+esc(a.why)+'</div><div class="why"><b>Listen for / then:</b> '+esc(a.fu)+'</div></div>'}).join("");})();
+setMode(store("r3-mode")==="practice"?"practice":"study");
+</script>
+</body>
+</html>
