@@ -213,7 +213,7 @@ a.src:hover{text-decoration:underline}
 <div class="toast" id="toast"></div>
 
 <script>
-var CATS={intro:"Opening",bill:"Carrier changes and the bill",program:"Onboarding, health and escalations",partner:"Partners and priorities",ai:"Data and AI",gap:"Gaps"};
+var CATS={intro:"Opening",bill:"Carrier changes and the bill",program:"Onboarding, health and escalations",partner:"Partners and priorities",releases:"Release notes and migrations",ai:"Data and AI",gap:"Gaps"};
 
 var Q=[
 {id:"R01",c:"intro",q:"Tell me about your background, and how it connects to carriers.",
@@ -293,6 +293,24 @@ var Q=[
  av:["Naming tools or models","“AI will fix carrier ops”","Time-saved claims"],
  fu:[["“Would you let AI act on its own?”","Low-risk, reversible, measured first; a person on the risky calls."]]},
 
+{id:"R14",c:"releases",q:"The legacy Shipping APIs are marked for retirement in favor of V2. How would you move carriers and customers over without breaking live shipping?",
+ why:"It's in their public docs, and it's a carrier-side migration: the closest thing to your modernization work.",
+ s:"S03 · Audit modernization",b:"S02 · Failed rollout recovery",
+ sp:["From what you've read: the docs carry a deprecation notice telling developers to migrate to V2","Run new next to live: the audit modernization ran alongside the live workflow so accuracy held (6 days → 14 hours)","Move the highest-volume partners first; keep a way back","Tell customers early and in their terms; the first parser launch taught you not to launch without training","Honest: you haven't run a carrier migration; you've run the customer side of one"],
+ av:["Claiming you know their migration plan or dates","Blaming the legacy API","Promising a cutover date"],
+ fu:[["“What would you measure during the migration?”","Calls still on legacy, error rate on V2, customer tickets; ask what they track."]]},
+{id:"R15",c:"releases",q:"A carrier announces a rate change. How should that reach product, the docs and customers?",
+ why:"Pitney Bowes publishes a notice for each USPS rate change; they want to see you understand the chain.",
+ s:"S03 · Audit modernization + S04 · Self-service",b:"S01 · AI invoice parser",
+ sp:["From what you've read: PB posts a notice for each USPS change, July 13, 2025 and October 4, 2026","The chain: carrier notice → rate tables → docs and notice → customer impact preview","Customers feel it on the invoice; the goal is no surprise","Lead time and a single owner matter more than the tooling","Ask how much notice they usually get"],
+ av:["Quoting rate figures","Claiming you set or negotiated rates","Inventing PB's internal process"],
+ fu:[["“Who should own it?”","One accountable owner on the carrier side, with product reviewing customer impact."]]},
+{id:"R16",c:"releases",q:"Pick a recent release or API change you've read about. What did it change for a customer, and what would you ask?",
+ why:"Shows whether you read their docs, and whether you think in customer outcomes.",
+ s:"S03 · Audit modernization",b:"S01 · AI invoice parser",
+ sp:["Pick one: LTL shipment APIs with Bills of Lading (June 2026), or the Banyan network and Day & Ross (December 2026)","Customer outcome: freight quoted and documented in the same place as parcel","Connect to the bill: freight class, weight and BOL accuracy drive reweigh and reclass charges later","Ask what adoption looks like so far","Say from what you've read; you don't know internal results"],
+ av:["Reciting the release notes","Claiming adoption or volume figures","Claiming LTL operations or truckload experience"],
+ fu:[["“What would you add next?”","More carriers and tracking quality first; ask what customers are requesting."]]},
 {id:"R13",c:"gap",q:"Where are you least prepared for a role that touches carriers?",
  why:"Honesty check and coachability.",
  s:"S03 · Audit modernization",b:"",
@@ -314,7 +332,10 @@ R09:["I'd rank by customer revenue at risk and how many accounts share the need,
 R10:["From what I've seen on LTL invoices: pricing depends on freight class, weight, density and lane, there's a Bill of Lading, and there are more accessorials and more disputes.","Data quality upstream decides billing downstream. I haven't run LTL operations or truckload, but I know what the paperwork looks like when it has to reconcile."],
 R11:["I'd normalize the common core, rate, label, track and events, and keep carrier-specific options behind it, with one onboarding checklist.","At AMP, standardized workflows and pre-install validation took us from two to six concurrent deployments. At Intelligent Audit, an organization-wide move to a new architecture reached 90% adoption in two weeks.","I'd keep exceptions visible instead of hiding them in the common layer."],
 R12:["I'd start with the dull wins: anomaly flags against expected ranges and early drift detection.","My rule is rules for what must be exact, statistics for what's out of line, AI only for messy input, and a person for the risky calls. On the parser, that held 99.95% on $16.8 billion a year.","And I'd test on past data before anything touches live orders, as I do with my own tooling."],
-R13:["Plainly: I haven't negotiated carrier contracts or run a carrier onboarding.","What I do have is the invoice-side view across parcel and LTL, and integration programs with external technical teams.","In the first 30 days I'd learn your onboarding playbook and ride along on an escalation."]
+R13:["Plainly: I haven't negotiated carrier contracts or run a carrier onboarding.","What I do have is the invoice-side view across parcel and LTL, and integration programs with external technical teams.","In the first 30 days I'd learn your onboarding playbook and ride along on an escalation."],
+R14:["From what I've read, your docs tell developers the legacy shipping APIs will retire and to move to V2. I haven't run a carrier migration, so here's how I'd approach it from what I've done.","I'd run new next to live, the way we modernized the audit systems at Intelligent Audit, so accuracy held while troubleshooting dropped from six days to fourteen hours. I'd move the highest-volume partners first and keep a way back.","And I'd tell customers early, in their terms, and train before cutover. Our first parser launch taught me not to skip that."],
+R15:["From what I've read, you post a notice for each USPS change, like July 2025 and October 2026. The chain I'd want is carrier notice, rate tables, docs, then a customer impact preview.","Customers feel it on the invoice, so the goal is no surprise. Lead time and one accountable owner matter more than the tooling. I'd ask how much notice you usually get."],
+R16:["I'll pick the freight launches. From what I've read, the LTL shipment APIs with Bills of Lading came in June, then the Banyan network and Day and Ross in December.","For a customer that means freight quoted and documented in the same place as parcel. And from the bill side, weight, freight class and the Bill of Lading drive reweigh and reclass charges later, so accuracy at the quote matters.","I'd want to ask what adoption looks like so far, since I don't know your internal results."]
 };
 
 var ASK=[
@@ -323,7 +344,10 @@ var ASK=[
 {t:"Short-notice changes",q:"“When a carrier changes rates, surcharges or APIs on short notice, how does it reach product and customers, and how quickly?”",why:"Ties to what you know: changes reach the invoice.",fu:"Bridge in one sentence: customers feel it on the bill."},
 {t:"Freight",q:"“LTL came onto the platform this year with the freight APIs, Banyan and Day & Ross. What have carriers and customers taught you so far, and what limits how fast you can add more?”",why:"Current, specific and in his world.",fu:"Don't claim LTL operations; you know the invoices."},
 {t:"Decision rights",q:"“How do product and carrier engagement decide which carrier or capability gets built next?”",why:"Clarifies how much of the job is influence.",fu:"Note the influence-without-authority angle (S06)."},
-{t:"Where a PM helps most",q:"“Where would a product manager on Production Shipping help carrier engagement most?”",why:"Shows you want to make his team's job easier.",fu:"Take notes for the thank-you."}
+{t:"Where a PM helps most",q:"“Where would a product manager on Production Shipping help carrier engagement most?”",why:"Shows you want to make his team's job easier.",fu:"Take notes for the thank-you."},
+{t:"Legacy API retirement",q:"“The docs say the legacy Shipping APIs will retire in favor of V2. How are carriers and customers being moved over, and what's hardest on the carrier side?”",why:"From their public docs; it's the migration theme of the role.",fu:"Bridge in one sentence: run new next to live. Don't claim a plan."},
+{t:"Rate-change notices",q:"“You publish a notice for each USPS rate change. How much lead time do you usually get from carriers, and who owns getting it to customers?”",why:"Shows you read the docs and think about the customer chain.",fu:"Listen for lead time and ownership."},
+{t:"Manifest and tracking coverage",q:"“Manifests are supported for a few carriers, and tracking lists USPS, UPS, FedEx and DHL Express. What decides which carriers get those features: the carrier's API or customer demand?”",why:"Specific, from the docs, and about carrier API quality.",fu:"Don't suggest carriers to add."}
 ];
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
