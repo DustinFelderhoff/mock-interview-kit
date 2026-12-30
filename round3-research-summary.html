@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Round 3 Research Summary - Pitney Bowes shipping software</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#dde1e8;--accent:#0b5cad;--accent2:#e8f1fb;--good:#17803d;--goodbg:#eefaf2;--warn:#b45309;--bad:#b91c1c;--badbg:#fdf2f2;--chip:#eef1f5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+nav{position:sticky;top:0;z-index:50;background:#12233f;color:#fff;display:flex;flex-wrap:wrap;gap:2px;align-items:center;padding:6px 12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+nav .brand{font-weight:700;margin-right:10px;white-space:nowrap}
+nav a{color:#cfe0ff;text-decoration:none;padding:6px 9px;border-radius:6px;font-size:14px;white-space:nowrap}
+nav a:hover{background:#21406f;color:#fff}
+main{max-width:1050px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:16px 0;overflow:hidden}
+section>details>summary{list-style:none;cursor:pointer;padding:14px 18px;font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:center;background:#fbfcfd;border-bottom:1px solid var(--line)}
+section>details>summary::-webkit-details-marker{display:none}
+section>details>summary::after{content:"▾";color:var(--muted);font-size:16px}
+section>details:not([open])>summary::after{content:"▸"}
+.body{padding:14px 18px}
+h3{margin:18px 0 6px;font-size:16px}
+h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.note{background:#fff8e6;border:1px solid #f1d58a;border-radius:8px;padding:8px 12px;font-size:14px}
+.btn{display:inline-block;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:7px;padding:7px 13px;font-size:14px;cursor:pointer;text-decoration:none;font-weight:600}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn.sm{padding:3px 9px;font-size:13px;font-weight:500}
+.btn:hover{filter:brightness(1.08)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f8}
+ul{margin:4px 0 8px 20px;padding:0}
+li{margin:2px 0}
+ol{margin:4px 0 8px 22px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.dd{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff}
+.dd>summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:15px;list-style:none}
+.dd>summary::-webkit-details-marker{display:none}
+.dd>summary::before{content:"+ ";color:var(--accent)}
+.dd[open]>summary::before{content:"− "}
+.dd .ddb{padding:0 14px 10px;font-size:14px}
+.dd table{font-size:13.5px}
+a.src{font-size:10px;font-weight:700;text-decoration:none;color:var(--accent);background:var(--accent2);border-radius:3px;padding:0 3px;margin-left:2px}
+a.src:hover{text-decoration:underline}
+.ourread{display:inline-block;font-size:11px;font-weight:700;background:#eef2f7;color:#475569;border:1px solid #cbd5e1;border-radius:4px;padding:0 5px;margin-left:4px}
+.pbr{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #f1d58a;border-radius:4px;padding:0 5px;margin-left:4px}
+.nd{display:inline-block;font-size:11px;font-weight:700;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:4px;padding:0 5px;margin-left:4px}
+.say{background:var(--goodbg);border:1px solid #b9e2cf;border-radius:8px;padding:6px 12px;margin:6px 0;font-size:14px}
+.box{background:var(--accent2);border:1px solid #b9d4f2;border-radius:10px;padding:10px 16px}
+.pill{display:inline-block;font-size:12px;font-weight:700;background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 10px}
+.srcs li{font-size:13px;word-break:break-word}
+.fq{border:1px solid var(--line);border-radius:9px;padding:10px 14px;margin:8px 0;background:#fff}
+.fq .q{font-weight:650}
+.fq .a{display:none;margin-top:6px;font-size:14px}
+.fq.open .a{display:block}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media print{nav,.toolbar,.btn{display:none!important}body{background:#fff;font-size:12px}section{border:0}details>*{display:block!important}.fq .a{display:block!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections">
+  <a href="round3-carrier.html" class="brand" style="color:#fff;text-decoration:none">&larr; Carrier practice page</a>
+  <a href="#s1">1 · Overview</a>
+  <a href="#s2">2 · Three years</a>
+  <a href="#s3">3 · Products</a>
+  <a href="#s4">4 · Customers</a>
+  <a href="#s5">5 · Carriers</a>
+  <a href="#s6">6 · Value to carriers</a>
+  <a href="#s7">7 · Opportunity</a>
+  <a href="#s8">8 · Platform</a>
+  <a href="#s9">9 · Not disclosed</a>
+  <a href="#s10">10 · Flash + glossary</a>
+  <a href="#s11">11 · Sources</a>
+</nav>
+
+<main>
+<p class="small muted"><a href="round3-carrier.html">&larr; Back to the carrier practice page</a> · A ten-minute scan of the Round 3 research. Everything here is read from public pages, so it is a reading, not inside knowledge. Say &ldquo;from what I've read&rdquo; and ask where it's wrong.</p>
+<div class="toolbar">
+  <button class="btn sm" id="expandAll">Expand all</button>
+  <button class="btn sm ghost" id="collapseAll">Collapse all</button>
+  <span class="small muted">Tags: <span class="pbr">PB-reported</span> PB marketing or PB-stated figure, not audited · <span class="ourread">our read</span> inference over a public fact · <span class="nd">not disclosed</span> no public figure found</span>
+</div>
+
+<section id="s1"><details open><summary>1 · One-minute overview</summary><div class="body">
+<div class="box">
+<ol>
+<li><b>The story:</b> in 2024 PB exited its parcel-network business (GEC); in 2025 it worked on the cost base and Presort pricing; in 2026 it is building growth on the Shipping 360 platform. Adjusted profit and free cash flow rose; revenue on the continuing-operations basis is lower.</li>
+<li><b>The platform:</b> one cloud platform (Shipping 360) sits behind the apps and the developer product, Shipping APIs. The public API release log has 57 releases from January 2024 to December 2026 (16 in 2024, 25 in 2025, 16 in 2026).</li>
+<li><b>The 2026 shift:</b> freight. LTL shipment APIs arrived in June 2026, then a Canadian LTL carrier and a bring-your-own-account freight network in December.</li>
+<li><b>Carriers:</b> &ldquo;supported&rdquo; looks like a ladder. About 35 carrier overview pages, four carriers in the tracking list, a handful in the manifest list.</li>
+<li><b>Customers:</b> PB's published proof points are multi-location enterprises, regulated buyers and campuses. Many changes are forced from outside, such as USPS indicia and rate rules.</li>
+<li><b>Posture:</b> mechanism, not money. No carrier-side numbers are public, so every carrier-value statement is a question to test.</li>
+</ol>
+</div>
+<div class="say"><b>Say:</b> &ldquo;From what I've read, the last three years look like three beats: exit the parcel network in 2024, fix the cost base and Presort pricing in 2025, and in 2026 build growth on the shipping platform, with freight as the clearest new line.&rdquo;</div>
+</div></details></section>
+
+<section id="s2"><details open><summary>2 · Three years in brief</summary><div class="body">
+<table>
+<tr><th>Year</th><th>What PB said</th><th>What shipped</th><th>Result (stated)</th></tr>
+<tr><td><b>2023</b></td><td>Framing around operating intensity and a shift toward software-based shipping</td><td>PitneyShip Cube on Amazon, outdoor lockers, regional delivery in 20+ cities <span class="pbr">PB-reported</span> (GEC era). Product release detail for 2023: <span class="nd">not disclosed</span> (the API log starts Jan 24, 2024)</td><td>FY2023 revenue $3.3B <i>including</i> GEC <span class="pbr">PB-reported</span></td></tr>
+<tr><td><b>2024</b></td><td>Four priorities: exit GEC, cost, cash, debt</td><td>GEC exit (Aug 8); ShipAccel (Sep 23)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/135/pitney-bowes-enhances-ecommerce-shipping-with-shipaccel" target="_blank" rel="noopener noreferrer">src</a></sup>; FedEx Platform Account (Oct 30)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/132/pitney-bowes-and-fedex-launch-fedex-platform-account" target="_blank" rel="noopener noreferrer">src</a></sup>; API portal opens Jan 24 (16 releases in the year)</td><td>Continuing ops: revenue $2,026.6M (-3%), adjusted EBIT $385.2M (+25%), free cash flow $290M <span class="pbr">PB-reported</span></td></tr>
+<tr><td><b>2025</b></td><td>Capital-allocation framing; Presort pricing adjusted</td><td>25 API releases: cross-border, receiving and lockers, V2 as default, cost-account scoping; StateRAMP</td><td>Revenue $1,892.6M (-7%), adjusted EPS $1.35 (from $0.82), adjusted EBIT $461.3M (+20%), free cash flow $358M (+24%) <span class="pbr">PB-reported</span></td></tr>
+<tr><td><b>2026</b></td><td>Narrow and simplify shipping software; customer-needs-first development; target of year-over-year revenue growth by end of 2028 &ldquo;if not sooner&rdquo; <span class="pbr">PB-reported</span></td><td>16 API releases to Dec 9: LTL APIs, end-of-day manifest for all carriers, Banyan LIVE Connect and Day &amp; Ross; IL4 authorization (Apr 28)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/94/pitney-bowes-achieves-il4-provisional-authorization-for-sendpro-360-platform-solutions-expanding-secure-shipping-and-mailing-capabilities-for-the-u-s-department-of-defense" target="_blank" rel="noopener noreferrer">src</a></sup>; SendPro CX Series (Oct 6)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/1227/pitney-bowes-launches-the-sendpro-cx-series" target="_blank" rel="noopener noreferrer">src</a></sup></td><td>Q3: revenue $456.2M (-1%), adjusted EPS $0.42, adjusted EBIT $113.9M (+6%) <span class="pbr">PB-reported</span></td></tr>
+</table>
+<p class="small"><b>Compare like with like:</b> the $3.3B FY2023 figure includes GEC, so it is not comparable to the $2.03B and $1.89B continuing-operations figures.</p>
+<details class="dd"><summary>Key moves and my read</summary><div class="ddb">
+<ul>
+<li><b>Release phases</b> <span class="ourread">our read</span> 2024 rails, 2025 depth, 2026 freight and compliance. The counts are stated; the labels are mine.</li>
+<li><b>Legacy path:</b> Multi-Piece V1 designated legacy on Sep 18, 2026 (still available). The older Shipping API &ldquo;will be retired soon&rdquo;; no date is published.</li>
+<li><b>USPS meters:</b> older DM Infinity meters stop printing postage after Jun 30, 2026; PB published a replacement list<sup><a class="src" href="https://www.pitneybowes.com/us/imi/dmi-infinity.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Presort:</b> a competitor's exit gave PB 30+ new clients, about 2B annualized pieces (Q3 2026 CEO letter) <span class="pbr">PB-reported</span>.</li>
+<li><span class="ourread">our read</span> Profit and cash are rising while revenue is lower, so retention and attach likely matter more than a land-grab.</li>
+<li><span class="ourread">our read</span> The 2024 launches were carrier-commercial moves (ShipAccel, FedEx Platform Account); 2026 is where freight arrives on the same platform.</li>
+</ul>
+<div class="say"><b>Say:</b> &ldquo;I can't see adoption numbers for the 2024 launches in the public filings, so I'd want to ask which ones are working.&rdquo;</div>
+</div></details>
+</div></details></section>
+
+<section id="s3"><details open><summary>3 · Product by product: what changed, who it affected</summary><div class="body">
+<p class="small muted">For every product, 2023 change detail is <span class="nd">not disclosed</span>, which is different from &ldquo;nothing changed.&rdquo; Most changes are additive. Enterprise, Pro and ShipAccel update hubs list near-identical items on the same dates, so <span class="ourread">our read</span> tier differences look like packaging, permissions and scale.</p>
+
+<details class="dd"><summary>PitneyShip (entry tier) and PitneyShip Pro</summary><div class="ddb">
+<ul>
+<li><b>Entry tier:</b> cloud mailing and shipping for one user and one location. No change isolated to this tier alone; it appears to ride the shared release train. Price and user counts: <span class="nd">not disclosed</span> here.</li>
+<li><b>Pro (multi-user, multi-location):</b> Sep 18, 2026 cost-account and contact-management role permissions; Nov 4 Shipment Status filter and more UPS international options; Dec 9 DHL ZIP-only toggle, two-character name search, local support link.</li>
+<li><b>Who it touched:</b> smaller multi-site and regulated offices (legal, healthcare) gained more admin control and exception visibility; international senders gained DHL and name-search fixes. <span class="ourread">our read</span></li>
+</ul>
+<div class="say"><b>Say:</b> &ldquo;Pro and Enterprise show the same dated items, so from the outside the difference looks like packaging, permissions and scale.&rdquo;</div>
+</div></details>
+
+<details class="dd"><summary>PitneyShip Enterprise and the warehouse fulfillment edition</summary><div class="ddb">
+<ul>
+<li><b>2026 items:</b> default carrier accounts per user and abbreviation-smart address validation (Apr 22); carrier enable/disable by organization level (Jun 25); EU consignee type, importer-of-record and tax-ID validation, US-to-Canada duties and taxes billing (Aug 27); role-based cost-account permissions (Sep 18).</li>
+<li><b>Warehouse edition:</b> scan-to-ship, Custom Freight (bill of lading, PRO numbers, pallet weight), ZPL labels, API-created freight orders in the fulfillment screen. PB's release notes label these as warehouse-version features.</li>
+<li><b>Who it touched:</b> large distributed organizations (central control, compliance data for international and EU shipments), and fulfillment-style operations (a freight loop that was not in the 2025 notes). <span class="ourread">our read</span></li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>Production Shipping</summary><div class="ddb">
+<ul>
+<li>PB describes cloud software that &ldquo;automatically picks the right carrier, service and origin for every order,&rdquo; with a no-code rules engine, multi-carrier rating including LTL, and ERP/OMS/WMS connectors<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>. The page markets 99.99% uptime <span class="pbr">PB-reported</span>.</li>
+<li>What the platform shipped that feeds it: ruleType ALL (Jul 16, 2026), SKU-based rules and unit conversion (Nov 4), freight carrier preferences at enterprise, division and location (Sep 18), LTL (Jun 24), end-of-day manifest for all carriers (Jul 16).</li>
+<li><span class="ourread">our read</span> In 2025 the platform had rates and rules but was parcel-only; in 2026 it added LTL and item-level rules.</li>
+<li>Whether it is its own product or a configured Enterprise edition: <span class="nd">not disclosed</span>. Treat them as the same family.</li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>ShipAccel (ecommerce order management and shipping)</summary><div class="ddb">
+<ul>
+<li>Launched Sep 23, 2024, so there is no 2023 to compare. Built on Shipping 360: order management across channels, store sync, automation rules, rate groups, branded tracking and returns, multi-piece rate shopping.</li>
+<li><b>2026 changes:</b> orders-grid restructuring with shared views and filters, split orders, return labels from the grid, automatic package dimensions and ship-from routing by rules, FedEx/UPS billing-responsibility choice (Nov 4).</li>
+<li><b>One carrier-driven change:</b> on Apr 22, 2026 the FedEx claim-insurance option was removed for FedEx PB Rate shipments &ldquo;until further updates are provided by FedEx.&rdquo; Per-customer effect: <span class="nd">not disclosed</span>.</li>
+<li><b>Who it touched:</b> ecommerce and small merchants (one order queue, discounted carrier access without carrier contracts). These are PB's product claims; measured value per customer is <span class="nd">not disclosed</span>.</li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>Shipping APIs (developer platform)</summary><div class="ddb">
+<ul>
+<li>&ldquo;One API. Every major carrier&rdquo;: rate shopping, labels, manifests, tracking, address validation, returns. 33 API families and 35 carrier overview pages in the docs index<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/llms.txt" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>2024 (16 releases):</b> launch, SDKs (Go, TypeScript, Java, Python, .NET), rate-shop shortcut, ERR API for USPS, self-serve signup, third-party billing.</li>
+<li><b>2025 (25):</b> rebrand to &ldquo;Shipping API,&rdquo; QR labels, cross-border APIs (May 14), V2 default and locker APIs (Aug 6), Transaction Report API, refunds and adjustments for PB-discounted carriers (Oct 1), whitelist validation (Dec 10).</li>
+<li><b>2026 (16):</b> multi-user subscriptions and an endpoint rename (Jan 7), Canada region and denied-party screening (Jan 28), free plan gets FedEx and UPS as PB-rated carriers (Feb 18), Ship Via Code rename (Apr 1), docs portal and Analytics APIs (Jun 3), <b>LTL APIs (Jun 24)</b>, end-of-day manifest for all carriers (Jul 16), multi-parcel Shipment V2 (Sep 18), CPSC and EU de minimis fields (Oct 9), Day &amp; Ross LTL and Banyan LIVE Connect (Dec 9)<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Who it touched:</b> platforms and developers who used renamed endpoints (migration work), and freight shippers who now get parcel and LTL in one integration. Developer counts and volume: <span class="nd">not disclosed</span>.</li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>PitneyAnalytics, Lockers, cross-border, SendPro</summary><div class="ddb">
+<ul>
+<li><b>Analytics:</b> spend and operations insight; the page markets flagging anomalies and billing issues, and forecasting the impact of carrier rate changes<sup><a class="src" href="https://www.pitneybowes.com/us/solutions/shipping-data-analytics.html" target="_blank" rel="noopener noreferrer">src</a></sup>. Transaction Report API (Sep 2025) and Analytics APIs (Jun 3, 2026) make it programmable.</li>
+<li><b>Lockers (Pitney Locker, formerly Parcel Point):</b> locker and receiving APIs from 2025; renamed Jun 2026; reassign-locker-unit Dec 9. Stated public pattern: counter pickup becomes self-service with notifications, led by campus mail centers.</li>
+<li><b>Cross-border:</b> sequenced quote and classify in 2025, then screen and fill compliance fields in 2026. How much is used: <span class="nd">not disclosed</span>.</li>
+<li><b>SendPro:</b> the forced USPS indicia change for older meters (hard stop after Jun 30, 2026); SendPro CX Series launched Oct 6 for mid-volume mailers, with Shipping 360 integration for multi-location visibility; IL4 authorization for SendPro 360 platform solutions (Apr 28). Customers moved: <span class="nd">not disclosed</span>.</li>
+</ul>
+</div></details>
+
+<p class="small"><span class="ourread">our read</span> Across products, forced external changes (meter indicia, renames, legacy paths) are the main customer cost; the rest is additive. 2026 reads as a platform push (freight, compliance, multi-location), but no revenue figure is public to confirm it.</p>
+</div></details></section>
+
+<section id="s4"><details><summary>4 · Customers: who PB sells to, and what PB reports they gained</summary><div class="body">
+<p class="small muted">All figures below are <span class="pbr">PB-reported</span> case-study numbers: not audited, no baseline or method disclosed. Customers are described by type, not by name.</p>
+<table>
+<tr><th>Segment</th><th>What changed for them</th><th>What PB reports</th></tr>
+<tr><td><b>Multi-location enterprise</b></td><td>Central admin, rules, cost accounts, consolidated billing; 2026 adds role-based cost-account permissions and carrier enable/disable by location</td><td>A large financial enterprise: 200,000 users across 5,500 locations <span class="pbr">PB-reported</span>. A state agency: 150+ locations, rollout in months <span class="pbr">PB-reported</span></td></tr>
+<tr><td><b>Regulated (pharmacy, healthcare, legal, government)</b></td><td>Rules restricting users, chargebacks by pharmacy, digital Certified Mail proof, locker-based document distribution</td><td>A hospital pharmacy program: 23,000 hours a year and $800,000+ a month vs retail rates <span class="pbr">PB-reported</span>. A law firm: 50% less admin time and 20%+ annual shipping savings <span class="pbr">PB-reported</span></td></tr>
+<tr><td><b>Higher-ed mail centers</b></td><td>Counter pickup to self-service lockers with notifications</td><td>One university: 1 to 382 lockers and $146K a year <span class="pbr">PB-reported</span>; another: costs down 18.7% <span class="pbr">PB-reported</span></td></tr>
+<tr><td><b>Ecommerce and SMB</b></td><td>One order queue; discounted carrier access without separate carrier contracts (FedEx Platform Account, Oct 30, 2024)</td><td>&ldquo;Up to 90%&rdquo; and &ldquo;up to 77%&rdquo; are PB marketing <b>ceilings</b>, not typical results <span class="pbr">PB-reported</span>. Per-customer value: <span class="nd">not disclosed</span></td></tr>
+<tr><td><b>Developers / API</b></td><td>Free tier and sandbox with self-serve signup; 2026 adds LTL APIs and freight preferences</td><td>Outcomes: <span class="nd">not disclosed</span></td></tr>
+<tr><td><b>Mailing / meter base</b></td><td>Forced USPS indicia swap; SendPro CX Series (Oct 6, 2026). PB says mid-volume mailers are the majority of its client base</td><td>Mailing-service cases exist; adoption of the swap: <span class="nd">not disclosed</span></td></tr>
+<tr><td><b>Presort clients</b></td><td>Competitor exit moved volume to PB</td><td>30+ new clients, about 2B annualized pieces <span class="pbr">PB-reported</span>; client-side outcome <span class="nd">not disclosed</span></td></tr>
+</table>
+<p class="small"><span class="ourread">our read</span> Forced external changes act as buying moments PB can meet with a named replacement. The measured wins sit with enterprises, regulated buyers and campuses; the small-shipper outcomes behind the newer launches are not public.</p>
+<div class="say"><b>Say:</b> &ldquo;PB reports, for example, a bank across 5,500 locations and a hospital pharmacy program saving 23,000 hours a year. I treat those as the story PB tells, not audited results, and I'd be curious which segment the team sees as the growth engine.&rdquo;</div>
+</div></details></section>
+
+<section id="s5"><details><summary>5 · Carriers: a ladder, onboarding, and carrier changes</summary><div class="body">
+<details class="dd" open><summary>&ldquo;Supported&rdquo; is a ladder</summary><div class="ddb">
+<ul>
+<li>The docs index lists about 35 carrier overview pages<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/llms.txt" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>The tracking list names four: USPS, UPS, FedEx, DHL Express<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>The manifest overview names USPS, FedEx and Spee-Dee for US origin, and FedEx and Canada Post for Canada origin<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><span class="ourread">our read</span> Logo, then docs page, then rates and labels, then pickup, then manifest, then tracking. Not a gap; a sequencing question to ask.</li>
+</ul>
+<div class="say"><b>Say:</b> &ldquo;From the public docs, 'supported' looks like a ladder. I'd want to understand what moves a carrier up it.&rdquo;</div>
+</div></details>
+
+<details class="dd"><summary>How a carrier plugs in (onboarding, as the docs show it)</summary><div class="ddb">
+<p>Docs path: authenticate, set up the carrier account, discover carriers and services, validate addresses, rate, create the shipment; then reprint, cancel, tracking, pickups, manifests, and batch for volume<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/shipping.md" target="_blank" rel="noopener noreferrer">src</a></sup>.</p>
+<table>
+<tr><th>Layer</th><th>What the docs show</th></tr>
+<tr><td>Carrier accounts</td><td>Onboard and manage accounts; needed for rating, shipment creation and labels<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Ship Via Code</td><td>One reusable id for carrier, account, parcel type, service and special services</td></tr>
+<tr><td>Rate group</td><td>Saved list of carrier-and-service pairs; country-specific; only active groups count<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/rategroup-management/rategroup-guide.md" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Manifest</td><td>USPS SCAN form; end-of-day manifest for all carriers (Jul 16, 2026)</td></tr>
+<tr><td>Tracking</td><td>On-demand and subscription, plus webhooks</td></tr>
+<tr><td>LTL</td><td>Rate, create, reprint, labels and bill of lading (Jun 24, 2026); Day &amp; Ross and Banyan (Dec 9, 2026)</td></tr>
+</table>
+<p class="small"><span class="ourread">our read</span> Onboarding differs by carrier on the overview pages: Spee-Dee is onboarded through the API, while UPS and FedEx are portal-only &ldquo;for now&rdquo; and the USPS page says PB &ldquo;does not support API onboarding as of now.&rdquo; A good curiosity question: whose constraint is it? Only about 6 of the 35 pages were read in detail.</p>
+<div class="say"><b>Say:</b> &ldquo;From what I've read, a shipment chooses its carrier by carrier, rate group, rule set or ship-via code, so one carrier-side change can ripple through every rule that includes it.&rdquo;</div>
+</div></details>
+
+<details class="dd"><summary>Carrier changes that reach customers (dated, public)</summary><div class="ddb">
+<table>
+<tr><th>Date</th><th>Carrier</th><th>Change</th></tr>
+<tr><td>Oct 30, 2024</td><td>FedEx</td><td>Platform Account: PB customers get discounted FedEx rates &ldquo;without the need for a FedEx shipping account&rdquo;<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/132/pitney-bowes-and-fedex-launch-fedex-platform-account" target="_blank" rel="noopener noreferrer">src</a></sup> <span class="pbr">PB-reported</span></td></tr>
+<tr><td>Apr 22, 2026</td><td>FedEx</td><td>Claim-insurance option removed for FedEx PB Rate shipments in ShipAccel &ldquo;following recent FedEx process changes&rdquo;</td></tr>
+<tr><td>Jun 30, 2026</td><td>USPS</td><td>Older DM Infinity meters stop printing postage; PB published a device-by-device replacement list<sup><a class="src" href="https://www.pitneybowes.com/us/imi/dmi-infinity.html" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Jul 12, 2026</td><td>USPS</td><td>Price changes and a new dimensional-weight rule with mandatory dimensions; PB documented it<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Oct 4, 2026 to Jan 17, 2027</td><td>USPS</td><td>Temporary peak pricing window; PB published an implementation page<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Dec 9, 2026</td><td>USPS, UPS, FedEx</td><td>PB webinar on 2027 carrier changes<sup><a class="src" href="https://www.pitneybowes.com/us/webinars/fact-vs-fiction-making-sense-of-2027-carrier-changes.html" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+</table>
+<p class="small">2027 UPS and FedEx rate and surcharge specifics: <span class="nd">not disclosed</span> here; no averages are quoted. FedEx Platform Account coverage in 2026: not verified, so ask.</p>
+<div class="say"><b>Say:</b> &ldquo;The part I find most real is when a carrier changes something and it lands as a product change, like the USPS July update, with PB documenting it for customers.&rdquo;</div>
+</div></details>
+</div></details></section>
+
+<section id="s6"><details><summary>6 · Value to carriers <span class="ourread">our read</span></summary><div class="body">
+<p class="small muted">PB publishes shipper-side material, not carrier-side. Every item is a hypothesis over a public fact. My model is mechanism, not money.</p>
+<table>
+<tr><th>Possible value to a carrier</th><th>Public fact behind it</th></tr>
+<tr><td><b>Cleaner shipments before the label exists:</b> validated addresses, valid service combinations, mandatory dimensions</td><td>Address validation and whitelist validation in the release log; dimension requirement from Jul 12, 2026<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td><b>Reach to shippers with no account at that carrier</b></td><td>FedEx Platform Account release</td></tr>
+<tr><td><b>One integration instead of many</b></td><td>Carrier accounts API and the enterprise, division, location hierarchy</td></tr>
+<tr><td><b>End-of-day discipline</b></td><td>SCAN forms; end-of-day manifest for all carriers (Jul 16, 2026)</td></tr>
+<tr><td><b>Peak-load absorption:</b> PB applies announced USPS changes for customers</td><td>USPS peak-window implementation page</td></tr>
+<tr><td><b>One tracking vocabulary and webhooks</b></td><td>Tracking overview; the carrier list is four wide today</td></tr>
+</table>
+<p class="small"><b>Ceilings:</b> PB's FedEx release says &ldquo;up to 90%&rdquo; shipping savings <span class="pbr">PB-reported</span>; treat it as a ceiling and ask what the distribution looks like.</p>
+<p class="small"><b>Not disclosed:</b> carrier volume, commission or rebate, cost to integrate a carrier, FedEx Platform Account economics, commercial terms by carrier.</p>
+<h3>Best three questions</h3>
+<ol><li>Lead time on carrier changes: how much notice, and who owns getting it to customers?</li><li>The depth ladder: what does a regional carrier do to reach tracking and manifests, and who carries the work?</li><li>Who owns the cost of integration: the Spee-Dee-by-API versus portal-first question.</li></ol>
+<div class="say"><b>Say:</b> &ldquo;From the public docs, the carrier-side value looks like cleaner data plus reach. I found no carrier-side numbers, so my model is mechanism, not money. Tell me where it's wrong.&rdquo;</div>
+</div></details></section>
+
+<section id="s7"><details><summary>7 · Opportunity: the 45-second, questions-only view</summary><div class="body">
+<p class="small muted">Modest by design: one observation, one concession, three questions. Hold it for a natural opening; never lead with it.</p>
+<div class="say" style="font-size:15px">
+<p>&ldquo;From your public pages, the spend story looks strongest before the invoice: rate shopping, allocation, analytics that flag billing anomalies. You also market Cost Optimization Insights with a single consolidated invoice, so this may already be solved.</p>
+<p>Three things I couldn't determine publicly: does the billing-issues flag reconcile carrier invoices line by line against contract terms, or only flag outliers? For bring-your-own-account customers who get carrier invoices directly, who owns billing disputes today? And how do you weigh recovery-type value against surcharge parity in the roadmap?</p>
+<p>I'm reading public pages, so treat this as reading, not experience. Am I wrong about any of it?&rdquo;</p>
+</div>
+<details class="dd"><summary>Where I'd look first (directional, <span class="ourread">our read</span>)</summary><div class="ddb">
+<ol>
+<li>Deeper USPS parity (tracking events, manifest breadth, label formats) before adding more carriers.</li>
+<li>More freight through the network connected on Dec 9, 2026.</li>
+<li>DHL eCommerce beyond DHL Express.</li>
+</ol>
+<p class="small">These rank what is visible publicly. Margin per label, contract terms and certification load are the real criteria, and I can't see them. The question to ask: how do you choose between going deeper on USPS, adding LTL breadth, and adding a net-new carrier?</p>
+</div></details>
+<div class="note small"><b>Guardrails:</b> say &ldquo;I couldn't determine,&rdquo; never &ldquo;PB doesn't have.&rdquo; No recoverable-percentage or market-size numbers. If someone says the analytics already does it, agree and move on.</div>
+</div></details></section>
+
+<section id="s8"><details><summary>8 · How the platform works: rules, lifecycle, integrator view</summary><div class="body">
+<details class="dd" open><summary>Rules: how a shipment picks a carrier</summary><div class="ddb">
+<ul>
+<li><b>Five routes:</b> by carrier, rate group, rule set, Ship Via Code, or legacy external system code. The docs themselves say &ldquo;four&rdquo; in one place and list five in another.</li>
+<li><b>Rule types:</b> Cheapest, Fastest, DeliverBy; ALL (return every eligible rate) added Jul 16, 2026.</li>
+<li><b>Rate group:</b> a saved list of carrier-and-service pairs; country-specific; only active groups count. The API accepts enterprise-level groups only.</li>
+<li><b>Ship Via Code:</b> overrides anything in the request body; rule sets resolve to Ship Via Codes.</li>
+<li><b>Filters before a winner is picked:</b> subscription whitelist of services, the resolved location, group membership and country, delivery date.</li>
+<li><b>Org model:</b> enterprise, then division, then location; the location header picks who is processed and billed.</li>
+<li><span class="nd">not disclosed</span> Rule grammar and tie-breaking between equal candidates.</li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>Lifecycle: address to tracking</summary><div class="ddb">
+<div class="box"><b>Authenticate</b> → <b>discover carriers and services</b> → <b>validate address</b> → <b>rate</b> → <b>create (label comes back)</b> → <b>reprint or cancel</b> → <b>manifest</b> → <b>pickup</b> → <b>track / webhooks</b> → <b>reconcile</b></div>
+<ul>
+<li>Cancel works only on labels the carrier has not yet processed; the refund is a request, not instant. The window itself is <span class="nd">not disclosed</span>.</li>
+<li>Webhook types: tracking (eleven events from Manifest and Acceptance through Delivered, Exception and ReturnToSender) and locker.</li>
+<li>Reconcile through the Transaction Report and Analytics Reporting APIs.</li>
+<li><span class="ourread">our read</span> A common &ldquo;label worked but tracking didn't&rdquo; case: the carrier sits outside the four-carrier tracking list or has no manifest or acceptance step.</li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>Integrator view: what is good, what to ask</summary><div class="ddb">
+<ul>
+<li><b>Good:</b> a clear first-integration path, five ways to route a shipment, tenancy that follows the enterprise tree, SDKs in five languages, a free tier and sandbox, and release notes with dates.</li>
+<li><b>Questions I'd bring:</b> is there an error-code table, an idempotency key for create, a Retry-After contract, a webhook delivery log, a status page? None was published in the docs I read.</li>
+<li><b>Questions on scope:</b> do divisions and locations act as true client tenancy for 3PL-style use? <span class="nd">not disclosed</span></li>
+</ul>
+</div></details>
+
+<details class="dd"><summary>Chapter takeaways (one line each)</summary><div class="ddb">
+<ul>
+<li><b>Architecture:</b> one platform, many apps, one API product. Internals are not public.</li>
+<li><b>Rules:</b> five routes; rate group is a saved carrier-and-service list; Ship Via Code overrides the payload.</li>
+<li><b>Lifecycle:</b> auth, validate, rate, create, manifest, track, reconcile; void only before carrier processing.</li>
+<li><b>Onboarding (docs-based, our read):</b> commercial model, carrier account, service mapping, rate parity, ship-via wrapping, manifest, tracking, enable per location, readiness and escalation.</li>
+<li><b>Relationship shapes:</b> PB-negotiated rates (restricted Single Payer), FedEx Platform Account, bring-your-own-account, and a freight network (Banyan).</li>
+</ul>
+</div></details>
+</div></details></section>
+
+<section id="s9"><details><summary>9 · Not disclosed publicly (good questions, not gaps to apologize for)</summary><div class="body">
+<p class="small muted">Say &ldquo;I couldn't find&rdquo; or &ldquo;not disclosed,&rdquo; never &ldquo;PB doesn't have.&rdquo; Each is a natural question.</p>
+<div class="two">
+<div>
+<h3>Business and customers</h3>
+<ul>
+<li>Shipping-software revenue, subscriber counts, contract values</li>
+<li>Adoption of ShipAccel, the API and FedEx Platform Account</li>
+<li>Customer counts, churn and migration completion by segment</li>
+<li>Case-study baselines and measurement method</li>
+<li>US list prices for most tiers</li>
+<li>Any 2023 product change detail</li>
+</ul>
+</div>
+<div>
+<h3>Carriers and platform</h3>
+<ul>
+<li>Carrier commercial terms, volumes, rebates, certification process</li>
+<li>Per-carrier depth behind &ldquo;carrier added&rdquo; (capability matrix not read)</li>
+<li>Which LTL carriers sit behind Banyan, and the model</li>
+<li>Void window and refund timing for the API</li>
+<li>Legacy Shipping API retirement date</li>
+<li>Webhook retries and replay; error-code catalogue</li>
+<li>Whether divisions equal 3PL client tenancy</li>
+<li>The carrier engagement team's own description of its work</li>
+</ul>
+</div>
+</div>
+<p class="small">Also open: whether the billing-issues flag reconciles carrier invoices against contract terms, and the FedEx Platform Account's 2026 status.</p>
+</div></details></section>
+
+<section id="s10"><details><summary>10 · Flash drill and glossary</summary><div class="body">
+<h3>Flash drill (12 questions; click to reveal)</h3>
+<div class="toolbar"><button class="btn sm" id="flashShow">Show all answers</button><button class="btn sm ghost" id="flashHide">Hide all</button></div>
+<div id="flash"></div>
+
+<h3>Glossary (20 terms)</h3>
+<details class="dd"><summary>Open the glossary</summary><div class="ddb">
+<table>
+<tr><th>Term</th><th>Plain meaning</th></tr>
+<tr><td>SCAN form</td><td>USPS form with one barcode so the post office accepts many packages with one scan. In PB's Manifest API, the USPS manifest.</td></tr>
+<tr><td>Form 3877</td><td>USPS firm mailing book for accountable mail (Certified, Registered); a log of pieces handed over.</td></tr>
+<tr><td>ERR</td><td>Electronic return receipt for Certified Mail.</td></tr>
+<tr><td>IBI / IMI</td><td>Older and newer USPS postage-evidencing formats. USPS discontinued IBI, which drove the DM Infinity change.</td></tr>
+<tr><td>Manifest / EOD manifest</td><td>An end-of-day summary submitted to a carrier that groups the day's shipments.</td></tr>
+<tr><td>DIM weight</td><td>Weight computed from package size; the carrier bills the greater of actual and dimensional.</td></tr>
+<tr><td>Accessorial</td><td>An extra charge or service beyond base transport (residential, liftgate, signature).</td></tr>
+<tr><td>GRI</td><td>General rate increase: a carrier's annual list-price change.</td></tr>
+<tr><td>Rate group</td><td>Saved list of carrier-and-service pairs used for automatic rate shopping.</td></tr>
+<tr><td>Ship Via Code</td><td>A named bundle of carrier, account, parcel type, service and special services.</td></tr>
+<tr><td>Carrier account</td><td>The account that authenticates rating and label calls with a carrier.</td></tr>
+<tr><td>BYOA</td><td>Bring your own account: the customer connects an existing carrier account.</td></tr>
+<tr><td>Single Payer</td><td>PB-negotiated carrier rates billed through PB (restricted, support-enabled).</td></tr>
+<tr><td>Cost account</td><td>An allocation bucket (department, project) with a parent-child hierarchy and role permissions.</td></tr>
+<tr><td>Enterprise / division / location</td><td>The tenant tree; the location header selects where a shipment is processed and billed.</td></tr>
+<tr><td>LTL</td><td>Less than truckload: freight in pallet-size lots on shared trucks.</td></tr>
+<tr><td>BOL</td><td>Bill of lading: the contract of carriage and receipt for freight.</td></tr>
+<tr><td>PRO number</td><td>Carrier-assigned reference for an LTL shipment.</td></tr>
+<tr><td>Freight class</td><td>The classification that rates LTL freight by density, handling and liability.</td></tr>
+<tr><td>Webhook</td><td>PB calls your URL when a tracking or locker event happens.</td></tr>
+</table>
+<p class="small muted">Definitions are general industry meaning, not claims about PB. No numeric thresholds are given because carrier rules change.</p>
+</div></details>
+</div></details></section>
+
+<section id="s11"><details><summary>11 · Sources (public)</summary><div class="body">
+<p class="small muted">Public Pitney Bowes pages used on this page. PB marketing figures are labeled PB-reported.</p>
+<ul class="srcs">
+<li>Release log: <a href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/docs/releases</a></li>
+<li>Docs index: <a href="https://docs.shipping360.pitneybowes.com/llms.txt" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/llms.txt</a></li>
+<li>Shipping API overview: <a href="https://docs.shipping360.pitneybowes.com/openapi/shipping.md" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/shipping.md</a></li>
+<li>Carrier accounts: <a href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/carrieraccounts</a></li>
+<li>Manifest: <a href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/manifest</a></li>
+<li>Tracking: <a href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/tracking</a></li>
+<li>Rate group guide: <a href="https://docs.shipping360.pitneybowes.com/docs/rategroup-management/rategroup-guide.md" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/docs/rategroup-management/rategroup-guide.md</a></li>
+<li>USPS 2026 rate-change notice: <a href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026</a></li>
+<li>Production Shipping: <a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/shipping-software/production-shipping.html</a></li>
+<li>Shipping data analytics: <a href="https://www.pitneybowes.com/us/solutions/shipping-data-analytics.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/solutions/shipping-data-analytics.html</a></li>
+<li>2027 carrier-changes webinar: <a href="https://www.pitneybowes.com/us/webinars/fact-vs-fiction-making-sense-of-2027-carrier-changes.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/webinars/fact-vs-fiction-making-sense-of-2027-carrier-changes.html</a></li>
+<li>DM Infinity: <a href="https://www.pitneybowes.com/us/imi/dmi-infinity.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/imi/dmi-infinity.html</a></li>
+<li>FedEx Platform Account press release: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/132/pitney-bowes-and-fedex-launch-fedex-platform-account" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/132</a></li>
+<li>ShipAccel launch: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/135/pitney-bowes-enhances-ecommerce-shipping-with-shipaccel" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/135</a></li>
+<li>SendPro CX Series: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/1227/pitney-bowes-launches-the-sendpro-cx-series" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/1227</a></li>
+<li>IL4 authorization: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/94/pitney-bowes-achieves-il4-provisional-authorization-for-sendpro-360-platform-solutions-expanding-secure-shipping-and-mailing-capabilities-for-the-u-s-department-of-defense" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/94</a></li>
+<li>PB investor relations (earnings releases and letters): <a href="https://investorrelations.pitneybowes.com/news-events/press-releases" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com/news-events/press-releases</a></li>
+</ul>
+</div></details></section>
+</main>
+<footer><a href="round3-carrier.html">Back to the carrier practice page</a></footer>
+
+<script>
+var FLASH=[
+["What happens when a label is voided?","The cancel call voids a label the carrier has not processed yet. For an unused prepaid label it starts an electronic refund request, not an instant credit."],
+["Which carriers does the manifest API cover?","US origin: USPS, FedEx, Spee-Dee. Canada origin: FedEx and Canada Post."],
+["What did the July 2026 release change for manifests?","An end-of-day manifest became available for all carriers (Jul 16, 2026)."],
+["What rule types can a rate group use?","Cheapest, Fastest, DeliverBy; ALL (return every eligible rate) was added Jul 16, 2026."],
+["What is a Ship Via Code?","A reusable code bundling carrier, carrier account, parcel type, service and special services. It overrides anything in the request body."],
+["Who can be tracked via the API?","Four carriers: USPS, UPS, FedEx and DHL Express. That is 4 of the 35 carrier overview pages, so 'supported' is a gradient."],
+["What webhook types exist?","Two: tracking (eleven events) and locker."],
+["What is the tenancy hierarchy?","Enterprise, then division, then location. The location header selects where a shipment is processed and billed."],
+["What is the FedEx Platform Account?","Announced Oct 30, 2024: PB customers get discounted FedEx rates through PB multicarrier software, including ShipAccel, without a FedEx shipping account. 'Up to 90%' is a PB marketing ceiling (PB-reported). Its 2026 status is not verified, so ask."],
+["What happened to DM Infinity?","It can no longer print postage after Jun 30, 2026, because USPS discontinued the older indicia. SendPro P-Series and Connect+ were extended to end of lease or service."],
+["When did the LTL APIs appear?","Jun 24, 2026: rate, create, reprint, labels plus bill of lading, freight class. Day & Ross LTL (Canada) and Banyan LIVE Connect (bring-your-own-account) followed Dec 9, 2026."],
+["Are the legacy Shipping APIs being retired?","The docs say 'retired soon' with no date. Multi-Piece V1 is designated legacy (still available) since Sep 18, 2026."]
+];
+(function(){
+  var box=document.getElementById('flash');
+  FLASH.forEach(function(f,i){
+    var d=document.createElement('div');d.className='fq';
+    d.innerHTML='<div class="q">'+(i+1)+'. '+f[0]+'</div><div class="a"><b>From what I\'ve read:</b> '+f[1]+'</div>';
+    d.querySelector('.q').style.cursor='pointer';
+    d.querySelector('.q').addEventListener('click',function(){d.classList.toggle('open');});
+    box.appendChild(d);
+  });
+  function setAll(open){document.querySelectorAll('.fq').forEach(function(e){e.classList.toggle('open',open);});}
+  document.getElementById('flashShow').onclick=function(){setAll(true);};
+  document.getElementById('flashHide').onclick=function(){setAll(false);};
+  function setDetails(open){document.querySelectorAll('main details').forEach(function(e){e.open=open;});}
+  document.getElementById('expandAll').onclick=function(){setDetails(true);};
+  document.getElementById('collapseAll').onclick=function(){setDetails(false);};
+  document.querySelectorAll('nav a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var s=document.querySelector(a.getAttribute('href'));
+      if(s){var d=s.querySelector('details');if(d)d.open=true;}
+    });
+  });
+})();
+</script>
+</body>
+</html>

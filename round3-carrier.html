@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Round 3: Carrier Engagement - Practice</title>
+<title>Carrier Engagement Conversation - Practice (v2)</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#dde1e8;--accent:#0b5cad;--accent2:#e8f1fb;--good:#17803d;--goodbg:#eefaf2;--warn:#b45309;--bad:#b91c1c;--badbg:#fdf2f2;--chip:#eef1f5}
 *{box-sizing:border-box}
@@ -37,6 +37,7 @@ th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-alig
 th{background:#f1f4f8}
 ul{margin:4px 0 8px 20px;padding:0}
 li{margin:2px 0}
+ol{margin:4px 0 8px 22px;padding:0}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
 .story{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fcfdfe;font-size:14px}
@@ -94,7 +95,7 @@ body.practice .qcard.revealed .gapans{display:block}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;z-index:80}
 .toast.show{opacity:1}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-/* company deep dive */
+/* deep dive */
 .dd{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff}
 .dd>summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:15px;list-style:none}
 .dd>summary::-webkit-details-marker{display:none}
@@ -105,8 +106,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 a.src{font-size:10px;font-weight:700;text-decoration:none;color:var(--accent);background:var(--accent2);border-radius:3px;padding:0 3px;margin-left:2px}
 a.src:hover{text-decoration:underline}
 .ourread{display:inline-block;font-size:11px;font-weight:700;background:#eef2f7;color:#475569;border:1px solid #cbd5e1;border-radius:4px;padding:0 5px;margin-left:4px}
+.pbr{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #f1d58a;border-radius:4px;padding:0 5px;margin-left:4px}
 .dd table{font-size:13.5px}
 .unconf{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #f1d58a;border-radius:4px;padding:0 5px;margin-left:4px}
+.say{background:var(--goodbg);border:1px solid #b9e2cf;border-radius:8px;padding:6px 12px;margin:6px 0;font-size:14px}
+.sheet{border:2px solid #12233f;border-radius:10px;padding:12px 16px;background:#fff}
+.sheet h3{margin-top:10px}
+.srcs li{font-size:13px;word-break:break-word}
 @media print{
   nav,#timer,.toolbar,.modebar,.noprint,.btn{display:none!important}
   body{background:#fff;font-size:12px}
@@ -116,7 +122,6 @@ a.src:hover{text-decoration:underline}
   details>*{display:block!important}
   .qcard{page-break-inside:avoid}
 }
-
 .pill{display:inline-block;font-size:12px;font-weight:700;background:var(--accent2);color:var(--accent);border-radius:999px;padding:2px 10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
@@ -125,42 +130,129 @@ a.src:hover{text-decoration:underline}
 <body>
 <nav aria-label="Sections">
   <a href="index.html" class="brand" style="color:#fff;text-decoration:none">&larr; Main study guide</a>
-  <a href="#how">1 · This round</a>
-  <a href="#carriers">2 · Carriers in one minute</a>
-  <a href="#you">3 · Your carrier-side proof</a>
-  <a href="#bank">4 · Questions</a>
-  <a href="#theyask">5 · Questions you'll ask</a>
-  <a href="#thanks">6 · Thank-you</a>
+  <a href="#how">1 · This conversation</a>
+  <a href="#carriers">2 · Carriers</a>
+  <a href="#value">3 · Value to carriers</a>
+  <a href="#product">4 · Product facts</a>
+  <a href="#you">5 · Your proof</a>
+  <a href="#bank">6 · Questions</a>
+  <a href="#push">7 · Pushback</a>
+  <a href="#flash">8 · Flash drill</a>
+  <a href="#opp">9 · Opportunity view</a>
+  <a href="#theyask">10 · You ask</a>
+  <a href="#sheet">11 · Cheat sheet</a>
+  <a href="#thanks">12 · Thank-you</a>
+  <a href="#sources">13 · Sources</a>
 </nav>
 
 <main>
-<p class="small muted"><a href="index.html">&larr; Back to the main study guide</a> · This page is a companion for round 3. Everything in the main guide (your stories, numbers, boundaries) still applies.</p>
+<p class="small muted"><a href="index.html">&larr; Back to the main study guide</a> · <a href="round3-research-summary.html">Ten-minute research summary</a> · This page is a companion for the carrier engagement conversation (v2). Everything in the main guide (your stories, numbers, boundaries) still applies.</p>
 
-<section id="how"><details open><summary>1 · This round: carrier engagement</summary><div class="body">
-<p><span class="pill">30 minutes</span> <span class="pill">carriers, not strategy</span></p>
-<p>Expect a program and operations conversation: how carriers get onboarded and integrated, how you keep integrations healthy, how you handle escalations, and how you work with partners you don't control. The Carrier Engagement team's own public job posting describes its work<sup><a class="src" href="https://simplify.jobs/p/f0c918e7-c141-4b4f-8d76-63651ec22553/Senior-Technical-Program-Manager" target="_blank" rel="noopener noreferrer">src</a></sup>:</p>
+<section id="how"><details open><summary>1 · This conversation: carrier engagement</summary><div class="body">
+<p><span class="pill">carrier engagement team</span> <span class="pill">carriers, not corporate</span> <span class="pill">&ldquo;from what I've read&rdquo;</span></p>
+<p>Expect a program and operations conversation: how carriers get onboarded and integrated, how you keep integrations healthy, how you handle escalations, and how you work with partners you don't control. A third-party mirror of a related posting (simplify.jobs) suggests the shape of the work<sup><a class="src" href="https://simplify.jobs/p/f0c918e7-c141-4b4f-8d76-63651ec22553/Senior-Technical-Program-Manager" target="_blank" rel="noopener noreferrer">src</a></sup>; treat this as a paraphrase and our read, not the team's own description:</p>
 <ul>
-<li>Primary liaison between Pitney Bowes and carrier partners from onboarding through integration, launch and ongoing operational performance.</li>
-<li>End-to-end onboarding and integration programs, from signed contract to production launch.</li>
-<li>Carrier API work covering rating, labeling, tracking and events.</li>
-<li>Monitoring integration health and standardizing onboarding; leading carrier escalations and production incidents with root-cause analysis.</li>
+<li>Being the day-to-day point of contact between PB and carrier partners, from onboarding through launch and ongoing performance.</li>
+<li>Running onboarding and integration programs from contract to production.</li>
+<li>Carrier API topics: rating, labels, tracking and events.</li>
+<li>Watching integration health, standardizing onboarding, and leading escalations and root-cause work.</li>
 </ul>
-<p class="small muted">This describes the team, not the person you're meeting. The questions below are likely, not known.</p>
+<p class="small muted">The questions below are likely, not known.</p>
 <div class="frame"><span>Hook</span><span class="arrow">→</span><span>Situation</span><span class="arrow">→</span><span>What you did</span><span class="arrow">→</span><span>One number</span><span class="arrow">→</span><span>Reflection</span></div>
-<div class="note"><b>Your angle:</b> you know carriers from the bill side. Say that early: &ldquo;I've seen what carrier changes look like when they reach the invoice.&rdquo; Don't claim you negotiated carrier contracts or built carrier connections.</div>
+<div class="note"><b>Your angle:</b> you know carrier invoices. Say that early: &ldquo;I've worked with carrier invoices at volume, which is where carrier changes eventually land.&rdquo; Then be curious: ask where your reading is wrong. Don't claim you negotiated carrier contracts or built carrier connections.</div>
 </div></details></section>
 
-<section id="carriers"><details open><summary>2 · Pitney Bowes and carriers, in one minute</summary><div class="body">
+<section id="carriers"><details open><summary>2 · Pitney Bowes and carriers: how it works in the platform</summary><div class="body">
+<p class="small muted">All of this is public documentation, read from the outside. Say &ldquo;from what I've read&rdquo; and ask where it's wrong. Each tag links to its source.</p>
 <ul>
 <li>Production Shipping rates and ships across national, regional and LTL carriers, including UPS, FedEx, USPS and DHL<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
 <li>The developer docs show the carrier plumbing: carrier account onboarding<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">src</a></sup>, end-of-day manifests (USPS SCAN forms)<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">src</a></sup>, tracking events and webhooks<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
 <li>Freight (LTL) is new this year: LTL shipment APIs with Bills of Lading (June 2026), then the Banyan freight network and Day &amp; Ross (December 2026)<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
-<li>Carrier rate changes land on customers constantly: PB publishes a USPS rate-change notice for October 4, 2026<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
-<li>Say &ldquo;from what I've read&rdquo; for all of it. You don't know internal carrier terms, volumes or contracts.</li>
 </ul>
+
+<details class="dd" open><summary>&ldquo;Supported&rdquo; is a ladder</summary><div class="ddb">
+<p>The docs index lists about 35 carrier overview pages<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/llms.txt" target="_blank" rel="noopener noreferrer">src</a></sup>. The tracking list names four carriers: USPS, UPS, FedEx, DHL Express<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">src</a></sup>. The manifest overview names USPS, FedEx and Spee-Dee for US origin, and FedEx and Canada Post for Canada origin<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">src</a></sup>.</p>
+<p><span class="ourread">our read</span> Logo, then docs page, then rates and labels, then pickup, then manifest, then tracking. Don't call it a gap; ask what moves a carrier up the ladder.</p>
+<div class="say"><b>Say:</b> &ldquo;From the public docs, 'supported' looks like a ladder: dozens of carriers are named, four are in the tracking list, four in the manifest list. I'd want to understand what moves a carrier up that ladder.&rdquo;</div>
+</div></details>
+
+<details class="dd"><summary>How a shipment picks a carrier</summary><div class="ddb">
+<ul>
+<li>The create call can select by carrier, rate group, rule set or ship-via code<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/shipping.md" target="_blank" rel="noopener noreferrer">src</a></sup>. A ship-via code bundles carrier, carrier account, parcel type, service and special services.</li>
+<li>A rate group is a saved list of carrier-and-service pairs. It is country-specific, and only active groups count<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/rategroup-management/rategroup-guide.md" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Rule types are Cheapest, Fastest and DeliverBy; an &ldquo;all eligible rates&rdquo; option was added July 16, 2026<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li>Org model: enterprise, then division, then location. Freight carrier preferences can be set at all three levels (September 18, 2026).</li>
+</ul>
+<div class="say"><b>Say:</b> &ldquo;From what I've read, a shipment chooses its carrier by carrier, rate group, rule set or ship-via code. So one carrier-side change can ripple through every rule that includes it.&rdquo;</div>
+</div></details>
+
+<details class="dd"><summary>How a carrier plugs in (docs path)</summary><div class="ddb">
+<p>Authenticate, set up the carrier account, discover carriers and services, validate addresses, rate, then create the shipment; after that, reprint, cancel, tracking, pickups, manifests, and batch for volume<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/shipping.md" target="_blank" rel="noopener noreferrer">src</a></sup>.</p>
+<table>
+<tr><th>Layer</th><th>What the docs show</th></tr>
+<tr><td>Carrier accounts</td><td>Onboard and manage carrier accounts; needed for rating, shipment creation and labels<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Manifest</td><td>USPS SCAN form; end-of-day manifest now available for all carriers (July 16, 2026)</td></tr>
+<tr><td>Tracking</td><td>On-demand and subscription tracking, plus webhooks</td></tr>
+<tr><td>Cancel</td><td>Works on labels the carrier hasn't processed yet; the window itself is a good question to ask</td></tr>
+<tr><td>LTL</td><td>Rate, create, reprint, labels and Bill of Lading, freight class (June 24, 2026); Day &amp; Ross and Banyan (December 9, 2026)</td></tr>
+</table>
+<p class="small"><span class="ourread">our read</span> Spee-Dee is onboarded through the API, while UPS, FedEx and USPS onboarding are noted as portal or &ldquo;for now&rdquo; on their overview pages. It's a curiosity to ask about: whose constraint is it?</p>
+</div></details>
+
+<details class="dd"><summary>Carrier changes that reach customers (dated, public)</summary><div class="ddb">
+<table>
+<tr><th>Date</th><th>Carrier</th><th>Change</th></tr>
+<tr><td>Oct 30, 2024</td><td>FedEx</td><td>FedEx Platform Account launches: PB customers get discounted FedEx rates &ldquo;without the need for a FedEx shipping account&rdquo;<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/132/pitney-bowes-and-fedex-launch-fedex-platform-account" target="_blank" rel="noopener noreferrer">src</a></sup> <span class="pbr">PB-reported</span></td></tr>
+<tr><td>Jun 30, 2026</td><td>USPS</td><td>Older DM Infinity meters stop printing postage; PB published a device-by-device replacement list<sup><a class="src" href="https://www.pitneybowes.com/us/imi/dmi-infinity.html" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Jul 12, 2026</td><td>USPS</td><td>Price changes and a new dimensional-weight rule, with mandatory dimensions; PB documented the changes<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Oct 4, 2026 to Jan 17, 2027</td><td>USPS</td><td>Temporary peak pricing window; PB published an implementation page<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td>Dec 9, 2026</td><td>USPS, UPS, FedEx</td><td>PB webinar on 2027 carrier changes<sup><a class="src" href="https://www.pitneybowes.com/us/webinars/fact-vs-fiction-making-sense-of-2027-carrier-changes.html" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+</table>
+<div class="say"><b>Say:</b> &ldquo;The part I find most real is when a carrier changes something and it lands as a product change, like the USPS July update, with PB documenting it for customers.&rdquo;</div>
+</div></details>
+<p class="small muted">Say &ldquo;from what I've read&rdquo; for all of it. You don't know internal carrier terms, volumes or contracts.</p>
 </div></details></section>
 
-<section id="you"><details open><summary>3 · Your carrier-side proof (all from your evidence)</summary><div class="body">
+<section id="value"><details open><summary>3 · What value does the platform create for carriers?</summary><div class="body">
+<p class="small muted">Every item below is <span class="ourread">our read</span> over a public fact. PB publishes shipper-side material, so carrier-side value is a hypothesis to test, never a claim. My model is mechanism, not money.</p>
+<table>
+<tr><th>Value to a carrier</th><th>Public fact behind it</th></tr>
+<tr><td><b>Cleaner shipments before the label exists</b>: validated addresses, valid service combinations, mandatory dimensions</td><td>Address validation and whitelist validation in the release log; the dimension requirement from July 12, 2026<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td><b>Reach to shippers with no account at that carrier</b></td><td>FedEx Platform Account release<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/132/pitney-bowes-and-fedex-launch-fedex-platform-account" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td><b>One integration instead of many</b>: publish once, reach every onboarded shipper</td><td>Carrier accounts API and org hierarchy<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td><b>End-of-day discipline</b>: manifests and SCAN forms</td><td>Manifest overview; all-carrier end-of-day manifest (July 16, 2026)</td></tr>
+<tr><td><b>Peak-load absorption</b>: PB applies announced USPS changes for customers</td><td>USPS peak window implementation page<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+<tr><td><b>One tracking vocabulary</b> and webhooks</td><td>Tracking overview; the carrier list is four wide today<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">src</a></sup></td></tr>
+</table>
+<p class="small"><b>PB-reported figures, treat as ceilings:</b> PB's FedEx Platform Account release says &ldquo;up to 90%&rdquo; shipping savings <span class="pbr">PB-reported marketing ceiling</span>. <span class="ourread">our read</span> PB's webinar on 2027 carrier changes shows it treats carrier-change communication as something customers want. Ask what the distribution looks like, because the carrier answers the invoice.</p>
+<h3>What you'd say</h3>
+<div class="say">&ldquo;From the public docs, the carrier-side value looks like cleaner data plus reach: valid, manifested shipments a carrier's network can ingest, offered to shippers who have no account with that carrier. I found no carrier-side numbers, so my model is mechanism, not money. Tell me where it's wrong.&rdquo;</div>
+<div class="say">&ldquo;The thing I'd most want to understand is lead time. When a carrier changes something, PB documents it for customers, like the USPS peak window page. Does a carrier get anything like that on its side?&rdquo;</div>
+<div class="say">&ldquo;I noticed Spee-Dee is onboarded by API and listed for manifests while the largest carriers are portal-first for now. I'm curious whose constraint that is.&rdquo;</div>
+<div class="say">&ldquo;I haven't negotiated carrier contracts or built carrier connections. My experience is on the carrier-invoice and exception side, what was billed and how it got resolved. So I'm asking, not asserting.&rdquo;</div>
+<h3>Three best questions on this theme</h3>
+<ol><li>Lead time on carrier changes: how much notice, and who owns getting it to customers?</li><li>The depth ladder: what does a regional carrier do to reach tracking and manifests, and who carries the work?</li><li>Who owns the cost of integration: the Spee-Dee-by-API versus portal-first question.</li></ol>
+<div class="avoid small"><b>Never:</b> carrier volume, revenue share, rebates or margins; any rate-change average; anything about PB's internal architecture; that the role description is known.</div>
+</div></details></section>
+
+<section id="product"><details><summary>4 · Product facts to recognize (public, dated)</summary><div class="body">
+<p class="small muted">Know these so you can nod and ask a better question. Everything is from public release notes and press pages; it's what you've read, not what you know.</p>
+<ul>
+<li><b>The API release log:</b> 57 releases from January 2024 to December 2026 (16 in 2024, 25 in 2025, 16 in 2026)<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>. <span class="ourread">our read</span> 2024 rails, 2025 depth, 2026 freight and compliance. The log starts January 24, 2024, so for 2023 say &ldquo;I couldn't find release history.&rdquo;</li>
+<li><b>Freight is the one big new line:</b> LTL shipment APIs on June 24, 2026 (rate, create, reprint, labels and Bill of Lading); Day &amp; Ross LTL (Canada) and Banyan LIVE Connect (bring-your-own-account) on December 9, 2026.</li>
+<li><b>Most changes are additive.</b> Enterprise, Pro and ShipAccel list near-identical items on the same dates, so <span class="ourread">our read</span> tier differences look like packaging, permissions and scale.</li>
+<li><b>Launches:</b> ShipAccel (September 23, 2024)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/135/pitney-bowes-enhances-ecommerce-shipping-with-shipaccel" target="_blank" rel="noopener noreferrer">src</a></sup>; SendPro CX Series (October 6, 2026)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/1227/pitney-bowes-launches-the-sendpro-cx-series" target="_blank" rel="noopener noreferrer">src</a></sup>; IL4 Provisional Authorization for SendPro 360 platform solutions (April 28, 2026)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/94/pitney-bowes-achieves-il4-provisional-authorization-for-sendpro-360-platform-solutions-expanding-secure-shipping-and-mailing-capabilities-for-the-u-s-department-of-defense" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
+<li><b>Other 2025-2026 milestones from the release log:</b> cross-border data APIs (May 14, 2025); locker APIs and V2 as the default for create, rate, cancel and reprint (August 6, 2025); analytics APIs (June 3, 2026); multi-parcel Shipment V2 (September 18, 2026).</li>
+<li><b>Legacy APIs:</b> the docs say legacy Shipping APIs will be retired soon, with no date published. Multi-Piece V1 is designated legacy (still available) since September 18, 2026.</li>
+<li><b>Production Shipping:</b> PB describes cloud shipping software that picks the carrier, service and origin for each order, with a no-code rules engine and multi-carrier rating including LTL<sup><a class="src" href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup>. The page markets 99.99% uptime <span class="pbr">PB-reported</span>.</li>
+<li><b>Analytics:</b> PB markets anomaly and billing-issue flags and forecasting the impact of carrier rate changes<sup><a class="src" href="https://www.pitneybowes.com/us/solutions/shipping-data-analytics.html" target="_blank" rel="noopener noreferrer">src</a></sup>. Whether the flag reconciles carrier invoices line by line is a question for the team.</li>
+</ul>
+<div class="say"><b>Say:</b> &ldquo;From what I've read, the clearest 2026 shift is freight: LTL rate, create and Bill of Lading in June, then a Canadian LTL carrier and a bring-your-own-account freight network in December.&rdquo;</div>
+<div class="say"><b>Say:</b> &ldquo;The carrier list in the docs is longer than the carrier list for tracking. I don't know the reason, so it's a question.&rdquo;</div>
+<div class="avoid small"><b>Don't quote:</b> any price or tier price; discount percents as typical results; sandbox limits; any carrier GRI figure; customer names; &ldquo;PB has no X&rdquo; (say &ldquo;I couldn't find&rdquo;).</div>
+</div></details></section>
+
+<section id="you"><details open><summary>5 · Your carrier-side proof and your boundaries</summary><div class="body">
 <div class="two">
 <div class="speak"><h4>Say</h4><ul>
 <li>Intelligent Audit: parcel and LTL carrier invoices for shipper clients; $16.8B a year at 99.95% accuracy (S01)</li>
@@ -172,16 +264,28 @@ a.src:hover{text-decoration:underline}
 </ul></div>
 <div class="avoid"><h4>Don't claim</h4><ul>
 <li>Negotiating carrier rates or contracts</li>
-<li>Building carrier connections or owning carrier onboarding</li>
+<li>Building carrier connections or running carrier onboarding</li>
 <li>Truckload (TL), routing or rate-shopping ownership</li>
 <li>That the audit rules or any numbers on them were yours</li>
-<li>Client re-billing for 3PLs; payment rails; EDI ingestion</li>
+<li>Client re-billing for 3PLs; payment rails; EDI ingestion; regression models at Intelligent Audit</li>
 <li>Pitney Bowes internal facts you can't know</li>
 </ul></div>
 </div>
+<h3>Boundary habit</h3>
+<p>One shape for every boundary: <b>agree in one sentence</b> → <b>state the boundary precisely</b> → <b>adjacent true evidence (story and number)</b> → <b>how you'd close it in the first quarter</b>. Never argue with it, never inflate to fill it.</p>
+<table>
+<tr><th>Boundary</th><th>One sentence</th><th>Bridge</th></tr>
+<tr><td>Carrier connections and onboarding</td><td>&ldquo;I haven't built carrier connections or run carrier onboarding, and that's the center of this team's work, so I won't pretend otherwise.&rdquo;</td><td>S06 integration across 8 teams, timeline held; S09 standardized workflows plus pre-install validation, 2 → 6 at 85% on time</td></tr>
+<tr><td>Carrier contracts and rates</td><td>&ldquo;I haven't negotiated carrier contracts or rates.&rdquo;</td><td>Carrier-invoice fluency at $16.8B a year (S01); I'd ask how current contract terms are structured</td></tr>
+<tr><td>Routing, TL, rate shopping</td><td>&ldquo;I processed parcel and LTL carrier invoices; I haven't owned rate shopping, routing optimization or truckload.&rdquo;</td><td>Invoice structure and exception design at $16.8B a year (S01, S03)</td></tr>
+<tr><td>Execution platform</td><td>&ldquo;I haven't owned an execution platform; I owned the carrier-invoice layer those systems feed.&rdquo;</td><td>6 days → 14 hours, accuracy held (S03)</td></tr>
+<tr><td>3PL billing</td><td>&ldquo;I worked directly with 3PL customers, but I didn't own how they re-bill freight to their own customers.&rdquo;</td><td>Ops-owned rules (S02); self-service 5% → 35% (S04)</td></tr>
+<tr><td>Product-management years</td><td>&ldquo;Four years in product-management titles; over a decade in product and delivery overall.&rdquo;</td><td>Platform outcomes (S01, S03), integration (S06)</td></tr>
+<tr><td>International, EDI, payments</td><td>&ldquo;My scope was parcel and LTL carrier invoices for shipper clients; I didn't own payment rails or EDI ingestion.&rdquo;</td><td>Turn it into a question: which markets and carriers matter most?</td></tr>
+</table>
 </div></details></section>
 
-<section id="bank"><details open><summary>4 · Questions (<span id="qcount"></span>)</summary><div class="body">
+<section id="bank"><details open><summary>6 · Questions (<span id="qcount"></span>)</summary><div class="body">
 <div class="modebar noprint">
   <span class="lbl">Mode:</span>
   <button class="btn sm on" id="modeStudy">Study</button>
@@ -192,162 +296,330 @@ a.src:hover{text-decoration:underline}
 <div id="qlist"></div>
 </div></details></section>
 
-<section id="theyask"><details open><summary>5 · Questions you'll ask</summary><div class="body">
-<p class="small">Ask like a senior PM who respects the program view: how things actually run. Pick 3. Ask one at a time, follow up once.</p>
-<div id="asklist"></div>
-<div class="avoid small" style="margin-top:10px"><b>Avoid:</b> carrier contract terms or rates; asking him to rank carriers; the company's strategic direction or any sale; salary or logistics.</div>
+<section id="push"><details><summary>7 · Pushback drills: agree, boundary, evidence, close</summary><div class="body">
+<p class="small">Warm and direct. Agree first, state the boundary precisely, give the adjacent true evidence, then close with a plan or a question. Use Practice mode to hide the answer.</p>
+<div id="pushlist"></div>
 </div></details></section>
 
-<section id="thanks"><details><summary>6 · Thank-you note (draft, same style as before)</summary><div class="body">
-<p class="small muted">Send within 24 hours. Fill the bracket with one specific thing he said. Add his name; this page deliberately doesn't hold it.</p>
+<section id="flash"><details><summary>8 · Flash drill: product and carrier facts (<span id="fcount"></span>)</summary><div class="body">
+<p class="small">One to three sentences each. All answers begin &ldquo;from what I've read&rdquo;; items marked &ldquo;not published&rdquo; are good questions to ask, not gaps to apologize for.</p>
+<div class="toolbar noprint"><button class="btn" id="flashRandom">🎲 Random flash question</button><button class="btn ghost" id="flashShow">Show all answers</button></div>
+<div id="flashlist"></div>
+</div></details></section>
+
+<section id="opp"><details><summary>9 · The 45-second opportunity view (questions, not a pitch)</summary><div class="body">
+<p class="small muted">One observation, one concession, three questions, one boundary sentence. If challenged on any point, agree and ask.</p>
+<div class="say" style="font-size:15px">
+<p>&ldquo;From your public pages, the spend story looks strongest before the invoice: rate shopping, allocation, analytics that flag billing anomalies. And you already market Cost Optimization Insights with a single consolidated invoice on the enterprise tier, so this may already be solved.</p>
+<p>Three things I couldn't determine publicly: does the billing-issues flag reconcile carrier invoices line by line against contract terms, or only flag outliers? For bring-your-own-account customers who get carrier invoices directly, who owns billing disputes today? And how do you weigh recovery-type value against surcharge parity in the roadmap?</p>
+<p>Boundary: I've worked the shipper side of carrier invoices; I have not built carrier connections, run onboarding, or negotiated rates, so treat this as reading, not experience. Am I wrong about any of it?&rdquo;</p>
+</div>
+<p class="small">Public basis: PB's analytics page<sup><a class="src" href="https://www.pitneybowes.com/us/solutions/shipping-data-analytics.html" target="_blank" rel="noopener noreferrer">src</a></sup>, enterprise page<sup><a class="src" href="https://www.pitneybowes.com/us/enterprise-shipping-360/shipping.html" target="_blank" rel="noopener noreferrer">src</a></sup> and release log<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>.</p>
+<div class="avoid small"><b>Guardrails:</b> say &ldquo;I couldn't determine,&rdquo; never &ldquo;PB doesn't have&rdquo;; no recoverable-percentage or market-size numbers; no first product step or partner proposal; if someone says &ldquo;you'd be auditing our own bill,&rdquo; agree and move on.</div>
+</div></details></section>
+
+<section id="theyask"><details open><summary>10 · Questions you'll ask</summary><div class="body">
+<p class="small">Ask like a senior PM who respects the program view: how things actually run. Pick 3. Ask one at a time, follow up once.</p>
+<div id="asklist"></div>
+<div class="avoid small" style="margin-top:10px"><b>Avoid:</b> carrier contract terms or rates; asking them to rank carriers; salary or logistics.</div>
+</div></details></section>
+
+<section id="sheet"><details><summary>11 · One-page cheat sheet</summary><div class="body">
+<p class="small muted noprint">Read it ten minutes before, then close it. Everything is &ldquo;from what I've read&rdquo; unless it is a story.</p>
+<div class="sheet">
+<h3 style="margin-top:0">5 facts about PB shipping software</h3>
+<ol>
+<li>About 35 carrier overview pages, but four carriers in the tracking list (USPS, UPS, FedEx, DHL Express). Manifests: USPS, FedEx, Spee-Dee (US origin); FedEx, Canada Post (Canada origin).</li>
+<li>Cancel works only on labels the carrier hasn't processed; the refund is a request, not instant. The window is a question to ask.</li>
+<li>A rate group is a saved carrier-and-service list, country-specific.</li>
+<li>Enterprise, then division, then location; the location header picks who is billed.</li>
+<li>FedEx Platform Account (Oct 30, 2024): discounted FedEx rates without a FedEx account; &ldquo;up to 90%&rdquo; is a PB-reported ceiling. LTL APIs June 24, 2026; Day &amp; Ross and Banyan December 9, 2026.</li>
+</ol>
+<h3>Problems a carrier team likely lives with (our read of a third-party posting mirror)</h3>
+<ul><li>Carrier API changes touching rating, labels or tracking</li><li>Onboarding requirements scattered across contracts, credentials and testing</li><li>One view of &ldquo;is this carrier healthy?&rdquo;</li><li>Escalations that cross PB and the carrier</li><li>Parcel and LTL data shaped differently</li></ul>
+<h3>5 story leads</h3>
+<ul>
+<li><b>S01</b> AI invoice parsing: 20K+ manual hours removed, $16.8B a year, 99.95%</li>
+<li><b>S02</b> Failed rollout: confidence threshold to human review; second launch held</li>
+<li><b>S03</b> Audit-stack modernization: 6 days → 14 hours, accuracy held</li>
+<li><b>S06</b> Merger integration: 8 teams, timeline held</li>
+<li><b>S09</b> Deployments: 2 → 6 concurrent at 85% on time</li>
+</ul>
+<h3>Boundaries and bridges</h3>
+<ul>
+<li>Haven't built carrier connections, run onboarding, negotiated rates, owned routing or rate shopping, or owned 3PL re-billing.</li>
+<li>Bridge: I owned the carrier-invoice side; the checklist-and-gate discipline from S06 and S09 carries over.</li>
+<li>Years: &ldquo;over a decade in product and delivery; four in PM titles.&rdquo;</li>
+<li>First quarter: shadow two live onboardings, then propose one standard.</li>
+</ul>
+<h3>5 questions to ask</h3>
+<ol>
+<li>When a carrier change breaks production, who owns the root-cause analysis?</li>
+<li>Where does onboarding stall: requirements, credentials, testing, go-live?</li>
+<li>Is there one health view per carrier, or is it stitched together?</li>
+<li>Which carriers matter most to your largest customers?</li>
+<li>What does a great day-90 outcome look like for this seat?</li>
+</ol>
+<h3>Opportunity line (45 seconds, questions only)</h3>
+<p>&ldquo;Your pre-invoice story looks strong, and you market cost insights already. I couldn't tell whether the billing flag reconciles invoices line by line, who owns disputes for bring-your-own-account customers, or how recovery ranks against surcharge parity. I've worked the shipper side of invoices, not carrier connections. Am I wrong?&rdquo;</p>
+<h3>Never say</h3>
+<ul>
+<li>Experience in carrier connections, onboarding or rate negotiation</li>
+<li>Carrier volumes, margins or rebates; rate-increase percentages</li>
+<li>Customer names; comp; logistics</li>
+<li>&ldquo;PB doesn't have X&rdquo;: say &ldquo;I couldn't determine&rdquo;</li>
+</ul>
+</div>
+<p class="noprint"><button class="btn ghost" onclick="window.print()">Print this page</button></p>
+</div></details></section>
+
+<section id="thanks"><details><summary>12 · Thank-you note (draft, same style as before)</summary><div class="body">
+<p class="small muted">Send within 24 hours. Fill the bracket with one specific thing they said. Add the recipient's name; this page deliberately doesn't hold it.</p>
 <div class="story">
 <p>[Name],</p>
-<p>Thank you for taking the time to speak with me today. I enjoyed learning how carriers get onboarded and kept healthy on the platform, and [one specific thing he said].</p>
+<p>Thank you for taking the time to speak with me today. I enjoyed learning how carriers get onboarded and kept healthy on the platform, and [one specific thing they said].</p>
 <p>Carrier changes show up on the invoice in the end, which is the side I know from freight audit. I'd welcome the chance to help the platform stay ahead of them.</p>
 <p>Looking forward to hearing the next steps.</p>
 <p>Thanks,<br>Dustin Felderhoff</p>
 </div>
 </div></details></section>
+
+<section id="sources"><details><summary>13 · Sources (public)</summary><div class="body">
+<p class="small muted">Public Pitney Bowes and carrier pages used on this page. PB marketing figures are labeled PB-reported.</p>
+<ul class="srcs">
+<li>Release log: <a href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/docs/releases</a></li>
+<li>Docs index: <a href="https://docs.shipping360.pitneybowes.com/llms.txt" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/llms.txt</a></li>
+<li>Shipping API overview: <a href="https://docs.shipping360.pitneybowes.com/openapi/shipping.md" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/shipping.md</a></li>
+<li>Carrier accounts: <a href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/carrieraccounts</a></li>
+<li>Manifest: <a href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/manifest</a></li>
+<li>Tracking: <a href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/openapi/tracking</a></li>
+<li>Rate group guide: <a href="https://docs.shipping360.pitneybowes.com/docs/rategroup-management/rategroup-guide.md" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/docs/rategroup-management/rategroup-guide.md</a></li>
+<li>USPS 2026 rate-change notice: <a href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026</a></li>
+<li>Production Shipping: <a href="https://www.pitneybowes.com/us/shipping-software/production-shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/shipping-software/production-shipping.html</a></li>
+<li>Enterprise shipping: <a href="https://www.pitneybowes.com/us/enterprise-shipping-360/shipping.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/enterprise-shipping-360/shipping.html</a></li>
+<li>Shipping data analytics: <a href="https://www.pitneybowes.com/us/solutions/shipping-data-analytics.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/solutions/shipping-data-analytics.html</a></li>
+<li>2027 carrier-changes webinar: <a href="https://www.pitneybowes.com/us/webinars/fact-vs-fiction-making-sense-of-2027-carrier-changes.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/webinars/fact-vs-fiction-making-sense-of-2027-carrier-changes.html</a></li>
+<li>DM Infinity: <a href="https://www.pitneybowes.com/us/imi/dmi-infinity.html" target="_blank" rel="noopener noreferrer">pitneybowes.com/us/imi/dmi-infinity.html</a></li>
+<li>FedEx Platform Account press release: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/132/pitney-bowes-and-fedex-launch-fedex-platform-account" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/132</a></li>
+<li>ShipAccel launch: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/135/pitney-bowes-enhances-ecommerce-shipping-with-shipaccel" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/135</a></li>
+<li>SendPro CX Series: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/1227/pitney-bowes-launches-the-sendpro-cx-series" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/1227</a></li>
+<li>IL4 authorization: <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/94/pitney-bowes-achieves-il4-provisional-authorization-for-sendpro-360-platform-solutions-expanding-secure-shipping-and-mailing-capabilities-for-the-u-s-department-of-defense" target="_blank" rel="noopener noreferrer">investorrelations.pitneybowes.com, detail/94</a></li>
+<li>Related job posting (third-party mirror, paraphrased): <a href="https://simplify.jobs/p/f0c918e7-c141-4b4f-8d76-63651ec22553/Senior-Technical-Program-Manager" target="_blank" rel="noopener noreferrer">simplify.jobs</a></li>
+</ul>
+</div></details></section>
 </main>
-<footer>Round 3 companion to the main study guide. <a href="index.html">Back to the main guide</a>.</footer>
+<footer><a href="index.html">Back to the main guide</a></footer>
 <div class="toast" id="toast"></div>
 
 <script>
-var CATS={intro:"Opening",bill:"Carrier changes and the bill",program:"Onboarding, health and escalations",partner:"Partners and priorities",releases:"Release notes and migrations",ai:"Data and AI",gap:"Gaps"};
+var CATS={intro:"Opening",bill:"Carrier changes and the bill",program:"Onboarding, health and escalations",partner:"Partners and priorities",releases:"Release notes and migrations",ai:"Data and AI",gap:"Boundaries"};
 
 var Q=[
 {id:"R01",c:"intro",q:"Tell me about your background, and how it connects to carriers.",
- why:"A short framing of why a carrier team should care about you.",
- s:"S03 · Audit modernization + S01 · AI invoice parser",b:"S09 · Robotics deployments",
- sp:["Hook: you've seen carrier changes from the invoice side","Intelligent Audit: parcel and LTL carrier invoices, $16.8B a year at 99.95%","Modernized legacy audit systems to real-time and secure file drop: 6 days → 14 hours","Carried integrations and deployments with client technical teams at AMP","Tie: Production Shipping depends on carriers behaving; you know where they don't"],
- av:["Reciting your resume","Claiming you owned carrier relationships","Running past about 75 seconds"],
- fu:[["“What did you actually do at Intelligent Audit?”","Audit work: parser, modernization, self-service; refined audit checks, no named rules."]]},
+  why:"A short framing of why a carrier team should care about you.",
+  s:"S03 · Audit modernization + S01 · AI invoice parser",b:"S09 · Robotics deployments",
+  sp:["Hook: you've worked with carrier invoices at volume","Intelligent Audit: parcel and LTL carrier invoices, $16.8B a year at 99.95%","Modernized legacy audit systems to real-time and secure file drop: 6 days → 14 hours","Carried integrations and deployments with client technical teams at AMP","Tie: Production Shipping depends on carriers behaving; you've worked with carrier invoices up close, the billing side of that"],
+  av:["Reciting your resume","Claiming you owned carrier relationships","Running past about 75 seconds"],
+  fu:[["“What did you actually do at Intelligent Audit?”","Audit work: parser, modernization, self-service; refined audit checks, no named rules."]]},
 {id:"R02",c:"intro",q:"Why this role, and why carriers?",
- why:"Motivation and whether you understand that carrier work is operational, not glamorous.",
- s:"S03 · Audit modernization",b:"S02 · Failed rollout recovery",
- sp:["Every shipping product is only as good as its carrier connections","You've seen what happens downstream when a carrier change isn't absorbed well","You like integration and reliability work","Honest: you want to learn the carrier side of the house from the people who run it"],
- av:["“I love logistics”","Pretending to know their internal carrier process","Pitching a roadmap"],
- fu:[["“What would you want to learn first?”","How onboarding runs today and where it slows down."]]},
+  why:"Motivation and whether you understand that carrier work is operational, not glamorous.",
+  s:"S03 · Audit modernization",b:"S02 · Failed rollout recovery",
+  sp:["Every shipping product is only as good as its carrier connections","You've worked with carrier invoices, where downstream effects show up","You like integration and reliability work","Honest: you want to learn the carrier side of the house from the people who run it"],
+  av:["“I love logistics”","Pretending to know their internal carrier process","Pitching a roadmap"],
+  fu:[["“What would you want to learn first?”","How onboarding runs today and where it slows down."]]},
 
 {id:"R03",c:"bill",q:"What do carrier changes (rate increases, surcharges, new accessorials) mean for customers?",
- why:"Do you understand how a carrier change reaches the customer, and who feels it?",
- s:"S03 · Audit modernization + S04 · Self-service",b:"S01 · AI invoice parser",
- sp:["Customers feel it on the invoice, often weeks after the change","The change itself is rarely the problem; surprise is","Parcel: fuel, residential, delivery area, dimensional weight; LTL: liftgate, limited access, reweigh and reclass","The product job: make the change visible before the bill, in the customer's terms","Evidence: reconciliation on their own invoices built trust (S03); self-service 5% → 35% (S04)"],
- av:["Quoting carrier rate figures","Claiming you set or negotiated any rate","Naming audit rules as yours"],
- fu:[["“How would the platform get ahead of it?”","Notice, impact preview, then rates; ask how it works today."]]},
+  why:"Do you understand how a carrier change reaches the customer, and who feels it?",
+  s:"S03 · Audit modernization + S04 · Self-service",b:"S01 · AI invoice parser",
+  sp:["Customers feel it on the invoice, often weeks after the change","The change itself is rarely the problem; surprise is","Parcel: fuel, residential, delivery area, dimensional weight; LTL: liftgate, limited access, reweigh and reclass","The product job: make the change visible before the bill, in the customer's terms","Evidence: reconciliation on their own invoices built trust (S03); self-service 5% → 35% (S04)"],
+  av:["Quoting carrier rate figures","Claiming you set or negotiated any rate","Naming audit rules as yours"],
+  fu:[["“How would the platform get ahead of it?”","Notice, impact preview, then rates; ask how it works today."]]},
 {id:"R04",c:"bill",q:"Where do carrier bills most often go wrong, from what you've seen?",
- why:"Tests real exposure to carrier data, not textbook knowledge.",
- s:"S01 · AI invoice parser",b:"S03",
- sp:["Say what you saw: parcel and LTL carrier invoices at volume","Public pattern: accessorials, fuel surcharges, dimensional weight, duplicates, late-delivery refunds","LTL: reweigh and reclass depend on accurate weights and dimensions upstream","The fix starts upstream with clean data, not at the invoice","Keep it general; you're describing categories, not your rules"],
- av:["Naming specific audit rules as yours","Putting numbers on error rates","Selling an audit product PB doesn't have"],
- fu:[["“What would you do about it in a product?”","Validate at the point of shipment; expected ranges; route exceptions to a person."]]},
+  why:"Tests real exposure to carrier data, not textbook knowledge.",
+  s:"S01 · AI invoice parser",b:"S03",
+  sp:["Anchor in what you worked on: parcel and LTL carrier invoices at volume","Public pattern, from what you've read: accessorials, fuel surcharges, dimensional weight, duplicates, late-delivery refunds","LTL: reweigh and reclass depend on accurate weights and dimensions upstream","The fix starts upstream with clean data, not at the invoice","Keep it general; you're describing categories, not your rules"],
+  av:["Naming specific audit rules as yours","Putting numbers on error rates","Selling an audit product PB doesn't have"],
+  fu:[["“What would you do about it in a product?”","Validate at the point of shipment; expected ranges; route exceptions to a person."]]},
+{id:"R17",c:"bill",q:"A carrier changes how dimensional weight works. What should the platform do?",
+  why:"A live example: USPS moved its dimensional-weight rule on July 12, 2026 and made dimensions mandatory; PB documented it.",
+  s:"S03 · Audit modernization",b:"S01 · AI invoice parser",
+  sp:["From what you've read: PB published the USPS 2026 changes for customers","Dimension data quality upstream decides billable weight downstream","Tell customers what changes, show the effect on their own shipments, then update rates"],
+  av:["Quoting divisor numbers or rate tables","Claiming you know PB's internal process","Teaching them the rule"],
+  fu:[["“Who should own the customer message?”","One accountable owner on the carrier side, with product reviewing the customer impact."]]},
 
 {id:"R05",c:"program",q:"How would you approach onboarding a new carrier from signed contract to production?",
- why:"The core of the team's work. They want a structure, not a vision.",
- s:"S09 · Robotics deployments + S03",b:"S06 · Merger integration",
- sp:["Frame it as a program: contract terms → integration build → test → launch → monitor","Scope the capabilities: rating, labeling, tracking, events","Validate before launch; at AMP pre-install validation helped take installs from 2 to 6 concurrent at 85% on time","Run new alongside live: the audit modernization ran next to the live workflow so accuracy held","Honest: you haven't owned a carrier onboarding; you'd learn their playbook first"],
- av:["Claiming you've onboarded carriers","Inventing steps they'd have to confirm","Promising timelines"],
- fu:[["“Where does it usually slip?”","Ask them: contract terms, API readiness, test data, customer setup."]]},
+  why:"The core of the team's work. They want a structure, not a vision.",
+  s:"S09 · Robotics deployments + S03",b:"S06 · Merger integration",
+  sp:["Frame it as a program: contract terms → integration build → test → launch → monitor","Scope the capabilities: rating, labeling, tracking, events","Validate before launch; at AMP pre-install validation helped take installs from 2 to 6 concurrent at 85% on time","Run new alongside live: the audit modernization ran next to the live workflow so accuracy held","Honest: you haven't owned a carrier onboarding; you'd learn their playbook first"],
+  av:["Claiming you've onboarded carriers","Inventing steps they'd have to confirm","Promising timelines"],
+  fu:[["“Where does it usually slip?”","Ask them: contract terms, API readiness, test data, customer setup."]]},
 {id:"R06",c:"program",q:"How do you know a carrier integration is healthy after launch?",
- why:"Monitoring and ownership after the launch party.",
- s:"S01 · AI invoice parser + S11 · Backtesting",b:"S08 · ML accuracy",
- sp:["Pick a few outcome signals, not a dashboard of everything: errors, latency, event completeness","Expected ranges per field and anomaly flags: from the parser, 99.95% accuracy","Telemetry plus operator corrections as the signal (AMP: 70% → 85%)","Alert on drift, not just outages","Honest: you'd confirm what they track today before proposing more"],
- av:["Listing tools instead of signals","Quoting uptime numbers you can't source","Overbuilding a monitoring program"],
- fu:[["“Who needs to see it?”","Product, carrier engagement and support; the customer sees status, not logs."]]},
+  why:"Monitoring and ownership after the launch party.",
+  s:"S01 · AI invoice parser + S11 · Backtesting",b:"S08 · ML accuracy",
+  sp:["Pick a few outcome signals, not a dashboard of everything: errors, latency, event completeness","Expected ranges per field and anomaly flags: from the parser, 99.95% accuracy","Telemetry plus operator corrections as the signal (AMP: 70% → 85%)","Alert on drift, not just outages","Honest: you'd confirm what they track today before proposing more"],
+  av:["Listing tools instead of signals","Quoting uptime numbers you can't source","Overbuilding a monitoring program"],
+  fu:[["“Who needs to see it?”","Product, carrier engagement and support; the customer sees status, not logs."]]},
 {id:"R07",c:"program",q:"A carrier has a production issue that is hurting customers. How do you run it?",
- why:"Escalation discipline: calm, structured, customer-first.",
- s:"S02 · Failed rollout recovery",b:"S06 · Merger integration",
- sp:["First, stop the damage: pull back, as you did when the first parser launch lost trust","Single owner, clear channel, customer impact in plain terms","Root cause with engineering and the carrier, written down","Close the loop with customers, then fix the process","Honest: the carrier side of the call is theirs; you'd learn the escalation path"],
- av:["Blaming the carrier or the ops team","Hero stories with no process","Inventing incident details"],
- fu:[["“What did you learn from the failed rollout?”","Adoption is a workflow design task; give people a way to see uncertainty and a gate."]]},
+  why:"Escalation discipline: calm, structured, customer-first.",
+  s:"S02 · Failed rollout recovery",b:"S06 · Merger integration",
+  sp:["First, stop the damage: pull back, as you did when the first parser launch lost trust","Single owner, clear channel, customer impact in plain terms","Root cause with engineering and the carrier, written down","Close the loop with customers, then fix the process","Honest: the carrier side of the call is theirs; you'd learn the escalation path"],
+  av:["Blaming the carrier or the ops team","Hero stories with no process","Inventing incident details"],
+  fu:[["“What did you learn from the failed rollout?”","Adoption is a workflow design task; give people a way to see uncertainty and a gate."]]},
 
 {id:"R08",c:"partner",q:"How do you work with partners you don't control?",
- why:"Carriers have their own roadmaps and priorities.",
- s:"S06 · Merger integration",b:"S07 · AI toolchain adoption",
- sp:["Start from their constraints, not your wishlist","Be present for the hard moments (you carried the riskiest cutovers across 8 teams)","Agree what done looks like and how it's tested","Make it easy for them to say yes: clear asks, small steps","Honest: you haven't run external carrier relationships; you've run external client technical teams"],
- av:["Claiming authority you didn't have","Vague “communication is key” answers","Naming other companies from the merger"],
- fu:[["“What if they say no?”","Ask for the smallest acceptable version and a date; show the customer cost."]]},
+  why:"Carriers have their own roadmaps and priorities.",
+  s:"S06 · Merger integration",b:"S07 · AI toolchain adoption",
+  sp:["Start from their constraints, not your wishlist","Be present for the hard moments (you carried the riskiest cutovers across 8 teams)","Agree what done looks like and how it's tested","Make it easy for them to say yes: clear asks, small steps","Honest: you haven't run external carrier relationships; you've run external client technical teams"],
+  av:["Claiming authority you didn't have","Vague “communication is key” answers","Naming other companies from the merger"],
+  fu:[["“What if they say no?”","Ask for the smallest acceptable version and a date; show the customer cost."]]},
 {id:"R09",c:"partner",q:"How would you decide which carriers to add or fix next?",
- why:"Prioritization across a fragmented carrier landscape.",
- s:"S04 · Self-service + S09",b:"S05 · Homepage experimentation (no numbers)",
- sp:["Rank by customer revenue at risk and how many accounts share the need","Check the carrier's readiness: API quality, test environment, willingness","Separate configuration from new build","Freight is a live example: the LTL launches this year show the platform is widening past parcel","Retire what no longer earns its keep (2 legacy tools retired at IA)"],
- av:["A framework with no example","Promising a carrier list","Ignoring the cost of maintaining each carrier"],
- fu:[["“Regional or national first?”","Whichever has more accounts waiting and a cleaner API; ask for their data."]]},
+  why:"Prioritization across a fragmented carrier landscape.",
+  s:"S04 · Self-service + S09",b:"S05 · Homepage experimentation (no numbers)",
+  sp:["Rank by customer revenue at risk and how many accounts share the need","Check the carrier's readiness: API quality, test environment, willingness","Separate configuration from new build","Freight is a live example: the LTL launches this year show the platform is widening past parcel","Retire what no longer earns its keep (2 legacy tools retired at IA)"],
+  av:["A framework with no example","Promising a carrier list","Ignoring the cost of maintaining each carrier"],
+  fu:[["“Regional or national first?”","Whichever has more accounts waiting and a cleaner API; ask for their data."]]},
 {id:"R10",c:"partner",q:"What's different about LTL compared with parcel, from a product view?",
- why:"LTL is new on the platform; they want to see freight vocabulary.",
- s:"S01 · AI invoice parser",b:"S03",
- sp:["Pricing keys: freight class, weight, density, lane; documents: Bill of Lading","More accessorials and more disputes: liftgate, limited access, reweigh and reclass","Data quality upstream (weights, dimensions, class) decides billing downstream","You've seen LTL invoices; you haven't run LTL operations or truckload","From what you've read: PB added LTL APIs and Bills of Lading in June 2026, then a freight network and Day & Ross in December"],
- av:["Claiming truckload or routing experience","Teaching them LTL","Quoting class tables from memory"],
- fu:[["“What would worry you about scaling freight?”","Weight and class accuracy at the point of quote."]]},
+  why:"LTL is new on the platform; they want to see freight vocabulary.",
+  s:"S01 · AI invoice parser",b:"S03",
+  sp:["From what you've read, in general: LTL pricing keys on freight class, weight, density and lane, with a Bill of Lading as the document","In general, LTL carries more accessorials (liftgate, limited access) and reweigh and reclass adjustments","Ask how data quality upstream (weights, dimensions, class) shows up in billing downstream","Your exposure is parcel and LTL carrier invoices; you haven't run LTL operations or truckload","From what you've read: PB added LTL APIs and Bills of Lading in June 2026, then a freight network and Day & Ross in December"],
+  av:["Claiming truckload or routing experience","Teaching them LTL","Quoting class tables from memory"],
+  fu:[["“What would worry you about scaling freight?”","Weight and class accuracy at the point of quote."]]},
 {id:"R11",c:"partner",q:"Every carrier has a different API. How do you standardize without losing what's different?",
- why:"The classic integration product question.",
- s:"S03 · Audit modernization",b:"S09 · Standardize before scaling",
- sp:["Normalize the common core: rate, label, track, event; keep carrier-specific options behind it","Standardize the process too: one onboarding checklist","Evidence: standardized Jira and pre-install validation took deployments from 2 to 6 at AMP","Evidence: moved an organization to a new architecture, 90% adoption in 2 weeks (GraphQL, Intelligent Audit)","Keep the exceptions visible; don't hide them in the common layer"],
- av:["“One API for everything”","Naming specific tech stacks","Claiming you designed their API layer"],
- fu:[["“What do you do with a carrier that won't fit?”","Wrap it, document the gap, and tell customers what's different."]]},
+  why:"The classic integration product question.",
+  s:"S03 · Audit modernization",b:"S09 · Standardize before scaling",
+  sp:["Normalize the common core: rate, label, track, event; keep carrier-specific options behind it","Standardize the process too: one onboarding checklist","Evidence: standardized Jira and pre-install validation took deployments from 2 to 6 at AMP","Evidence: moved an organization to a new architecture, 90% adoption in 2 weeks (GraphQL, Intelligent Audit)","Keep the exceptions visible; don't hide them in the common layer"],
+  av:["“One API for everything”","Naming specific tech stacks","Claiming you designed their API layer"],
+  fu:[["“What do you do with a carrier that won't fit?”","Wrap it, document the gap, and tell customers what's different."]]},
+{id:"R18",c:"partner",q:"The docs list about 35 carriers, but tracking and manifests cover fewer. How do you think about that?",
+  why:"Shows you read the docs and think in terms of depth, not logos.",
+  s:"S09 · Standardize before scaling",b:"S03",
+  sp:["From what you've read: 'supported' looks like a ladder, from named, to rates and labels, to manifests, to tracking","Don't call it a gap; ask what moves a carrier up and whose constraint it is","Spee-Dee by API versus portal-first for the largest carriers is a curious contrast","Rank by customers waiting and carrier readiness","Offer to learn the ladder before proposing anything"],
+  av:["“PB is missing tracking”","Suggesting carriers to add","Claiming you know the reason"],
+  fu:[["“Which rung matters most to customers?”","Tracking events usually; ask what customers request."]]},
 
 {id:"R12",c:"ai",q:"Where could data or AI help the carrier side of the platform?",
- why:"Everyone asks about AI; they want grounded answers.",
- s:"S01 · AI invoice parser + S02",b:"S11 · Backtesting AI tooling",
- sp:["Start with the dull wins: anomaly flags against expected ranges, early drift detection","Rules for what must be exact; statistics for what's out of line; AI only for messy input","Confidence threshold to human review; ops-owned rules (99.95% at $16.8B a year)","Test before it touches live orders: backtest on past data (15 of 16 changes caught in your own tooling)","Ask what they already measure"],
- av:["Naming tools or models","“AI will fix carrier ops”","Time-saved claims"],
- fu:[["“Would you let AI act on its own?”","Low-risk, reversible, measured first; a person on the risky calls."]]},
+  why:"Everyone asks about AI; they want grounded answers.",
+  s:"S01 · AI invoice parser + S02",b:"S11 · Backtesting AI tooling",
+  sp:["Start with the dull wins: anomaly flags against expected ranges, early drift detection","Rules for what must be exact; statistics for what's out of line; AI only for messy input","Confidence threshold to human review; ops-owned rules (99.95% at $16.8B a year)","Test before it touches live orders: backtest on past data (15 of 16 changes covered in your own tooling)","Ask what they already measure"],
+  av:["Naming tools or models","“AI will fix carrier ops”","Time-saved claims"],
+  fu:[["“Would you let AI act on its own?”","Low-risk, reversible, measured first; a person on the risky calls."]]},
 
 {id:"R14",c:"releases",q:"The legacy Shipping APIs are marked for retirement in favor of V2. How would you move carriers and customers over without breaking live shipping?",
- why:"It's in their public docs, and it's a carrier-side migration: the closest thing to your modernization work.",
- s:"S03 · Audit modernization",b:"S02 · Failed rollout recovery",
- sp:["From what you've read: the docs carry a deprecation notice telling developers to migrate to V2","Run new next to live: the audit modernization ran alongside the live workflow so accuracy held (6 days → 14 hours)","Move the highest-volume partners first; keep a way back","Tell customers early and in their terms; the first parser launch taught you not to launch without training","Honest: you haven't run a carrier migration; you've run the customer side of one"],
- av:["Claiming you know their migration plan or dates","Blaming the legacy API","Promising a cutover date"],
- fu:[["“What would you measure during the migration?”","Calls still on legacy, error rate on V2, customer tickets; ask what they track."]]},
+  why:"It's in their public docs, and it's a carrier-side migration: the closest thing to your modernization work.",
+  s:"S03 · Audit modernization",b:"S02 · Failed rollout recovery",
+  sp:["From what you've read: the docs say the legacy Shipping APIs will retire; no date is published","Run new next to live: the audit modernization ran alongside the live workflow so accuracy held (6 days → 14 hours)","Move the highest-volume partners first; keep a way back","Tell customers early and in their terms; the first parser launch taught you not to launch without training","Honest: you haven't run a carrier migration; you've run the customer side of one"],
+  av:["Claiming you know their migration plan or dates","Blaming the legacy API","Promising a cutover date"],
+  fu:[["“What would you measure during the migration?”","Calls still on legacy, error rate on V2, customer feedback; ask what they track."]]},
 {id:"R15",c:"releases",q:"A carrier announces a rate change. How should that reach product, the docs and customers?",
- why:"Pitney Bowes publishes a notice for each USPS rate change; they want to see you understand the chain.",
- s:"S03 · Audit modernization + S04 · Self-service",b:"S01 · AI invoice parser",
- sp:["From what you've read: PB posts a notice for each USPS change, July 13, 2025 and October 4, 2026","The chain: carrier notice → rate tables → docs and notice → customer impact preview","Customers feel it on the invoice; the goal is no surprise","Lead time and a single owner matter more than the tooling","Ask how much notice they usually get"],
- av:["Quoting rate figures","Claiming you set or negotiated rates","Inventing PB's internal process"],
- fu:[["“Who should own it?”","One accountable owner on the carrier side, with product reviewing customer impact."]]},
+  why:"Pitney Bowes publishes notices for USPS rate changes; they want to see you understand the chain.",
+  s:"S03 · Audit modernization + S04 · Self-service",b:"S01 · AI invoice parser",
+  sp:["From what you've read: PB posts a notice for USPS changes, with a page for the October 4, 2026 change","The chain: carrier notice → rate tables → docs and notice → customer impact preview","Customers feel it on the invoice; the goal is no surprise","Lead time and a single owner matter more than the tooling","Ask how much notice they usually get"],
+  av:["Quoting rate figures","Claiming you set or negotiated rates","Inventing PB's internal process"],
+  fu:[["“Who should own it?”","One accountable owner on the carrier side, with product reviewing customer impact."]]},
 {id:"R16",c:"releases",q:"Pick a recent release or API change you've read about. What did it change for a customer, and what would you ask?",
- why:"Shows whether you read their docs, and whether you think in customer outcomes.",
- s:"S03 · Audit modernization",b:"S01 · AI invoice parser",
- sp:["Pick one: LTL shipment APIs with Bills of Lading (June 2026), or the Banyan network and Day & Ross (December 2026)","Customer outcome: freight quoted and documented in the same place as parcel","Connect to the bill: freight class, weight and BOL accuracy drive reweigh and reclass charges later","Ask what adoption looks like so far","Say from what you've read; you don't know internal results"],
- av:["Reciting the release notes","Claiming adoption or volume figures","Claiming LTL operations or truckload experience"],
- fu:[["“What would you add next?”","More carriers and tracking quality first; ask what customers are requesting."]]},
+  why:"Shows whether you read their docs, and whether you think in customer outcomes.",
+  s:"S03 · Audit modernization",b:"S01 · AI invoice parser",
+  sp:["Pick one: LTL shipment APIs with Bills of Lading (June 2026), or the Banyan network and Day & Ross (December 2026)","Customer outcome: freight quoted and documented in the same place as parcel","Ask, in general terms, how freight class, weight and BOL accuracy at the quote show up later in billing","Ask what adoption looks like so far","Say from what you've read; you don't know internal results"],
+  av:["Reciting the release notes","Claiming adoption or volume figures","Claiming LTL operations or truckload experience"],
+  fu:[["“What would you add next?”","More carriers and tracking quality first; ask what customers are requesting."]]},
+{id:"R19",c:"releases",q:"What do you make of the FedEx Platform Account?",
+  why:"A carrier-led design they published; it tests whether you see why it matters to a carrier.",
+  s:"S03 · Audit modernization",b:"S01 · AI invoice parser",
+  sp:["From what you've read: announced October 30, 2024; PB customers get discounted FedEx rates without a FedEx account","The 'up to 90%' figure is a PB-reported ceiling, so you'd ask what the distribution looks like","For a carrier: reach to shippers with no account; for PB: access","You couldn't find the 2026 status or economics, and you'd rather ask than guess","Bridge: the invoice is where any rate promise gets tested"],
+  av:["Treating 'up to' as typical","Guessing at economics or the carrier's share","Claiming you know the 2026 status"],
+  fu:[["“What would you want to know about it?”","How it is going for customers and what it asks of the carrier side."]]},
+
 {id:"R13",c:"gap",q:"Where are you least prepared for a role that touches carriers?",
- why:"Honesty check and coachability.",
- s:"S03 · Audit modernization",b:"",
- sp:["Say it plainly: you haven't negotiated carrier contracts or run carrier onboarding","What you do have: the invoice-side view across parcel and LTL, and integration programs with external technical teams","Not owned: truckload, routing, rate shopping","Plan: learn the onboarding playbook in the first 30 days; ride along on an escalation","Close with the bridge, not an apology"],
- av:["Over-apologizing","Pretending the invoice side is the same job","Making up a learning plan that's too detailed"],
- fu:[["“How fast would you ramp?”","Specific about the first 30 days; no big promises."]]}
+  why:"Honesty check and coachability.",
+  s:"S03 · Audit modernization",b:"",
+  sp:["Say it plainly: you haven't negotiated carrier contracts or run carrier onboarding","What you do have: the invoice-side view across parcel and LTL, and integration programs with external technical teams","Not owned: truckload, routing, rate shopping","Plan: learn the onboarding playbook in the first quarter; shadow two live onboardings, then propose one standard","Close with the bridge, not an apology"],
+  av:["Over-apologizing","Pretending the invoice side is the same job","Making up a learning plan that's too detailed"],
+  fu:[["“How fast would you ramp?”","Specific about the first quarter; no big promises."]]}
 ];
 
 var SCRIPTS={
-R01:["Short version: I've seen carrier changes from the bill side.","At Intelligent Audit I was a product manager [[PM]] on a freight audit and payment platform handling parcel and less-than-truckload [[LTL]] carrier invoices: $16.8 billion a year at 99.95% accuracy. We moved the legacy audit systems to real-time and secure file drop and took troubleshooting from six days to fourteen hours.","At AMP Robotics I worked with client technical teams on deployments through device-to-cloud APIs.","Production Shipping depends on carriers behaving, and I know where they don't."],
-R02:["Every shipping product is only as good as its carrier connections, and I've seen what happens downstream when a carrier change isn't absorbed well.","I like integration and reliability work, and I'd want to learn the carrier side of the house from the people who run it."],
+R01:["Short version: I've worked with carrier invoices at volume.","At Intelligent Audit I was a product manager [[PM]] on a freight audit and payment platform handling parcel and less-than-truckload [[LTL]] carrier invoices: $16.8 billion a year at 99.95% accuracy. We moved the legacy audit systems to real-time and secure file drop and took troubleshooting from six days to fourteen hours.","At AMP Robotics I worked with client technical teams on deployments through device-to-cloud APIs.","Production Shipping depends on carriers behaving, and I've worked with carrier invoices up close, the billing side of that."],
+R02:["Every shipping product is only as good as its carrier connections, and I've worked with carrier invoices, where downstream effects show up.","I like integration and reliability work, and I'd want to learn the carrier side of the house from the people who run it."],
 R03:["Customers feel it on the invoice, often weeks later. The change itself is rarely the problem; surprise is.","On parcel that's fuel, residential, delivery area and dimensional weight. On LTL it's liftgate, limited access, and reweigh and reclass.","The product job is to make the change visible before the bill, in the customer's terms. At Intelligent Audit, showing ops the reconciliation on their own invoices built trust, and self-service resolution went from 5% to 35%."],
-R04:["From the carrier invoices I saw, it tends to be the same categories: accessorials, fuel surcharges, dimensional weight, duplicates and late-delivery refunds.","On LTL, reweigh and reclass depend on accurate weights and dimensions upstream. So the fix starts upstream, with clean data at the point of shipment, not at the invoice."],
+R04:["From what I've read, the public pattern is the same few categories: accessorials, fuel surcharges, dimensional weight, duplicates and late-delivery refunds.","On LTL, reweigh and reclass depend on accurate weights and dimensions upstream. So the fix starts upstream, with clean data at the point of shipment, not at the invoice."],
+R17:["From what I've read, you documented the USPS July change for customers, including the dimensional-weight rule and mandatory dimensions.","Dimension data quality upstream decides billable weight downstream. I'd tell customers what changes, show the effect on their own shipments, then update the rates. The goal is no surprise on the bill."],
 R05:["I'd frame it as a program: contract terms, integration build, test, launch, then monitoring, across rating, labeling, tracking and events.","The pieces I've done: validating before launch, which helped take AMP deployments from two to six concurrent at 85% on time, and running new next to live, as with the audit modernization.","I haven't owned a carrier onboarding, so I'd learn your playbook first and look for where it slows down."],
 R06:["I'd pick a few outcome signals: errors, latency and event completeness, with expected ranges and anomaly flags like the ones on the parser, which held 99.95%.","And operator corrections are a signal. At AMP they took ML accuracy from 70% to 85%.","I'd alert on drift, not just outages, and first confirm what you track today."],
-R07:["First, stop the damage. When our first parser launch lost the ops team's trust, I pulled the automation back before doing anything else.","Then one owner, one channel, customer impact in plain terms, and a written root cause with engineering and the carrier. After that, fix the process, not just the incident.","The carrier side of that call is yours, so I'd want to learn the escalation path."],
+R07:["First, stop the damage. When our first parser launch lost the ops team's trust, I pulled the automation back.","Then one owner, one channel, customer impact in plain terms, and a written root cause with engineering and the carrier. After that, fix the process, not just the incident.","The carrier side of that call is yours, so I'd want to learn the escalation path."],
 R08:["I start from their constraints, not my wishlist, and I make the ask small and clear.","In the merger integration across eight teams I carried the riskiest cutovers myself, so I was there for the hard moments.","I haven't run external carrier relationships, but I have run work with external client technical teams."],
 R09:["I'd rank by customer revenue at risk and how many accounts share the need, then check the carrier's readiness: API quality, test environment, willingness.","Freight is a live example: from what I've read, the LTL launches this year show the platform widening past parcel.","And I'd retire what no longer earns its keep. At Intelligent Audit we retired two legacy tools."],
-R10:["From what I've seen on LTL invoices: pricing depends on freight class, weight, density and lane, there's a Bill of Lading, and there are more accessorials and more disputes.","Data quality upstream decides billing downstream. I haven't run LTL operations or truckload, but I know what the paperwork looks like when it has to reconcile."],
+R10:["From what I've read, LTL pricing generally keys on freight class, weight, density and lane, with a Bill of Lading as the document, and it tends to carry more accessorials.","I worked on parcel and LTL carrier invoices, but I haven't run LTL operations or truckload. So I'd ask where weight and class data quality shows up for you downstream."],
 R11:["I'd normalize the common core, rate, label, track and events, and keep carrier-specific options behind it, with one onboarding checklist.","At AMP, standardized workflows and pre-install validation took us from two to six concurrent deployments. At Intelligent Audit, an organization-wide move to a new architecture reached 90% adoption in two weeks.","I'd keep exceptions visible instead of hiding them in the common layer."],
+R18:["From what I've read, the docs name about thirty-five carriers, but tracking lists four and manifests a handful. 'Supported' looks like a ladder to me, from named, to rates and labels, to manifests, to tracking.","I don't know the reason, so I wouldn't call it a gap. I'd ask what moves a carrier up the ladder and whose constraint it is. I noticed Spee-Dee is onboarded by API, for example, which is a curious contrast."],
 R12:["I'd start with the dull wins: anomaly flags against expected ranges and early drift detection.","My rule is rules for what must be exact, statistics for what's out of line, AI only for messy input, and a person for the risky calls. On the parser, that held 99.95% on $16.8 billion a year.","And I'd test on past data before anything touches live orders, as I do with my own tooling."],
-R13:["Plainly: I haven't negotiated carrier contracts or run a carrier onboarding.","What I do have is the invoice-side view across parcel and LTL, and integration programs with external technical teams.","In the first 30 days I'd learn your onboarding playbook and ride along on an escalation."],
-R14:["From what I've read, your docs tell developers the legacy shipping APIs will retire and to move to V2. I haven't run a carrier migration, so here's how I'd approach it from what I've done.","I'd run new next to live, the way we modernized the audit systems at Intelligent Audit, so accuracy held while troubleshooting dropped from six days to fourteen hours. I'd move the highest-volume partners first and keep a way back.","And I'd tell customers early, in their terms, and train before cutover. Our first parser launch taught me not to skip that."],
-R15:["From what I've read, you post a notice for each USPS change, like July 2025 and October 2026. The chain I'd want is carrier notice, rate tables, docs, then a customer impact preview.","Customers feel it on the invoice, so the goal is no surprise. Lead time and one accountable owner matter more than the tooling. I'd ask how much notice you usually get."],
-R16:["I'll pick the freight launches. From what I've read, the LTL shipment APIs with Bills of Lading came in June, then the Banyan network and Day and Ross in December.","For a customer that means freight quoted and documented in the same place as parcel. And from the bill side, weight, freight class and the Bill of Lading drive reweigh and reclass charges later, so accuracy at the quote matters.","I'd want to ask what adoption looks like so far, since I don't know your internal results."]
+R14:["From what I've read, your docs tell developers the legacy shipping APIs will retire and to move to V2, with no date published. I haven't run a carrier migration, so here's how I'd approach it from what I've done.","I'd run new next to live, the way we modernized the audit systems at Intelligent Audit, so accuracy held while troubleshooting dropped from six days to fourteen hours. I'd move the highest-volume partners first and keep a way back.","And I'd tell customers early, in their terms, and train before cutover. Our first parser launch taught me not to skip that."],
+R15:["From what I've read, you post notices for USPS changes, including a page for the October 2026 change. The chain I'd want is carrier notice, rate tables, docs, then a customer impact preview.","Customers feel it on the invoice, so the goal is no surprise. Lead time and one accountable owner matter more than the tooling. I'd ask how much notice you usually get."],
+R16:["I'll pick the freight launches. From what I've read, the LTL shipment APIs with Bills of Lading came in June, then the Banyan network and Day and Ross in December.","For a customer that means freight quoted and documented in the same place as parcel. And in general, weight, freight class and the Bill of Lading feed reweigh and reclass adjustments later, so I'd ask how much accuracy at the quote matters to you.","I'd want to ask what adoption looks like so far, since I don't know your internal results."],
+R19:["From what I've read, the FedEx Platform Account was announced in October 2024: PB customers get discounted FedEx rates without needing their own FedEx account. It's the clearest carrier-led commercial design I could find.","The 'up to 90%' figure is a PB-reported ceiling, so I'd ask what the distribution looks like, because the invoice is where a rate promise gets tested. I couldn't find the 2026 status or the economics, and I'd rather ask than guess."],
+R13:["Plainly: I haven't negotiated carrier contracts or run a carrier onboarding.","What I do have is the invoice-side view across parcel and LTL, and integration programs with external technical teams.","In the first quarter I'd learn your onboarding playbook, shadow two live onboardings, and then propose one standard."]
 };
 
 var ASK=[
-{t:"Where onboarding slows",top:1,q:"“When a new carrier goes from signed contract to live in production, where does it usually slow down: contract terms, API readiness, testing, or customer setup? What would you fix first?”",why:"Shows you think in program flow, and gets him describing what he actually owns.",fu:"Listen for the bottleneck. Connect it to validation-before-launch and running new next to live."},
+{t:"Where onboarding slows",top:1,q:"“When a new carrier goes from signed contract to live in production, where does it usually slow down: contract terms, API readiness, testing, or customer setup? What would you fix first?”",why:"Shows you think in program flow, and gets them describing what they actually own.",fu:"Listen for the bottleneck. Connect it to validation-before-launch and running new next to live."},
 {t:"Integration health",q:"“After launch, how do you know a carrier integration is healthy? What do you watch, and who sees it?”",why:"Moves from launch to ownership.",fu:"Listen for signals vs. dashboards. Don't pitch monitoring."},
 {t:"Short-notice changes",q:"“When a carrier changes rates, surcharges or APIs on short notice, how does it reach product and customers, and how quickly?”",why:"Ties to what you know: changes reach the invoice.",fu:"Bridge in one sentence: customers feel it on the bill."},
-{t:"Freight",q:"“LTL came onto the platform this year with the freight APIs, Banyan and Day & Ross. What have carriers and customers taught you so far, and what limits how fast you can add more?”",why:"Current, specific and in his world.",fu:"Don't claim LTL operations; you know the invoices."},
+{t:"Lead time",q:"“How much lead time do you usually get from carriers on changes, and does a carrier get anything like the implementation page PB published for the USPS peak window?”",why:"Lead time is the heart of carrier change; it shows you read the public pages.",fu:"Listen for who owns the customer message."},
+{t:"The depth ladder",q:"“The docs name about 35 carriers, while tracking and manifests cover fewer. What moves a carrier up that ladder, and who carries the work?”",why:"Specific, from the docs, and about carrier API readiness.",fu:"Don't suggest carriers to add."},
+{t:"Freight",q:"“LTL came onto the platform this year with the freight APIs, Banyan and Day & Ross. What have carriers and customers taught you so far, and what limits how fast you can add more?”",why:"Current, specific and in their world.",fu:"Don't claim LTL operations; you know the invoices."},
 {t:"Decision rights",q:"“How do product and carrier engagement decide which carrier or capability gets built next?”",why:"Clarifies how much of the job is influence.",fu:"Note the influence-without-authority angle (S06)."},
-{t:"Where a PM helps most",q:"“Where would a product manager on Production Shipping help carrier engagement most?”",why:"Shows you want to make his team's job easier.",fu:"Take notes for the thank-you."},
+{t:"Where a PM helps most",q:"“Where would a product manager on Production Shipping help carrier engagement most?”",why:"Shows you want to make the team's job easier.",fu:"Take notes for the thank-you."},
 {t:"Legacy API retirement",q:"“The docs say the legacy Shipping APIs will retire in favor of V2. How are carriers and customers being moved over, and what's hardest on the carrier side?”",why:"From their public docs; it's the migration theme of the role.",fu:"Bridge in one sentence: run new next to live. Don't claim a plan."},
-{t:"Rate-change notices",q:"“You publish a notice for each USPS rate change. How much lead time do you usually get from carriers, and who owns getting it to customers?”",why:"Shows you read the docs and think about the customer chain.",fu:"Listen for lead time and ownership."},
+{t:"Onboarding by API",q:"“Spee-Dee is onboarded by API while the largest carriers are portal-first for now. Whose constraint is that, and what would change it?”",why:"A curious, specific observation from the carrier pages.",fu:"Listen for the blocker; don't propose a fix."},
 {t:"Manifest and tracking coverage",q:"“Manifests are supported for a few carriers, and tracking lists USPS, UPS, FedEx and DHL Express. What decides which carriers get those features: the carrier's API or customer demand?”",why:"Specific, from the docs, and about carrier API quality.",fu:"Don't suggest carriers to add."}
+];
+
+/* Boundary pushback drills: agree, boundary, evidence, close */
+var PUSH=[
+{q:"“You haven't owned a shipping execution product. Why you?”",a:"You're right. I haven't owned a shipping execution platform.",b:"I owned the carrier-invoice layer those systems feed: parcel and LTL invoices for shipper clients. The invoice view isn't the operational view, and I won't pretend it is.",e:"That platform ran $16.8B a year at 99.95% accuracy, and we cut invoice troubleshooting from 6 days to 14 hours without a quality drop (S01, S03).",c:"The bet is on modernization without a quality drop. In my first quarter I'd learn your rules engine and connector surface from the team. In Production Shipping today, does carrier and service selection sit in the rules engine or in the carrier APIs?"},
+{q:"“The role asks for more years in product management than you have.”",a:"Four years in product-management titles is accurate, and I won't pad it.",b:"Over a decade in product and delivery overall, with project and engineering management before the PM titles.",e:"The useful question is whether I've owned a platform's outcomes. I have: $16.8B a year at 99.95% with 6 days → 14 hours, and an 8-team merger integration where the timeline held (S01, S03, S06).",c:"This is a modernization problem with an accuracy constraint, which I've solved once. I'd expect my first quarter to be about your vocabulary."},
+{q:"“Walk me through routing: LTL versus truckload.”",a:"I'll be straight: routing isn't where I have operating depth.",b:"I processed parcel and LTL carrier invoices, so that's my exposure. I haven't owned rate shopping, routing optimization or truckload.",e:"What I have is the carrier-invoice side at $16.8B a year (S01, S03), and the 6 days → 14 hours resolution work.",c:"Routing is where I'd lean hardest on the team in the first quarter. Where do the edge cases live today: accessorial rules, minimum charges, or reweighs?"},
+{q:"“Have you negotiated carrier rates?”",a:"No. I haven't negotiated carrier contracts or rates.",b:"That sits with carrier partnerships, and I wouldn't claim a seat I haven't held.",e:"What I bring is fluency in carrier invoices at $16.8B a year (S01).",c:"In the first quarter I'd sit in on carrier business reviews as the product voice and learn the current contract structures before proposing product behavior. How do contract terms get checked against what's billed today?"},
+{q:"“This team runs carrier onboarding. You haven't run one.”",a:"Correct. I haven't built carrier connections or run carrier onboarding, and that's the center of this work.",b:"No carrier API certifications or credential builds in my record.",e:"The adjacent muscle is verified: I coordinated integration across 8 onshore and offshore teams through a merger with the timeline held, and standardized deployment workflows with pre-install validation that took concurrent installs from 2 to 6 at 85% on time (S06, S09).",c:"That's the same runbook, checklist and gate shape onboarding needs. In the first quarter: shadow two live onboardings, write the gap list, then propose one standardization before changing anything."},
+{q:"“You haven't managed a large named account portfolio.”",a:"I haven't directly managed a large named account portfolio, so I won't claim it.",b:"No quarterly-review ownership and no named-account book.",e:"What I've done is customer-facing delivery and trust recovery: deployed into four customer sites with their technical teams; when an AI rollout broke operator trust I pulled it back and redesigned the workflow around the users, and showed the reconciliation on their own invoices before switching anything (S09, S02, S03).",c:"In my first 30 days I'd read the recent escalations and talk to the largest and most at-risk accounts. What does the account team wish product heard more often?"},
+{q:"“Do you know TMS, WMS, SAP, Manhattan?”",a:"No ownership of TMS, WMS or ERP, and no SAP, Oracle or Manhattan implementation.",b:"My ownership was the carrier-invoice data layer those systems feed.",e:"That layer ran at $16.8B a year, where accuracy was the job (S01, S03). The workflow shape transfers; the schema doesn't.",c:"In the first month I'd learn your integration surface and connectors. Which of those systems do your biggest customers actually run on?"},
+{q:"“International? Customs?”",a:"No international duties, taxes or cross-border carriers in my record.",b:"My scope was parcel and LTL carrier invoices for shipper clients.",e:"I won't stretch it. The honest pivot is a question.",c:"Is cross-border a partner or API capability, a roadmap item, or already covered? If international is on the roadmap, I'd start with which markets and carriers matter most."},
+{q:"“So you've shipped agentic AI.”",a:"The AI I've shipped externally is the invoice parser; I haven't shipped an external agentic product.",b:"Guardrails and human-in-the-loop design are the transferable skill.",e:"The parser used expected value ranges per field and anomaly flags; after the first rollout broke trust, a confidence threshold routed low-confidence extractions to human review. Separately, ML sorting accuracy went from 70% to 85% from field telemetry (S01, S02, S08).",c:"Where does your team want AI to touch the carrier workflow first?"},
+{q:"“Isn't all your bridging just adjacent experience?”",a:"Yes. Most of my relevant experience is adjacent, by definition.",b:"Adjacent means I'll be learning the core for a quarter. I'm not going to pretend the invoice view is the operational view, or that program discipline is carrier expertise.",e:"Adjacent, done well, has a record: two platform outcomes at $16.8B-a-year scale, an 8-team integration with the timeline held, and a failed rollout recovered by redesigning around the users (S01, S03, S06, S02).",c:"The bet is on how fast someone converts adjacency into ownership. My first-quarter plan is on the table; tell me where it's wrong."}
+];
+
+/* Flash drill: [question, answer] */
+var FLASH=[
+["What happens when a label is voided?","From what I've read, the cancel call voids a label the carrier hasn't processed yet, and for an unused prepaid label it starts an electronic refund request, not an instant credit."],
+["How long is the void window?","Not published in the docs I read. It's a good question to ask."],
+["What does a manifest do?","It's an end-of-day summary submitted to the carrier that groups shipments into one form or record. For USPS it's the SCAN form."],
+["Which carriers does the manifest overview cover?","US origin: USPS, FedEx, Spee-Dee. Canada origin: FedEx and Canada Post."],
+["What changed for manifests on July 16, 2026?","An end-of-day manifest became available for all carriers."],
+["What does a rate group do?","It's a saved list of carrier-and-service pairs. You pass a rate group instead of a carrier and service, and PB picks by the rule type."],
+["What rule types can a rate group use?","Cheapest, Fastest and DeliverBy, plus an option to return every eligible rate, added July 16, 2026."],
+["Is a rate group tied to a country?","Yes. Each group is country-specific, and only active groups count."],
+["What is a ship-via code?","A reusable code bundling carrier, carrier account, parcel type, service and special services."],
+["Does rate shopping happen before buying?","Yes: the documented path is rate, then create. A single rate-then-ship flow was added March 20, 2024."],
+["What's the happy-path call order?","Authenticate, set up the carrier account, validate the address, rate, create, then post-shipment steps like reprint, cancel, tracking, pickups, with batch for volume."],
+["What label formats exist?","PDF, ZPL2, PNG and GIF."],
+["Which carriers can be tracked through the API?","Four: USPS, UPS, FedEx and DHL Express. That's four of about 35 carrier overview pages."],
+["What's the gap between those two numbers?","I'd call it a ladder, not a gap: broad for rating and labels, narrower for tracking and manifests. I don't know the reason, so I'd ask."],
+["What webhook types exist?","Two: tracking and locker. Tracking events run from manifest and acceptance through in-transit, delivered and exception."],
+["How do webhooks authenticate?","Custom API key and header, Basic, or OAuth."],
+["What should a client do on an HTTP 429?","Back off exponentially with jitter, don't retry immediately, and spread the load."],
+["Does PB publish production rate limits?","From what I read, no single value applies to every operation; high-volume customers are asked to contact support before go-live."],
+["What is the tenancy hierarchy?","Enterprise, then division, then location."],
+["What does the location header do?","It selects the location a shipment is processed and billed under; it's optional when the origin country matches the enterprise default."],
+["Does the hierarchy equal 3PL client tenancy?","Not stated in the docs I read; I'd ask."],
+["What does analytics by division need?","An Analytics subscription."],
+["What is the FedEx Platform Account?","Announced October 30, 2024: PB customers get discounted FedEx rates through PB multicarrier software, including ShipAccel, without a FedEx shipping account."],
+["How should 'up to 90%' be treated?","As a PB-reported marketing ceiling, not a typical outcome and not carrier economics."],
+["Is the FedEx programme still in force in 2026?","I couldn't verify it. I'd ask."],
+["What happened to DM Infinity?","It can no longer print postage after June 30, 2026, because USPS discontinued the older indicia. PB published a device-by-device replacement list."],
+["What changed for USPS on July 12, 2026?","USPS price changes took effect, along with a new dimensional-weight rule and mandatory dimensions; PB documented the changes."],
+["What are the 2027 carrier changes?","PB ran a webinar on December 9, 2026 on 2027 USPS, UPS and FedEx changes. I won't quote any rate figures."],
+["Which LTL carriers were added in late 2026?","The December 9, 2026 release added Day & Ross LTL (Canada) and Banyan LIVE Connect (bring-your-own-account)."],
+["When did the LTL APIs appear?","June 24, 2026: rate, create, reprint, labels plus Bill of Lading, and freight class."],
+["Are the legacy Shipping APIs being retired?","The docs say they will retire soon, with no date published."]
 ];
 
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
@@ -357,14 +629,15 @@ function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTi
 function lis(a){return a.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")}
 
 $("qcount").textContent=Q.length+" questions";
-var done=store("r3-done")||{},revealed={};
+$("fcount").textContent=FLASH.length+" questions";
+var done=store("r3-done")||{},revealed={},pushRev={},flashRev={};
 
 function setMode(m){
   var p=m==="practice";
   document.body.classList.toggle("practice",p);
   $("modeStudy").className="btn sm "+(p?"ghost":"on");
   $("modePractice").className="btn sm "+(p?"on":"ghost");
-  revealed={};store("r3-mode",m);renderQ();
+  revealed={};pushRev={};store("r3-mode",m);renderQ();renderPush();
 }
 $("modeStudy").addEventListener("click",function(){setMode("study")});
 $("modePractice").addEventListener("click",function(){setMode("practice")});
@@ -411,9 +684,49 @@ $("randomBtn").addEventListener("click",function(){
   var q=pool[Math.floor(Math.random()*pool.length)],el=$("card-"+q.id);
   el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1600);
 });
+
+/* pushback drills */
+function renderPush(){
+  $("pushlist").innerHTML=PUSH.map(function(d,i){
+    var id="P"+(i+1);
+    return '<div class="qcard'+(pushRev[id]?' revealed':'')+'" id="push-'+id+'">'+
+      '<div class="qhead"><span class="qid">'+id+'</span><span class="qtext">'+esc(d.q)+'</span></div>'+
+      '<div class="qmeta noprint"><span class="cat">Boundary</span><button class="btn sm reveal" data-push="'+id+'">'+(pushRev[id]?'Hide answer':'Reveal answer')+'</button></div>'+
+      '<div class="ans"><div class="speak"><h4>Agree → Boundary → Evidence → Close</h4><ul>'+
+      '<li><b>Agree:</b> '+esc(d.a)+'</li><li><b>Boundary:</b> '+esc(d.b)+'</li><li><b>Evidence:</b> '+esc(d.e)+'</li><li><b>Close:</b> '+esc(d.c)+'</li></ul></div></div></div>';
+  }).join("");
+}
+$("pushlist").addEventListener("click",function(e){
+  var r=e.target.closest("[data-push]");if(!r)return;
+  var id=r.getAttribute("data-push");pushRev[id]=!pushRev[id];
+  $("push-"+id).classList.toggle("revealed",!!pushRev[id]);
+  r.textContent=pushRev[id]?"Hide answer":"Reveal answer";
+});
+
+/* flash drill */
+function renderFlash(){
+  $("flashlist").innerHTML='<table><tr><th style="width:45%">Question</th><th>Answer (from what I\'ve read)</th></tr>'+FLASH.map(function(f,i){
+    return '<tr id="fl-'+i+'"><td><b>F'+(i+1)+'.</b> '+esc(f[0])+'</td><td><button class="btn sm ghost noprint" data-fl="'+i+'">'+(flashRev[i]?'Hide':'Reveal')+'</button> <span class="fa" style="'+(flashRev[i]?'':'display:none')+'">'+esc(f[1])+'</span></td></tr>';
+  }).join("")+'</table>';
+}
+$("flashlist").addEventListener("click",function(e){
+  var r=e.target.closest("[data-fl]");if(!r)return;
+  var i=r.getAttribute("data-fl");flashRev[i]=!flashRev[i];renderFlash();
+});
+$("flashRandom").addEventListener("click",function(){
+  var i=Math.floor(Math.random()*FLASH.length);
+  var el=$("fl-"+i);el.scrollIntoView({behavior:"smooth",block:"center"});el.style.outline="3px solid #f59e0b";setTimeout(function(){el.style.outline=""},1600);
+});
+var allShown=false;
+$("flashShow").addEventListener("click",function(){
+  allShown=!allShown;FLASH.forEach(function(f,i){flashRev[i]=allShown});renderFlash();
+  $("flashShow").textContent=allShown?"Hide all answers":"Show all answers";
+});
+
 (function(){var last="";$("asklist").innerHTML=ASK.map(function(a,i){var h=(i===0)?'<h3>Pick about 3 (start with #1)</h3>':'';
   return h+'<div class="qcard"><div class="qhead"><span class="qid">#'+(i+1)+'</span><span class="qtext"><b>'+esc(a.t)+(a.top?' · Ask first':'')+':</b> '+esc(a.q)+'</span></div>'+
   '<div class="why"><b>Why it’s senior:</b> '+esc(a.why)+'</div><div class="why"><b>Listen for / then:</b> '+esc(a.fu)+'</div></div>'}).join("");})();
+renderFlash();
 setMode(store("r3-mode")==="practice"?"practice":"study");
 </script>
 </body>
