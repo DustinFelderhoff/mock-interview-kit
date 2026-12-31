@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pitney Bowes shipping platform: five visuals from public sources</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5b6475;--line:#dde1e8;--accent:#0b5cad;--accent2:#e8f1fb;--good:#17803d;--goodbg:#eefaf2;--bad:#b91c1c;--badbg:#fdf2f2;--navy:#12233f;--amber:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1050px;margin:0 auto;padding:16px}
+h1{font-size:24px;margin:8px 0 4px}
+h2{font-size:18px;margin:0 0 8px}
+.small{font-size:13px}.muted{color:var(--muted)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px}
+a{color:var(--accent)}
+figure{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:16px 0;padding:14px 18px;page-break-inside:avoid;break-inside:avoid}
+figcaption{font-size:12.5px;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+figcaption a{word-break:break-word}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pbr{display:inline-block;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border:1px solid #f1d58a;border-radius:4px;padding:0 5px;margin-left:4px}
+.ourread{display:inline-block;font-size:11px;font-weight:700;background:#eef2f7;color:#475569;border:1px solid #cbd5e1;border-radius:4px;padding:0 5px;margin-left:4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0 0}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f1f4f8}
+/* lifecycle */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px}
+.step{border:2px solid var(--navy);border-radius:9px;background:#fff;display:flex;flex-direction:column}
+.step .h{background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;padding:6px 8px;border-radius:6px 6px 0 0;position:relative}
+.step .h .n{display:inline-block;background:#fff;color:var(--navy);border-radius:999px;width:20px;height:20px;line-height:20px;text-align:center;font-size:12px;margin-right:5px}
+.step .doc{padding:6px 8px;font-size:12.5px;flex:1}
+.step .fail{padding:6px 8px;font-size:12.5px;background:var(--badbg);color:#7f1d1d;border-top:1px dashed #f2c1bb;border-radius:0 0 7px 7px}
+.step .fail b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--bad)}
+.step .fail.none{background:#f3f4f6;color:#4b5563;border-top-color:#d1d5db}
+.step .fail.none b{color:#6b7280}
+.step:not(:last-child) .h::after{content:"\25B6";position:absolute;right:-13px;top:7px;color:var(--navy);font-size:13px;z-index:2}
+/* tenancy */
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:8px 0}
+.node{border:2px solid var(--navy);border-radius:9px;background:#fff;padding:8px 14px;text-align:center;min-width:240px}
+.node .t{font-weight:700;color:var(--navy)}
+.node .s{font-size:12.5px;color:var(--muted)}
+.vline{width:2px;height:18px;background:var(--navy)}
+.row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.chip{background:var(--accent2);border:1px solid #b9d4f2;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:600}
+.scope{background:var(--goodbg);border:1px dashed #86c9a3;border-radius:9px;padding:8px 12px;text-align:center;margin-top:10px;font-size:13.5px}
+/* questions */
+.qs{counter-reset:q;display:grid;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.qs li{counter-increment:q;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:8px 12px 8px 44px;position:relative;background:#fff;font-size:14.5px}
+.qs li::before{content:counter(q);position:absolute;left:12px;top:8px;width:24px;height:24px;border-radius:999px;background:var(--navy);color:#fff;text-align:center;line-height:24px;font-weight:700;font-size:13px}
+.qs li .why{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr}.step:not(:last-child) .h::after{display:none}}
+@media print{
+  body{background:#fff;font-size:12px}
+  .noprint{display:none!important}
+  figure{border:1px solid #bbb;margin:10px 0;padding:10px 12px}
+  main{padding:0}
+  .flow{grid-template-columns:repeat(6,1fr)}
+  .step:not(:last-child) .h::after{display:block}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="top noprint"><a href="round3-carrier.html">&larr; Carrier practice page</a> <a href="round3-research-summary.html">Research summary</a> <a href="#" onclick="window.print();return false">Print</a></div>
+<h1>Pitney Bowes shipping platform: five visuals from public sources</h1>
+<p class="small muted">Drawn from public developer documentation, release notes and press releases, read from the outside. Items marked <span class="pbr">PB-reported</span> are Pitney Bowes' own marketing or statements. Items marked <span class="ourread">reader's inference</span> are interpretation over a public fact. Corrections are welcome.</p>
+
+<!-- (a) ladder -->
+<figure id="ladder">
+<h2>1 · Carrier support is a ladder, not a single number</h2>
+<svg viewBox="0 0 1000 250" role="img" aria-label="Bars: about 35 carrier pages in the docs index, 4 carriers in the tracking list, 4 carriers in the manifest list">
+  <rect x="20" y="14" width="600" height="56" rx="8" fill="#12233f"/>
+  <text x="40" y="50" font-size="26" font-weight="700" fill="#fff">~35</text>
+  <text x="640" y="36" font-size="14" font-weight="700" fill="#1d2330">Named in the docs index</text>
+  <text x="640" y="56" font-size="13" fill="#5b6475">about 35 carrier overview pages</text>
+
+  <rect x="20" y="94" width="68.6" height="56" rx="8" fill="#0b5cad"/>
+  <text x="38" y="130" font-size="26" font-weight="700" fill="#fff">4</text>
+  <text x="108" y="116" font-size="14" font-weight="700" fill="#1d2330">In the tracking list</text>
+  <text x="108" y="136" font-size="13" fill="#5b6475">USPS, UPS, FedEx, DHL Express</text>
+
+  <rect x="20" y="174" width="68.6" height="56" rx="8" fill="#17803d"/>
+  <text x="38" y="210" font-size="26" font-weight="700" fill="#fff">4</text>
+  <text x="108" y="196" font-size="14" font-weight="700" fill="#1d2330">In the manifest overview</text>
+  <text x="108" y="214" font-size="13" fill="#5b6475">US origin: USPS, FedEx, Spee-Dee · Canada origin: FedEx, Canada Post</text>
+</svg>
+<table>
+<tr><th>Carrier</th><th>Onboarding, as the carrier overview pages word it</th></tr>
+<tr><td>USPS</td><td>No onboarding by API &ldquo;as of now&rdquo;</td></tr>
+<tr><td>UPS, FedEx, OnTrac</td><td>Portal onboarding &ldquo;for now&rdquo;</td></tr>
+<tr><td>Spee-Dee</td><td>Onboarded by API</td></tr>
+</table>
+<figcaption><b>Reading:</b> <span class="ourread">reader's inference</span> a logo, then a docs page, then rates and labels, then manifest, then tracking. The reasons for the gaps between rungs are not published, so they are questions, not criticisms. Only about six of the roughly 35 overview pages were opened for the onboarding wording; the rest were not read. An all-carrier end-of-day manifest was added on 2026-07-16 per the release log.<br>
+<b>Sources:</b> <a href="https://docs.shipping360.pitneybowes.com/llms.txt" target="_blank" rel="noopener noreferrer">docs index</a> · <a href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">tracking</a> · <a href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">manifest</a> · <a href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">carrier accounts</a> · <a href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">release log</a></figcaption>
+</figure>
+
+<!-- (b) lifecycle -->
+<figure id="lifecycle">
+<h2>2 · Shipment lifecycle, and where it can fail</h2>
+<div class="flow">
+  <div class="step"><div class="h"><span class="n">1</span>Validate address</div><div class="doc">After authentication and carrier-account setup, validate the address.</div><div class="fail none"><b>Failure mode</b>None documented in what was read.</div></div>
+  <div class="step"><div class="h"><span class="n">2</span>Rate</div><div class="doc">Rate shop, or a single rate, then create shipment.</div><div class="fail none"><b>Failure mode</b>None documented in what was read.</div></div>
+  <div class="step"><div class="h"><span class="n">3</span>Create / label</div><div class="doc">Creates the shipment and its label.</div><div class="fail"><b>Can fail</b>No idempotency key documented, so a retried create after a timeout could produce a second label <span class="ourread">reader's inference</span></div></div>
+  <div class="step"><div class="h"><span class="n">4</span>Manifest (SCAN)</div><div class="doc">End-of-day summary to the carrier; USPS SCAN form.</div><div class="fail"><b>Can fail</b>Manifest overview names 4 carriers; the all-carrier end-of-day manifest arrived 2026-07-16.</div></div>
+  <div class="step"><div class="h"><span class="n">5</span>Tracking / webhooks</div><div class="doc">On-demand and subscription tracking; tracking and locker webhooks.</div><div class="fail"><b>Can fail</b>Tracking is limited to 4 carriers: USPS, UPS, FedEx, DHL Express.</div></div>
+  <div class="step"><div class="h"><span class="n">6</span>Void / refund</div><div class="doc">Cancel call; unused prepaid label starts a refund request.</div><div class="fail"><b>Can fail</b>Void works only if the carrier has not processed the label. The window is not published; the refund is a request, not instant.</div></div>
+</div>
+<figcaption><b>Sources:</b> <a href="https://docs.shipping360.pitneybowes.com/openapi/shipping.md" target="_blank" rel="noopener noreferrer">shipping API overview</a> · <a href="https://docs.shipping360.pitneybowes.com/openapi/manifest" target="_blank" rel="noopener noreferrer">manifest</a> · <a href="https://docs.shipping360.pitneybowes.com/openapi/tracking" target="_blank" rel="noopener noreferrer">tracking</a> · <a href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">release log</a>. &ldquo;None documented&rdquo; means not found in the pages read, not that none exists. The idempotency point is an absence in the docs read plus our inference about the consequence.</figcaption>
+</figure>
+
+<!-- (c) tenancy -->
+<figure id="tenancy">
+<h2>3 · Tenancy: enterprise, division, location</h2>
+<div class="tree">
+  <div class="node"><div class="t">Enterprise</div><div class="s">the customer organization</div></div>
+  <div class="vline"></div>
+  <div class="node"><div class="t">Division</div><div class="s">one or more per enterprise</div></div>
+  <div class="vline"></div>
+  <div class="node"><div class="t">Location</div><div class="s">where a shipment is processed and billed</div></div>
+</div>
+<div class="scope"><b>Scoped along this tree:</b>
+  <div class="chips"><span class="chip">Carrier accounts</span><span class="chip">Cost accounts</span><span class="chip">Billing codes</span><span class="chip">Freight carrier preferences (all three levels, 2026-09-18)</span></div>
+</div>
+<figcaption>The location header selects the location a shipment is processed and billed under. Analytics by division needs an Analytics subscription. <b>Not stated in the docs read:</b> whether divisions or locations map to a 3PL's own clients.<br>
+<b>Sources:</b> <a href="https://docs.shipping360.pitneybowes.com/llms.txt" target="_blank" rel="noopener noreferrer">docs index (location overview)</a> · <a href="https://docs.shipping360.pitneybowes.com/openapi/carrieraccounts" target="_blank" rel="noopener noreferrer">carrier accounts</a> · <a href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">release log</a></figcaption>
+</figure>
+
+<!-- (d) timeline -->
+<figure id="timeline">
+<h2>4 · What changed, 2024 to 2026</h2>
+<svg viewBox="0 0 1000 400" role="img" aria-label="Timeline of public Pitney Bowes shipping events, spaced evenly, not to scale">
+  <line x1="40" y1="200" x2="985" y2="200" stroke="#12233f" stroke-width="4"/>
+  <rect x="800" y="193" width="185" height="14" rx="4" fill="#f59e0b"/>
+  <text x="892" y="226" font-size="11" fill="#92400e" text-anchor="middle">USPS peak window to 2027-01-17</text>
+  <g font-size="12.5" text-anchor="middle" fill="#1d2330">
+    <!-- 1 above -->
+    <line x1="70" y1="152" x2="70" y2="200" stroke="#9aa5b5"/><circle cx="70" cy="200" r="7" fill="#0b5cad"/>
+    <text x="70" y="70" font-weight="700">2024-01-24</text><text x="70" y="88">API release log starts</text>
+    <!-- 2 below -->
+    <line x1="177" y1="200" x2="177" y2="262" stroke="#9aa5b5"/><circle cx="177" cy="200" r="7" fill="#0b5cad"/>
+    <text x="177" y="282" font-weight="700">2024-09-23</text><text x="177" y="300">ShipAccel launch</text>
+    <!-- 3 above -->
+    <line x1="285" y1="152" x2="285" y2="200" stroke="#9aa5b5"/><circle cx="285" cy="200" r="7" fill="#0b5cad"/>
+    <text x="285" y="70" font-weight="700">2024-10-30</text><text x="285" y="88">FedEx Platform Account</text><text x="285" y="106" fill="#92400e">PB-reported</text>
+    <!-- 4 below -->
+    <line x1="392" y1="200" x2="392" y2="262" stroke="#9aa5b5"/><circle cx="392" cy="200" r="7" fill="#b45309"/>
+    <text x="392" y="282" font-weight="700">2026-04-22</text><text x="392" y="300">ShipAccel: FedEx claim</text><text x="392" y="318">insurance removed</text>
+    <!-- 5 above -->
+    <line x1="500" y1="152" x2="500" y2="200" stroke="#9aa5b5"/><circle cx="500" cy="200" r="7" fill="#17803d"/>
+    <text x="500" y="70" font-weight="700">2026-06-24</text><text x="500" y="88">LTL APIs</text><text x="500" y="106" fill="#5b6475">release v1.0.49</text>
+    <!-- 6 below -->
+    <line x1="607" y1="200" x2="607" y2="262" stroke="#9aa5b5"/><circle cx="607" cy="200" r="7" fill="#b45309"/>
+    <text x="607" y="282" font-weight="700">2026-06-30</text><text x="607" y="300">DM Infinity postage stops</text><text x="607" y="318" fill="#5b6475">(USPS IMI change)</text>
+    <!-- 7 above -->
+    <line x1="715" y1="152" x2="715" y2="200" stroke="#9aa5b5"/><circle cx="715" cy="200" r="7" fill="#b45309"/>
+    <text x="715" y="70" font-weight="700">2026-07-12</text><text x="715" y="88">USPS dimensional-weight</text><text x="715" y="106">divisor change</text>
+    <!-- 8 below -->
+    <line x1="822" y1="200" x2="822" y2="262" stroke="#9aa5b5"/><circle cx="822" cy="200" r="7" fill="#b45309"/>
+    <text x="822" y="282" font-weight="700">2026-10-04</text><text x="822" y="300">USPS peak window opens</text><text x="822" y="318" fill="#5b6475">(to 2027-01-17)</text>
+    <!-- 9 above -->
+    <line x1="930" y1="152" x2="930" y2="200" stroke="#9aa5b5"/><circle cx="930" cy="200" r="7" fill="#17803d"/>
+    <text x="930" y="34" font-weight="700">2026-12-09</text><text x="930" y="52" fill="#5b6475">57 releases through</text><text x="930" y="70">v1.0.56:</text><text x="930" y="88">Day &amp; Ross LTL +</text><text x="930" y="106">Banyan LIVE Connect</text><text x="930" y="124" fill="#5b6475">(BYOA)</text>
+  </g>
+  <g font-size="12" fill="#5b6475">
+    <circle cx="60" cy="360" r="6" fill="#0b5cad"/><text x="72" y="364">Platform and launches</text>
+    <circle cx="250" cy="360" r="6" fill="#17803d"/><text x="262" y="364">Freight</text>
+    <circle cx="340" cy="360" r="6" fill="#b45309"/><text x="352" y="364">Carrier-driven changes that reached customers</text>
+    <text x="40" y="392">Evenly spaced, not to scale. No release history found before 2024-01-24.</text>
+  </g>
+</svg>
+<figcaption><b>Sources:</b> <a href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">API release log</a> (log start, 57 releases, v1.0.49, v1.0.56, 2026-04-22 FedEx claim-insurance removal) · <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/135/pitney-bowes-enhances-ecommerce-shipping-with-shipaccel" target="_blank" rel="noopener noreferrer">ShipAccel launch</a> · <a href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/132/pitney-bowes-and-fedex-launch-fedex-platform-account" target="_blank" rel="noopener noreferrer">FedEx Platform Account</a> <span class="pbr">PB-reported</span> · <a href="https://www.pitneybowes.com/us/imi/dmi-infinity.html" target="_blank" rel="noopener noreferrer">DM Infinity</a> · <a href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">USPS 2026 changes</a>. Banyan describes LIVE Connect as a carrier-neutral TMS that also sells freight bill and contract audit services (<a href="https://banyantechnology.com/logistics-solutions-for-shippers/" target="_blank" rel="noopener noreferrer">Banyan</a>, <a href="https://info.banyantechnology.com/carrier-contract-and-audit-services" target="_blank" rel="noopener noreferrer">audit services</a>; <span class="pbr">Banyan-reported marketing</span>). Whether PB's connection exposes those features is not published.</figcaption>
+</figure>
+
+<!-- (e) questions -->
+<figure id="questions">
+<h2>5 · Five questions at a glance</h2>
+<ol class="qs">
+  <li>What moves a carrier up the ladder from a named page to tracking and manifests, and who carries that work?<span class="why">From visual 1: about 35 pages, 4 in tracking, 4 in manifests.</span></li>
+  <li>Spee-Dee is onboarded by API while the largest carriers are portal-first &ldquo;for now.&rdquo; Whose constraint is that, and what would change it?<span class="why">From visual 1: onboarding wording on the carrier overview pages.</span></li>
+  <li>When a carrier changes something, how much notice do you get, and who owns getting it to customers?<span class="why">From visual 4: USPS DIM change, peak window, FedEx claim-insurance removal.</span></li>
+  <li>Does the Banyan connection include its freight bill features, or only rating and booking?<span class="why">From visual 4: Banyan says it sells both a TMS and freight bill and audit services; what PB's connection exposes is not published.</span></li>
+  <li>How long is the void window, and how does a retried create stay safe from a duplicate label?<span class="why">From visual 2: void only before the carrier processes the label; no idempotency key documented.</span></li>
+</ol>
+<figcaption>Questions only, drawn from the four visuals above and their public sources. Nothing here is a claim about internal processes.</figcaption>
+</figure>
+</main>
+</body>
+</html>

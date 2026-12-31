@@ -140,13 +140,15 @@ a.src:hover{text-decoration:underline}
   <a href="#flash">8 · Flash drill</a>
   <a href="#opp">9 · Opportunity view</a>
   <a href="#theyask">10 · You ask</a>
+  <a href="#custrel">10b · Customer updates</a>
+  <a href="round3-visuals.html">Visuals</a>
   <a href="#sheet">11 · Cheat sheet</a>
   <a href="#thanks">12 · Thank-you</a>
   <a href="#sources">13 · Sources</a>
 </nav>
 
 <main>
-<p class="small muted"><a href="index.html">&larr; Back to the main study guide</a> · <a href="round3-research-summary.html">Ten-minute research summary</a> · This page is a companion for the carrier engagement conversation (v2). Everything in the main guide (your stories, numbers, boundaries) still applies.</p>
+<p class="small muted"><a href="index.html">&larr; Back to the main study guide</a> · <a href="round3-research-summary.html">Ten-minute research summary</a> · <a href="round3-visuals.html">Five one-page visuals</a> · This page is a companion for the carrier engagement conversation (v2). Everything in the main guide (your stories, numbers, boundaries) still applies.</p>
 
 <section id="how"><details open><summary>1 · This conversation: carrier engagement</summary><div class="body">
 <p><span class="pill">carrier engagement team</span> <span class="pill">carriers, not corporate</span> <span class="pill">&ldquo;from what I've read&rdquo;</span></p>
@@ -239,7 +241,7 @@ a.src:hover{text-decoration:underline}
 <p class="small muted">Know these so you can nod and ask a better question. Everything is from public release notes and press pages; it's what you've read, not what you know.</p>
 <ul>
 <li><b>The API release log:</b> 57 releases from January 2024 to December 2026 (16 in 2024, 25 in 2025, 16 in 2026)<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup>. <span class="ourread">our read</span> 2024 rails, 2025 depth, 2026 freight and compliance. The log starts January 24, 2024, so for 2023 say &ldquo;I couldn't find release history.&rdquo;</li>
-<li><b>Freight is the one big new line:</b> LTL shipment APIs on June 24, 2026 (rate, create, reprint, labels and Bill of Lading); Day &amp; Ross LTL (Canada) and Banyan LIVE Connect (bring-your-own-account) on December 9, 2026.</li>
+<li><b>Freight is the one big new line:</b> LTL shipment APIs on June 24, 2026 (rate, create, reprint, labels and Bill of Lading); Day &amp; Ross LTL (Canada) and Banyan LIVE Connect (bring-your-own-account) on December 9, 2026. Banyan describes LIVE Connect as a carrier-neutral TMS (rating, booking, tendering, tracking, BOL), and also sells freight bill management and contract audit services<sup><a class="src" href="https://banyantechnology.com/logistics-solutions-for-shippers/" target="_blank" rel="noopener noreferrer">src</a><a class="src" href="https://info.banyantechnology.com/carrier-contract-and-audit-services" target="_blank" rel="noopener noreferrer">src</a></sup> <span class="pbr">Banyan-reported marketing</span>. Whether PB's connection exposes those features is not published: a question, not a claim.</li>
 <li><b>Most changes are additive.</b> Enterprise, Pro and ShipAccel list near-identical items on the same dates, so <span class="ourread">our read</span> tier differences look like packaging, permissions and scale.</li>
 <li><b>Launches:</b> ShipAccel (September 23, 2024)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/135/pitney-bowes-enhances-ecommerce-shipping-with-shipaccel" target="_blank" rel="noopener noreferrer">src</a></sup>; SendPro CX Series (October 6, 2026)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/1227/pitney-bowes-launches-the-sendpro-cx-series" target="_blank" rel="noopener noreferrer">src</a></sup>; IL4 Provisional Authorization for SendPro 360 platform solutions (April 28, 2026)<sup><a class="src" href="https://investorrelations.pitneybowes.com/news-events/press-releases/detail/94/pitney-bowes-achieves-il4-provisional-authorization-for-sendpro-360-platform-solutions-expanding-secure-shipping-and-mailing-capabilities-for-the-u-s-department-of-defense" target="_blank" rel="noopener noreferrer">src</a></sup>.</li>
 <li><b>Other 2025-2026 milestones from the release log:</b> cross-border data APIs (May 14, 2025); locker APIs and V2 as the default for create, rate, cancel and reprint (August 6, 2025); analytics APIs (June 3, 2026); multi-parcel Shipment V2 (September 18, 2026).</li>
@@ -322,6 +324,11 @@ a.src:hover{text-decoration:underline}
 <p class="small">Ask like a senior PM who respects the program view: how things actually run. Pick 3. Ask one at a time, follow up once.</p>
 <div id="asklist"></div>
 <div class="avoid small" style="margin-top:10px"><b>Avoid:</b> carrier contract terms or rates; asking them to rank carriers; salary or logistics.</div>
+</div></details></section>
+
+<section id="custrel"><details><summary>10b · Customer relationship and recent updates (questions to ask)</summary><div class="body">
+<p class="small muted">Dated public updates, turned into questions. Say &ldquo;from what I've read&rdquo;, ask one, then listen. Sources: the release log<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/releases" target="_blank" rel="noopener noreferrer">src</a></sup> and the USPS 2026 notice<sup><a class="src" href="https://docs.shipping360.pitneybowes.com/docs/others/usps-rate-change-2026" target="_blank" rel="noopener noreferrer">src</a></sup>.</p>
+<div id="crlist"></div>
 </div></details></section>
 
 <section id="sheet"><details><summary>11 · One-page cheat sheet</summary><div class="body">
@@ -570,7 +577,21 @@ var ASK=[
 {t:"Where a PM helps most",q:"“Where would a product manager on Production Shipping help carrier engagement most?”",why:"Shows you want to make the team's job easier.",fu:"Take notes for the thank-you."},
 {t:"Legacy API retirement",q:"“The docs say the legacy Shipping APIs will retire in favor of V2. How are carriers and customers being moved over, and what's hardest on the carrier side?”",why:"From their public docs; it's the migration theme of the role.",fu:"Bridge in one sentence: run new next to live. Don't claim a plan."},
 {t:"Onboarding by API",q:"“Spee-Dee is onboarded by API while the largest carriers are portal-first for now. Whose constraint is that, and what would change it?”",why:"A curious, specific observation from the carrier pages.",fu:"Listen for the blocker; don't propose a fix."},
+{t:"Banyan connection",q:"“Does the Banyan connection include its freight bill features, or only rating and booking?”",why:"Banyan's own pages describe a TMS plus freight bill and audit services; what PB's connection exposes is not published.",fu:"Listen for what the connection covers today. Don't assert what Banyan does for PB."},
 {t:"Manifest and tracking coverage",q:"“Manifests are supported for a few carriers, and tracking lists USPS, UPS, FedEx and DHL Express. What decides which carriers get those features: the carrier's API or customer demand?”",why:"Specific, from the docs, and about carrier API quality.",fu:"Don't suggest carriers to add."}
+];
+
+var CR=[
+{t:"LTL since June",q:"“LTL APIs arrived in June. What surprised the team about how customers used them?”",l:"Which customer types tried it first, and what they asked for next. Don't guess adoption."},
+{t:"The December freight network",q:"“In December you added Day & Ross and Banyan. Which carriers or lanes come next, and what decides the order?”",l:"Whether the order follows customer demand, carrier readiness or lane coverage. Don't suggest carriers."},
+{t:"How you know an update worked",q:"“When you ship a carrier-related update, how do you know it worked for customers?”",l:"A named signal (support contacts, error rates, adoption, customer feedback) versus “we hear if it breaks”."},
+{t:"USPS dim weight and peak",q:"“With the USPS dimensional-weight change in July and the peak window since October, what did customers ask about first?”",l:"Whether the first question was cost, dimensions data or timing. Note who answered it."},
+{t:"FedEx claim insurance",q:"“The release log shows ShipAccel's FedEx claim insurance was removed on April 22. How was that explained to customers?”",l:"Who owned the message, how much notice customers got, and what they did instead. Don't speculate on why."},
+{t:"Notice to protection",q:"“When a carrier changes something, how long between the first notice and customers being protected from surprises?”",l:"A real lead time and an owner. If there's no number, ask what would shorten it."},
+{t:"Strategic accounts and coverage",q:"“Which strategic accounts push hardest on carrier coverage or documentation quality, and what do they ask for?”",l:"Pattern, not names: coverage, docs, or onboarding speed. Don't ask for customer names."},
+{t:"Where customers hit limits",q:"“Where do customers most often hit a limit: tracking, manifests, or onboarding speed?”",l:"Tie to the ladder: four carriers in tracking, four in manifests, portal onboarding for the largest. Listen for which one hurts most."},
+{t:"A good carrier relationship",q:"“What does a good carrier relationship give customers that they would notice?”",l:"Concrete customer outcomes (earlier notice, faster fixes, wider coverage), not partnership language."},
+{t:"Disputes on customer-owned accounts",q:"“For customers shipping on their own carrier accounts, who handles invoice disputes: the customer, the carrier, or PB?”",l:"A clear owner or an honest “it varies.” Your invoice experience is context; don't pitch."}
 ];
 
 /* Boundary pushback drills: agree, boundary, evidence, close */
@@ -598,9 +619,8 @@ var FLASH=[
 ["What rule types can a rate group use?","Cheapest, Fastest and DeliverBy, plus an option to return every eligible rate, added July 16, 2026."],
 ["Is a rate group tied to a country?","Yes. Each group is country-specific, and only active groups count."],
 ["What is a ship-via code?","A reusable code bundling carrier, carrier account, parcel type, service and special services."],
-["Does rate shopping happen before buying?","Yes: the documented path is rate, then create. A single rate-then-ship flow was added March 20, 2024."],
+["Does rate shopping happen before buying?","Yes: the docs describe rate shop, or a single rate, then create shipment."],
 ["What's the happy-path call order?","Authenticate, set up the carrier account, validate the address, rate, create, then post-shipment steps like reprint, cancel, tracking, pickups, with batch for volume."],
-["What label formats exist?","PDF, ZPL2, PNG and GIF."],
 ["Which carriers can be tracked through the API?","Four: USPS, UPS, FedEx and DHL Express. That's four of about 35 carrier overview pages."],
 ["What's the gap between those two numbers?","I'd call it a ladder, not a gap: broad for rating and labels, narrower for tracking and manifests. I don't know the reason, so I'd ask."],
 ["What webhook types exist?","Two: tracking and locker. Tracking events run from manifest and acceptance through in-transit, delivered and exception."],
@@ -726,6 +746,9 @@ $("flashShow").addEventListener("click",function(){
 (function(){var last="";$("asklist").innerHTML=ASK.map(function(a,i){var h=(i===0)?'<h3>Pick about 3 (start with #1)</h3>':'';
   return h+'<div class="qcard"><div class="qhead"><span class="qid">#'+(i+1)+'</span><span class="qtext"><b>'+esc(a.t)+(a.top?' · Ask first':'')+':</b> '+esc(a.q)+'</span></div>'+
   '<div class="why"><b>Why it’s senior:</b> '+esc(a.why)+'</div><div class="why"><b>Listen for / then:</b> '+esc(a.fu)+'</div></div>'}).join("");})();
+$("crlist").innerHTML=CR.map(function(a,i){
+  return '<div class="qcard"><div class="qhead"><span class="qid">C'+(i+1)+'</span><span class="qtext"><b>'+esc(a.t)+':</b> '+esc(a.q)+'</span></div>'+
+  '<div class="why"><b>Listen for:</b> '+esc(a.l)+'</div></div>'}).join("");
 renderFlash();
 setMode(store("r3-mode")==="practice"?"practice":"study");
 </script>
